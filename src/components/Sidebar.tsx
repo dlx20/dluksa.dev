@@ -1,78 +1,111 @@
 "use client";
-import React, { useState, useEffect } from "react";
-import { FaTimes } from "react-icons/fa";
-import ThemeSwitcher from "./ThemeSwitcher";
-import { navLinks, SocialLinks } from "@/lib/constants";
-import Link from "next/link";
-import Socials from "./Socials";
 
+import { navLinks } from "@/lib/constants";
+import Link from "next/link";
+import { ReactNode, useEffect, useState } from "react";
+
+// Panes/Sections titles
+const PANES = ["nav", "widgets", "theme", "accent", "net"] as const;
+
+// Func props
 type SidebarProps = {
   open: boolean;
   onClose: () => void;
 };
 
+type PaneProps = {
+  children?: ReactNode;
+  className?: string;
+  active?: boolean;
+  onFocus?: () => void;
+  action?: ReactNode;
+  index: number;
+};
+
+// Panes
+const Pane = ({
+  children,
+  className = "",
+  active,
+  onFocus,
+  action,
+  index,
+}: PaneProps) => {
+  return (
+    <div
+      role="group"
+      onFocus={onFocus}
+      className={`flex flex-col gap-3 p-3 ${className} border border-accent/20`}
+    >
+      <div className="flex items-center justify-between">
+        <span className={`text-ui ${active ? "text-accent" : "text-fg-muted"}`}>
+          {index}:{PANES[index]}
+        </span>
+        {action}
+      </div>
+      {children}
+    </div>
+  );
+};
+
+// main components
 export default function Sidebar({ open, onClose }: SidebarProps) {
-  console.log(open);
-
-  useEffect(() => {
-    if (!open) return;
-
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === "ESCAPE") onClose();
-    };
-
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [open, onClose]);
+  // Pane indexes
+  const [activePane, setActivePane] = useState(0);
+  const pane = (index: number) => ({
+    index,
+    active: activePane === index,
+    onFocus: () => setActivePane(index),
+  });
 
   return (
     <>
       <div
+        aria-hidden="true"
         onClick={onClose}
-        className={`fixed inset-0 z-40  h-dvh bg-black/50  transition-opacity duration-300 ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        inert={!open}
+        id="overlay"
+        className={`fixed inset-0 h-dvh bg-black/50 ${open ? "opacity-100" : "opacity-0"}`}
+      />
+
+      <aside
+        className={`fixed top-0 right-0 bg-surface-elevated h-dvh w-96 transition-transform duration-300 ease-out ${open ? "translate-x-0" : "translate-x-full"}`}
+        id="sidebar"
+        inert={!open}
       >
-        <aside
-          id="sidebar"
-          inert={!open}
-          className={`fixed top-0 right-0 z-40 flex h-dvh w-75  sm:w-100 max-w-[100vw] flex-col gap-6 border border-accent/20 bg-surface-elevated p-4 transition-transform duration-300 ease-out ${open ? "translate-x-0" : "translate-x-full"}`}
+        <Pane
+          {...pane(0)}
+          className="flex flex-col gap-2 p-3 shrin-0"
+          aria-label="nav"
+          action={
+            <button
+              type="button"
+              aria-label="Close menu"
+              onClick={onClose}
+              className="flex items-center px-1.5 bg-accent/5 border-accent/25 hover:bg-accent/15 cursor-pointer text-accent text-ui 0 box rounded"
+            >
+              esc
+            </button>
+          }
         >
-          <button
-            aria-label="Close menu"
-            onClick={onClose}
-            className={`flex size-9 cursor-pointer items-center justify-center rounded-card border border-accent/20 bg-accent/10 hover:text-accent transition-colors hover:bg-accent/15`}
-          >
-            <FaTimes size={14} />
-          </button>
-
-          <section className="flex flex-col h-full justify-between">
-            {/* Theme switcher */}
-            <div className="">
-              <ThemeSwitcher />
-            </div>
-
-            {/* Site navigation links */}
-            <div className="">
-              <h1>Navigation</h1>
-              <div className="flex flex-col gap-2">
-                {navLinks.map(({ title, url }) => (
-                  <Link href={url}>
-                    <>
-                      <span className="text-primary">~</span>
-                      <span className="text-accent">/</span>
-                    </>
-                    {title}
-                  </Link>
-                ))}
-              </div>
-            </div>
-
-            {/* Social icon-links */}
-            <div className="flex items-center justify-center border-t border-accent/20">
-              <Socials />
-            </div>
-          </section>
-        </aside>
-      </div>
+          <nav className="flex flex-col" aria-label="menu">
+            {navLinks.map(({ title, url }) => (
+              <Link
+                key={url}
+                href={url}
+                className="flex items-center justify-between px-2 p-1 transition-colors hover:bg-surface-hovered.text-accent"
+              >
+                <span>
+                  <span className="text-primary">~</span>
+                  <span className="text-accent">/</span>
+                  {title}
+                </span>
+                <span className="text-ui text-accent">●</span>
+              </Link>
+            ))}
+          </nav>
+        </Pane>
+      </aside>
     </>
   );
 }

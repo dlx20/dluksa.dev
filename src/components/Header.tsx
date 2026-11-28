@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FaBars } from "react-icons/fa";
 import Sidebar from "./Sidebar";
-import SideNav from "./SideNav";
+
 
 // Current time, updated every second
 const subscribeToClock = (onChange: () => void) => {
@@ -50,7 +50,7 @@ const Header = () => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const toggleSidebar = () => {
     setIsOpen(!isOpen);
-    
+
   };
   const closeSidebar = () => {
     setIsOpen(false);
@@ -95,11 +95,10 @@ const Header = () => {
               <Link
                 key={title}
                 href={url}
-                className={`hidden text-ui uppercase tracking-wide transition-colors hover:text-accent sm:inline-flex ${
-                  pathName === url || (url !== "/" && pathName.startsWith(url))
+                className={`hidden text-ui uppercase tracking-wide transition-colors hover:text-accent sm:inline-flex ${pathName === url || (url !== "/" && pathName.startsWith(url))
                     ? "text-accent underline underline-offset-4"
                     : "text-accent/60"
-                }`}
+                  }`}
               >
                 {title}
               </Link>
@@ -118,9 +117,9 @@ const Header = () => {
         </div>
         {/* <Sidebar open={isOpen} onClose={closeSidebar} /> */}
 
-        <SideNav open={isOpen} onClose={closeSidebar} >
+        <Sidebar open={isOpen} onClose={closeSidebar} >
 
-        </SideNav>
+        </Sidebar>
       </header>
     </>
   );
