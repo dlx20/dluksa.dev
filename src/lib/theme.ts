@@ -63,6 +63,11 @@ export const restoreAccent = (): void => {
   applyAccent(getAccent());
   // DEFAULT_ACCENT = getAccent()
 };
+
+export const useAccent = () =>
+  useSyncExternalStore(subscribe, getAccent, getDefaultAccent);
+
+
 const subscribeNoop = () => () => {};
 export const useActiveTheme = () => {
   const { theme, setTheme } = useTheme();

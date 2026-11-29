@@ -6,6 +6,7 @@ import { themes, useActiveTheme } from "@/lib/theme";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
+import AccentSwitcher from "./AccentSwitcher";
 
 // Panes/Sections titles
 const PANES = ["nav", "widgets", "theme", "accent", "net"] as const;
@@ -120,26 +121,32 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
           {...pane(1)}
           className="min-h-0 flex-1 overflow-hidden border-t border-accent/25"
         ></Pane>
+        {/* Theme pane */}
+        <section className="flex border-t border-accent/25">
+          <Pane {...pane(2)} className="flex-1">
+            <div className="flex flex-col">
+              {themes.map(({ name, class: value }) => {
+                const active = theme === value;
+                return (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setTheme(value)}
+                    className={`flex cursor-pointer items-center gap-2 rounded px-1 py-0.5 text-left transition-colors hover:text-accent ${active ? "text-accent" : "text-fg-muted"}`}
+                  >
+                    <span aria-hidden="true">{active ? "●" : "○"}</span>
+                    {name.toLocaleLowerCase()}
+                  </button>
+                );
+              })}
+            </div>
+          </Pane>
 
-        <Pane {...pane(2)}>
-          <div className="flex flex-col">
-            {themes.map(({ name, class: value }) => {
-              const active = theme === value;
-              return (
-                <button
-                  key={value}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setTheme(value)}
-                  className={`flex cursor-pointer items-center gap-2 rounded px-1 py-0.5 text-left transition-colors hover:text-accent ${active ? "text-accent" : "text-fg-muted"}`}
-                >
-                  <span aria-hidden="true">{active ? "●" : "○"}</span>
-                  {name.toLocaleLowerCase()}
-                </button>
-              );
-            })}
-          </div>
-        </Pane>
+          <Pane {...pane(3)} className="w-32 border-l border-accent/25">
+            <AccentSwitcher className="flex-wrap" />
+          </Pane>
+        </section>
       </aside>
     </>
   );
