@@ -7,6 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
 import AccentSwitcher from "./AccentSwitcher";
+import Socials from "./Socials";
 
 // Panes/Sections titles
 const PANES = ["nav", "widgets", "theme", "accent", "net"] as const;
@@ -147,6 +148,12 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
             <AccentSwitcher className="flex-wrap" />
           </Pane>
         </section>
+        {/* Socials */}
+        <Pane {...pane(4)} className="border-t border-accent/25">
+          <Socials />
+        </Pane>
+
+        
       </aside>
     </>
   );
