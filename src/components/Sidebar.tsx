@@ -1,7 +1,10 @@
 "use client";
 
 import { navLinks } from "@/lib/constants";
+import { isActivePath } from "@/lib/nav";
+import { themes, useActiveTheme } from "@/lib/theme";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
 
 // Panes/Sections titles
@@ -35,7 +38,7 @@ const Pane = ({
     <div
       role="group"
       onFocus={onFocus}
-      className={`flex flex-col gap-3 p-3 ${className} border border-accent/20`}
+      className={`flex flex-col gap-3 p-3 ${className}`}
     >
       <div className="flex items-center justify-between">
         <span className={`text-ui ${active ? "text-accent" : "text-fg-muted"}`}>
@@ -50,6 +53,9 @@ const Pane = ({
 
 // main components
 export default function Sidebar({ open, onClose }: SidebarProps) {
+  const pathName = usePathname();
+  const { theme, setTheme } = useActiveTheme();
+
   // Pane indexes
   const [activePane, setActivePane] = useState(0);
   const pane = (index: number) => ({
@@ -69,10 +75,11 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
       />
 
       <aside
-        className={`fixed top-0 right-0 bg-surface-elevated h-dvh w-96 transition-transform duration-300 ease-out ${open ? "translate-x-0" : "translate-x-full"}`}
+        className={`fixed top-0 right-0 bg-surface-elevated h-dvh w-96 border-l border-accent/20 transition-transform duration-300 ease-out ${open ? "translate-x-0" : "translate-x-full"}`}
         id="sidebar"
         inert={!open}
       >
+        {/* Navigation pane */}
         <Pane
           {...pane(0)}
           className="flex flex-col gap-2 p-3 shrin-0"
@@ -82,28 +89,56 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
               type="button"
               aria-label="Close menu"
               onClick={onClose}
-              className="flex items-center px-1.5 bg-accent/5 border-accent/25 hover:bg-accent/15 cursor-pointer text-accent text-ui 0 box rounded"
+              className="cursor-pointer rounded border border-accent/25 bg-accent/5 px-1.5 text-ui text-accent transition-colors hover:bg-accent/15"
             >
               esc
             </button>
           }
         >
           <nav className="flex flex-col" aria-label="menu">
-            {navLinks.map(({ title, url }) => (
-              <Link
-                key={url}
-                href={url}
-                className="flex items-center justify-between px-2 p-1 transition-colors hover:bg-surface-hovered.text-accent"
-              >
-                <span>
-                  <span className="text-primary">~</span>
-                  <span className="text-accent">/</span>
-                  {title}
-                </span>
-                <span className="text-ui text-accent">●</span>
-              </Link>
-            ))}
+            {navLinks.map(({ title, url }) => {
+              const active = isActivePath(pathName, url);
+              return (
+                <Link
+                  key={url}
+                  href={url}
+                  className={`flex items-center justify-between rounded px-2 p-1 transition-colors hover:bg-surface-hovered ${active ? "bg-surface-hovered text-accent" : "text-fg-base"}`}
+                >
+                  <span>
+                    <span className="text-primary">~</span>
+                    <span className="text-accent">/</span>
+                    {title}
+                  </span>
+                  <span className="text-ui text-accent">●</span>
+                </Link>
+              );
+            })}
           </nav>
+        </Pane>
+
+        <Pane
+          {...pane(1)}
+          className="min-h-0 flex-1 overflow-hidden border-t border-accent/25"
+        ></Pane>
+
+        <Pane {...pane(2)}>
+          <div className="flex flex-col">
+            {themes.map(({ name, class: value }) => {
+              const active = theme === value;
+              return (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setTheme(value)}
+                  className={`flex cursor-pointer items-center gap-2 rounded px-1 py-0.5 text-left transition-colors hover:text-accent ${active ? "text-accent" : "text-fg-muted"}`}
+                >
+                  <span aria-hidden="true">{active ? "●" : "○"}</span>
+                  {name.toLocaleLowerCase()}
+                </button>
+              );
+            })}
+          </div>
         </Pane>
       </aside>
     </>

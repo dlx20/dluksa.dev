@@ -1,4 +1,8 @@
 "use client";
+import { useSyncExternalStore } from "react";
+import { useTheme } from "next-themes";
+
+
 // Themes
 export const themes = [
   { name: "Ashlight", class: "ashlight" },
@@ -59,5 +63,16 @@ export const restoreAccent = (): void => {
   applyAccent(getAccent());
   // DEFAULT_ACCENT = getAccent()
 };
+const subscribeNoop = () => () => {};
+export const useActiveTheme = () => {
+  const { theme, setTheme } = useTheme();
+  const hydrated = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
+  return { theme: hydrated ? theme : undefined, setTheme };
+};
+
 
 /////////////////////////////////////////////////////////////////////////////////////////////////
