@@ -70,7 +70,7 @@ export default function Sidebar({ open, onClose, time }: SidebarProps) {
 
   return (
     <>
-      <div className="hidden md:block">
+      <div >
         <div
           aria-hidden="true"
           onClick={onClose}
