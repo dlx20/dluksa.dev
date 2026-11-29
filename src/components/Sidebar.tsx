@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 import { ReactNode, useEffect, useState } from "react";
 import AccentSwitcher from "./AccentSwitcher";
 import Socials from "./Socials";
+import { time } from "console";
 
 // Panes/Sections titles
 const PANES = ["nav", "widgets", "theme", "accent", "net"] as const;
@@ -16,6 +17,7 @@ const PANES = ["nav", "widgets", "theme", "accent", "net"] as const;
 type SidebarProps = {
   open: boolean;
   onClose: () => void;
+  time?: string,
 };
 
 type PaneProps = {
@@ -54,7 +56,7 @@ const Pane = ({
 };
 
 // main components
-export default function Sidebar({ open, onClose }: SidebarProps) {
+export default function Sidebar({ open, onClose, time }: SidebarProps) {
   const pathName = usePathname();
   const { theme, setTheme } = useActiveTheme();
 
@@ -153,7 +155,17 @@ export default function Sidebar({ open, onClose }: SidebarProps) {
           <Socials />
         </Pane>
 
-        
+        {/* Status bar */}
+        <div className="flex items-center justify-between gap-2 bg-accent px-2 py-0.5 text-ui text-surface-base">
+          <span>
+            <span className="hidden lg:inline">[ddev]</span>
+            {PANES.map(
+              (name, index) =>
+                `${index}:${name}${index === activePane ? "*" : ""}`,
+            ).join(" ")}
+          </span>
+          <span className="shrink-0">{time}</span>
+        </div>
       </aside>
     </>
   );
