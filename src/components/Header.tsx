@@ -117,7 +117,7 @@ const Header = () => {
         </div>
         {/* <Sidebar open={isOpen} onClose={closeSidebar} /> */}
 
-        <Sidebar open={isOpen} onClose={closeSidebar} >
+        <Sidebar open={isOpen} onClose={closeSidebar} time={time} >
 
         </Sidebar>
       </header>
