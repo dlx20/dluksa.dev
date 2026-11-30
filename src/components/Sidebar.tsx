@@ -9,6 +9,7 @@ import { ReactNode, useEffect, useState } from "react";
 import AccentSwitcher from "./AccentSwitcher";
 import Socials from "./Socials";
 import { time } from "console";
+import Widgets from "./widgets/Widgets";
 
 // Panes/Sections titles
 const PANES = ["nav", "widgets", "theme", "accent", "net"] as const;
@@ -70,7 +71,7 @@ export default function Sidebar({ open, onClose, time }: SidebarProps) {
 
   return (
     <>
-      <div >
+      <div>
         <div
           aria-hidden="true"
           onClick={onClose}
@@ -121,17 +122,16 @@ export default function Sidebar({ open, onClose, time }: SidebarProps) {
               })}
             </nav>
           </Pane>
-
+          {/* Widgets Pane */}
           <Pane
             {...pane(1)}
             className="min-h-0 flex-1 overflow-scroll border-t border-accent/25"
           >
-            <div className="flex h-80min-h-50  border flex-col gap-2 ">
-              here will be widgets
-            </div>
-              <div className="flex h-80 min-h-50 border flex-col gap-2">
-              here will be widgets
-            </div>
+            <Widgets initialY={100} className="w-full p-2">
+              <div className="box h-40">
+                hello
+              </div>
+            </Widgets>
           </Pane>
           {/* Theme pane */}
           <section className="flex border-t border-accent/25">
