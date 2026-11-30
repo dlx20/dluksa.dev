@@ -43,25 +43,6 @@ const ThemeSwitcher = () => {
           </button>
         ))}
       </div>
-      <div className="flex gap-2 flex-wrap justify-center">
-        {AccentColors.map((color) => {
-          const isActive = activeAccent === color;
-          return (
-            <button
-              key={color}
-              onClick={() => setAccent(color)}
-              aria-pressed={isActive}
-              className={`size-6 sm:size-8 lg:size-10 rounded-md cursor-pointer ${isActive ? `outline-2 outline-offset-2` : ""}`}
-              style={{
-                backgroundColor: `var(${color}) `,
-                outlineColor: `var(${color})`,
-              }}
-            >
-              {}
-            </button>
-          );
-        })}
-      </div>
     </div>
   );
 };

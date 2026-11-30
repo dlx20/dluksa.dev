@@ -1,3 +1,4 @@
+import AccentSwitcher from "@/components/AccentSwitcher";
 import MiniMap from "@/components/MiniMap";
 import ProjectCard from "@/components/ProjectCard";
 import Socials from "@/components/Socials";
@@ -103,6 +104,8 @@ export default async function Home() {
             </div>
             <div className="box p-4">
               <ThemeSwitcher />
+              {/* <AccentSwitcher /> */}
+              <AccentSwitcher />
             </div>
           </div>
         </TerminalSection>
