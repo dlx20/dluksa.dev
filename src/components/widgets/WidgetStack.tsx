@@ -7,7 +7,7 @@ type WidgetProps = {
   className?: string;
 };
 
-export default function Widgets({
+export default function WidgetStack({
   children,
   initialY = 0,
   className = "",

@@ -9,7 +9,8 @@ import { ReactNode, useEffect, useState } from "react";
 import AccentSwitcher from "./AccentSwitcher";
 import Socials from "./Socials";
 import { time } from "console";
-import Widgets from "./widgets/Widgets";
+import SortableList from "./widgets/WidgetStack";
+import WidgetStack from "./widgets/WidgetStack";
 
 // Panes/Sections titles
 const PANES = ["nav", "widgets", "theme", "accent", "net"] as const;
@@ -127,11 +128,9 @@ export default function Sidebar({ open, onClose, time }: SidebarProps) {
             {...pane(1)}
             className="min-h-0 flex-1 overflow-scroll border-t border-accent/25"
           >
-            <Widgets initialY={100} className="w-full p-2">
-              <div className="box h-40">
-                hello
-              </div>
-            </Widgets>
+            <WidgetStack initialY={0} className="relative">
+              <div>hewy</div>
+            </WidgetStack>
           </Pane>
           {/* Theme pane */}
           <section className="flex border-t border-accent/25">
