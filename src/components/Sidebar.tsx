@@ -9,8 +9,6 @@ import { ReactNode, useEffect, useState } from "react";
 import AccentSwitcher from "./AccentSwitcher";
 import Socials from "./Socials";
 import { time } from "console";
-import SortableList from "./widgets/WidgetStack";
-import WidgetStack from "./widgets/WidgetStack";
 import WidgetsStack from "./widgets/WidgetsStack";
 
 // Panes/Sections titles
@@ -129,33 +127,7 @@ export default function Sidebar({ open, onClose, time }: SidebarProps) {
             {...pane(1)}
             className="min-h-0 flex-1 overflow-scroll border-t border-accent/25"
           >
-            <WidgetsStack
-              className="w-80"
-              onReorder={(keys) => console.log(keys)}
-            >
-              <div key="clock" className="rounded-xl border p-3">
-                🕐 Clock
-              </div>
-              <div key="weather" className="rounded-xl border p-3">
-                ☀️ Weather
-                <p className="text-sm text-gray-500">This one is taller</p>
-              </div>
-              <div key="notes" className="rounded-xl border p-3">
-                📝 Notes <button className="ml-2 underline">edit</button>
-              </div>
-                   <div key="notes1" className="rounded-xl border p-3">
-                📝 Notes <button className="ml-2 underline">edit</button>
-              </div>
-                   <div key="notes2" className="rounded-xl border p-3">
-                📝 Notes <button className="ml-2 underline">edit</button>
-              </div>
-                   <div key="notes3" className="rounded-xl border p-3">
-                📝 Notes <button className="ml-2 underline">edit</button>
-              </div>
-                   <div key="notes4H" className="rounded-xl border p-3">
-                📝 Notes <button className="ml-2 underline">edit</button>
-              </div>
-            </WidgetsStack>
+            <WidgetsStack></WidgetsStack>
           </Pane>
           {/* Theme pane */}
           <section className="flex border-t border-accent/25">
