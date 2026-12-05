@@ -130,7 +130,7 @@ export default function Sidebar({ open, onClose, time }: SidebarProps) {
             <WidgetsStack></WidgetsStack>
           </Pane>
           {/* Theme pane */}
-          <section className="flex border-t border-accent/25">
+          <section className="flex flex-col border-t border-accent/25">
             <Pane {...pane(2)} className="flex-1">
               <div className="flex flex-col">
                 {themes.map(({ name, class: value }) => {
@@ -151,7 +151,7 @@ export default function Sidebar({ open, onClose, time }: SidebarProps) {
               </div>
             </Pane>
 
-            <Pane {...pane(3)} className="w-32 border-l border-accent/25">
+            <Pane {...pane(3)} className=" border-l border-accent/25">
               <AccentSwitcher className="flex-wrap" />
             </Pane>
           </section>

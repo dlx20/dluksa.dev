@@ -23,23 +23,27 @@ const ThemeSwitcher = ({ children, className }: ThemeSwitcherProps) => {
           Appearance <span className="text-fg-muted">Themes and accents</span>
         </h3>
       </div>
-      <div className={`${className}`}>
-        <div className="w-full flex flex-col">
-          {themes.map(({ name, class: value }) => {
-            const active = theme === value;
-            return (
-              <button
-                key={value}
-                onClick={() => setTheme(value)}
-                className={`flex cursor-pointer items-center gap-2 px-1 py-0.5 transition-colors hover:text-accent ${active ? "text-accent" : "text-fg-muted"}`}
-              >
-                <span aria-hidden="true">{active ? "●" : "○"}</span>
-                {name.toLocaleLowerCase()}
-              </button>
-            );
-          })}
-        </div>
-        {children}
+
+      {/* Tablist */}
+      <div
+        role="tablist"
+        aria-label="Theme"
+        className="flex flex-wrap gap-px overflow-hidden rounded-card border border-accent/20 bg-accent/20 text-ui"
+      >
+        {themes.map(({ name, class: value }) => {
+          const active = theme === value;
+          return (
+            <button
+              key={value}
+              onClick={() => setTheme(value)}
+              className={`flex-1 basis-1/3 cursor-pointer px-3 py-1.5 transition-colors sm:basis-0
+                   ${active ? "bg-accent text-surface-base" : "bg-surface-elevated text-fg-muted hover:bg-surface-hovered hover:text-accent"}`}
+            >
+              <span aria-hidden="true">{active ? "●" : "○"}</span>
+              {name.toLocaleLowerCase()}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

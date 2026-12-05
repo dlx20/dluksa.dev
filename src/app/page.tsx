@@ -1,4 +1,5 @@
 import AccentSwitcher from "@/components/AccentSwitcher";
+import AppearanceSection from "@/components/AppearancePallete";
 import MiniMap from "@/components/MiniMap";
 import ProjectCard from "@/components/ProjectCard";
 import Socials from "@/components/Socials";
@@ -98,26 +99,18 @@ export default async function Home() {
 
         {/* Page settings Themes etc ....  */}
         <TerminalSection id="bin" label="bin" title={["system", "settings"]}>
-          <div className="flex flex-col sm:flex-row gap-2 ">
+          <div className="flex flex-col gap-2 ">
             {/* Minimap */}
             <div className="box flex-1">
               <MiniMap />
             </div>
             {/* Site themes and accents */}
-            <div className="flex flex-col sm:flex-row box p-4">
-              
-              <div className="flex ">
-                <ThemeSwitcher className="flex">
-                  <div className="">
-                    <AccentSwitcher
-                      size={`sm`}
-                      className={`flex-wrap max-w-40 p-2`}
-                    />
-                  </div>
-                </ThemeSwitcher>
-              </div>
+            <div className="flex flex-col gap-4 box p-4">
+                <ThemeSwitcher />
+                <AccentSwitcher/>
             </div>
           </div>
+          {/* <AppearanceSection /> */}
         </TerminalSection>
         {/* <TerminalSection
           id="man"
