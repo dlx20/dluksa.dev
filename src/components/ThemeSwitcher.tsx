@@ -2,24 +2,12 @@
 
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
-import {
-  AccentColors,
-  themes,
-  getAccent,
-  getDefaultAccent,
-  setAccent,
-  subscribe,
-} from "@/lib/theme";
+import { themes, useActiveTheme } from "@/lib/theme";
 
 import { MdOutlinePalette } from "react-icons/md";
 
 const ThemeSwitcher = () => {
-  const { setTheme } = useTheme();
-  const activeAccent = useSyncExternalStore(
-    subscribe,
-    getAccent,
-    getDefaultAccent,
-  );
+  const { theme, setTheme } = useActiveTheme();
 
   return (
     <div className="flex flex-col gap-3">
@@ -32,16 +20,20 @@ const ThemeSwitcher = () => {
           Appearance <span className="text-fg-muted">Themes and accents</span>
         </h3>
       </div>
-      <div className="grid grid-cols-2 gap-1 sm:gap-2">
-        {themes.map((theme) => (
-          <button
-            className="btn last:col-span-2"
-            key={theme.name}
-            onClick={() => setTheme(theme.class)}
-          >
-            {theme.name}
-          </button>
-        ))}
+      <div className="flex flex-col">
+        {themes.map(({ name, class: value }) => {
+          const active = theme === value;
+          return (
+            <button
+              key={value}
+              onClick={() => setTheme(value)}
+              className={`flex cursor-pointer items-center gap-2 px-1 py-0.5 transition-colors hover:text-accent ${active ? "text-accent" : "text-fg-muted"}`}
+            >
+              <span aria-hidden="true">{active ? "●" : "○"}</span>
+              {name.toLocaleLowerCase()}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

@@ -102,10 +102,14 @@ export default async function Home() {
             <div className="box">
               <MiniMap />
             </div>
-            <div className="box p-4">
-              <ThemeSwitcher />
-              {/* <AccentSwitcher /> */}
-              <AccentSwitcher />
+            <div className="flex flex-col gap-4 justify-center item-center box p-4">
+              <div>
+                <ThemeSwitcher />
+              </div>
+              <div className="flex justify-center">
+                {/* <AccentSwitcher /> */}
+                <AccentSwitcher />
+              </div>
             </div>
           </div>
         </TerminalSection>
