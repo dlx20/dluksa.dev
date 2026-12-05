@@ -1,12 +1,15 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import { useTheme } from "next-themes";
 import { themes, useActiveTheme } from "@/lib/theme";
-
+import { ReactNode } from "react";
 import { MdOutlinePalette } from "react-icons/md";
 
-const ThemeSwitcher = () => {
+type ThemeSwitcherProps = {
+  children?: ReactNode;
+  className?: string;
+};
+
+const ThemeSwitcher = ({ children, className }: ThemeSwitcherProps) => {
   const { theme, setTheme } = useActiveTheme();
 
   return (
@@ -20,20 +23,23 @@ const ThemeSwitcher = () => {
           Appearance <span className="text-fg-muted">Themes and accents</span>
         </h3>
       </div>
-      <div className="flex flex-col">
-        {themes.map(({ name, class: value }) => {
-          const active = theme === value;
-          return (
-            <button
-              key={value}
-              onClick={() => setTheme(value)}
-              className={`flex cursor-pointer items-center gap-2 px-1 py-0.5 transition-colors hover:text-accent ${active ? "text-accent" : "text-fg-muted"}`}
-            >
-              <span aria-hidden="true">{active ? "●" : "○"}</span>
-              {name.toLocaleLowerCase()}
-            </button>
-          );
-        })}
+      <div className={`flex ${className}`}>
+        <div className="flex flex-col">
+          {themes.map(({ name, class: value }) => {
+            const active = theme === value;
+            return (
+              <button
+                key={value}
+                onClick={() => setTheme(value)}
+                className={`flex cursor-pointer items-center gap-2 px-1 py-0.5 transition-colors hover:text-accent ${active ? "text-accent" : "text-fg-muted"}`}
+              >
+                <span aria-hidden="true">{active ? "●" : "○"}</span>
+                {name.toLocaleLowerCase()}
+              </button>
+            );
+          })}
+        </div>
+        {children}
       </div>
     </div>
   );

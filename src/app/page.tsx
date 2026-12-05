@@ -98,17 +98,20 @@ export default async function Home() {
 
         {/* Page settings Themes etc ....  */}
         <TerminalSection id="bin" label="bin" title={["system", "settings"]}>
-          <div className="grid md:grid-cols-2 gap-2">
-            <div className="box">
+          <div className="flex gap-2 ">
+            {/* Minimap */}
+            <div className="box flex-1">
               <MiniMap />
             </div>
-            <div className="flex flex-col gap-4 justify-center item-center box p-4">
+            {/* Site themes and accents */}
+            <div className="flex gap-6 justify-center items-center box p-4">
               <div>
-                <ThemeSwitcher />
-              </div>
-              <div className="flex justify-center">
-                {/* <AccentSwitcher /> */}
-                <AccentSwitcher />
+                <ThemeSwitcher className="gap-5">
+                  <div className="max-w-32">
+                    {/* <AccentSwitcher /> */}
+                    <AccentSwitcher size="lg" className="flex-wrap p-2" />
+                  </div>
+                </ThemeSwitcher>
               </div>
             </div>
           </div>
