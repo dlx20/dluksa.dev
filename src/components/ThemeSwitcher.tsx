@@ -13,7 +13,7 @@ const ThemeSwitcher = ({ children, className }: ThemeSwitcherProps) => {
   const { theme, setTheme } = useActiveTheme();
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col w-full gap-3">
       <div className="flex items-center gap-2">
         <MdOutlinePalette
           size={40}
@@ -23,8 +23,8 @@ const ThemeSwitcher = ({ children, className }: ThemeSwitcherProps) => {
           Appearance <span className="text-fg-muted">Themes and accents</span>
         </h3>
       </div>
-      <div className={`flex ${className}`}>
-        <div className="flex flex-col">
+      <div className={`${className}`}>
+        <div className="w-full flex flex-col">
           {themes.map(({ name, class: value }) => {
             const active = theme === value;
             return (
