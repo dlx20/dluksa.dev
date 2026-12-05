@@ -107,9 +107,9 @@ export default async function Home() {
             <div className="flex gap-6 justify-center items-center box p-4">
               <div>
                 <ThemeSwitcher className="gap-5">
-                  <div className="max-w-32">
+                  <div className="w-fit">
                     {/* <AccentSwitcher /> */}
-                    <AccentSwitcher size="lg" className="flex-wrap p-2" />
+                    <AccentSwitcher size={`sm` } className={` w-auto max-w-40 flex-wrap p-2`} />
                   </div>
                 </ThemeSwitcher>
               </div>
