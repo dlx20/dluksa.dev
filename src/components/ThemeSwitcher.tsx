@@ -13,38 +13,30 @@ const ThemeSwitcher = ({ children, className }: ThemeSwitcherProps) => {
   const { theme, setTheme } = useActiveTheme();
 
   return (
-    <div className="flex flex-col w-full gap-3">
-      <div className="flex items-center gap-2">
-        <MdOutlinePalette
-          size={40}
-          className="fill-accent box p-1.5 bg-accent/10 border-none"
-        />
-        <h3 className="flex flex-col text-accent">
-          Appearance <span className="text-fg-muted">Themes and accents</span>
-        </h3>
+    <div className={`${className}`}>
+      <div className="flex items-center p-0 h-6 bg-accent px-3">
+        <span></span>
+        <p className="text-black overflow-clip pr-2 text-ui">Appearance</p>
+        <div className="flex items-center bg-black h-px w-full" />
+        <p className="pl-2 text-ui">Hello</p>
       </div>
-
-      {/* Tablist */}
-      <div
-        role="tablist"
-        aria-label="Theme"
-        className="flex flex-wrap gap-px overflow-hidden rounded-card border border-accent/20 bg-accent/20 text-ui"
-      >
+      <p className="text-ui p-3">Select a color scheme and accent </p>
+      {/* themes */}
+      <div className=" flex flex-col items-start overflow-scroll h-40 border border-accent/20 m-3">
         {themes.map(({ name, class: value }) => {
           const active = theme === value;
           return (
-            <button
-              key={value}
-              onClick={() => setTheme(value)}
-              className={`flex-1 basis-1/3 cursor-pointer px-3 py-1.5 transition-colors sm:basis-0
-                   ${active ? "bg-accent text-surface-base" : "bg-surface-elevated text-fg-muted hover:bg-surface-hovered hover:text-accent"}`}
-            >
-              <span aria-hidden="true">{active ? "●" : "○"}</span>
-              {name.toLocaleLowerCase()}
+            <button className="" onClick={() => setTheme(value)}>
+              <span className={`${active ? 'text-accent' : ''}`}>
+                <span className="mr-2">[{active ? <span>x</span> : " "}]</span>
+                {name}
+              </span>
             </button>
           );
         })}
       </div>
+      {/* accents */}
+      <div className="p-3">{children}</div>
     </div>
   );
 };

@@ -99,16 +99,15 @@ export default async function Home() {
 
         {/* Page settings Themes etc ....  */}
         <TerminalSection id="bin" label="bin" title={["system", "settings"]}>
-          <div className="flex flex-col gap-2 ">
+          <div className="flex  gap-2 ">
             {/* Minimap */}
             <div className="box flex-1">
               <MiniMap />
             </div>
             {/* Site themes and accents */}
-            <div className="flex flex-col gap-4 box p-4">
-                <ThemeSwitcher />
-                <AccentSwitcher/>
-            </div>
+            <ThemeSwitcher className="box border  overflow-hidden">
+              <AccentSwitcher />
+            </ThemeSwitcher>
           </div>
           {/* <AppearanceSection /> */}
         </TerminalSection>

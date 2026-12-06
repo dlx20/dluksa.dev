@@ -169,6 +169,125 @@
     --fg-base: 25 32% 16%;
     --fg-muted: 28 16% 34%;
   }
+  /* Gruvbox: warm retro brown, orange and yellow */
+.gruvbox {
+  --surface-base: 0 0% 16%;
+  --surface-elevated: 20 3% 19%;
+  --surface-hovered: 20 5% 22%;
+  --primary: 27 99% 55%;
+  --accent: 42 95% 58%;
+  --border: 28 10% 36%;
+  --fg-base: 43 59% 81%;
+  --fg-muted: 35 17% 59%;
+}
+
+/* Nord: cool arctic blue-grey */
+.nord {
+  --surface-base: 220 16% 22%;
+  --surface-elevated: 222 16% 28%;
+  --surface-hovered: 220 17% 32%;
+  --primary: 193 43% 67%;
+  --accent: 210 34% 63%;
+  --border: 220 16% 36%;
+  --fg-base: 219 28% 88%;
+  --fg-muted: 219 14% 70%;
+}
+
+/* Tokyo Night: deep navy, soft blue and lavender */
+.tokyonight {
+  --surface-base: 235 19% 13%;
+  --surface-elevated: 229 26% 16%;
+  --surface-hovered: 228 23% 21%;
+  --primary: 221 89% 72%;
+  --accent: 261 85% 79%;
+  --border: 229 24% 31%;
+  --fg-base: 229 73% 86%;
+  --fg-muted: 229 35% 75%;
+}
+
+/* Rosé Pine: muted purple night with a rose glow */
+.rosepine {
+  --surface-base: 249 22% 12%;
+  --surface-elevated: 247 23% 15%;
+  --surface-hovered: 248 25% 18%;
+  --primary: 2 55% 83%;
+  --accent: 267 57% 78%;
+  --border: 248 13% 36%;
+  --fg-base: 245 50% 91%;
+  --fg-muted: 249 15% 62%;
+}
+
+/* Catppuccin Mocha: pastel on dark slate */
+.mocha {
+  --surface-base: 240 21% 15%;
+  --surface-elevated: 237 16% 23%;
+  --surface-hovered: 234 13% 31%;
+  --primary: 23 92% 75%;
+  --accent: 267 84% 81%;
+  --border: 233 12% 39%;
+  --fg-base: 226 64% 88%;
+  --fg-muted: 228 24% 72%;
+}
+
+/* Dracula: classic purple and pink */
+.dracula {
+  --surface-base: 231 15% 18%;
+  --surface-elevated: 231 15% 24%;
+  --surface-hovered: 232 14% 31%;
+  --primary: 326 100% 74%;
+  --accent: 265 89% 78%;
+  --border: 225 27% 51%;
+  --fg-base: 60 30% 96%;
+  --fg-muted: 231 15% 70%;
+}
+
+/* Everforest: soft forest green, easy on the eyes */
+.everforest {
+  --surface-base: 204 13% 20%;
+  --surface-elevated: 199 13% 24%;
+  --surface-hovered: 199 12% 27%;
+  --primary: 19 70% 68%;
+  --accent: 83 34% 63%;
+  --border: 204 9% 34%;
+  --fg-base: 41 34% 75%;
+  --fg-muted: 135 7% 64%;
+}
+
+/* Solarized Light: the classic cream with blue and orange */
+.solarized {
+  --surface-base: 44 87% 94%;
+  --surface-elevated: 46 42% 88%;
+  --surface-hovered: 45 30% 83%;
+  --primary: 18 80% 44%;
+  --accent: 205 69% 40%;
+  --border: 186 8% 55%;
+  --fg-base: 192 81% 14%;
+  --fg-muted: 194 14% 40%;
+}
+
+/* Catppuccin Latte: cool pastel light */
+.latte {
+  --surface-base: 220 23% 95%;
+  --surface-elevated: 220 22% 92%;
+  --surface-hovered: 220 21% 89%;
+  --primary: 22 99% 52%;
+  --accent: 266 85% 58%;
+  --border: 228 11% 65%;
+  --fg-base: 234 16% 35%;
+  --fg-muted: 233 10% 47%;
+}
+
+/* Rosé Pine Dawn: warm blush paper */
+.dawn {
+  --surface-base: 32 57% 95%;
+  --surface-elevated: 28 40% 92%;
+  --surface-hovered: 10 9% 86%;
+  --primary: 3 53% 67%;
+  --accent: 268 21% 57%;
+  --border: 257 9% 61%;
+  --fg-base: 248 19% 40%;
+  --fg-muted: 248 12% 52%;
+}
 }
 
 @theme {
