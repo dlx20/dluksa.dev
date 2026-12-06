@@ -1,8 +1,7 @@
 "use client";
 
-import { themes, useActiveTheme } from "@/lib/theme";
+import { themes, useActiveTheme, useAccent } from "@/lib/theme";
 import { ReactNode } from "react";
-import { MdOutlinePalette } from "react-icons/md";
 
 type ThemeSwitcherProps = {
   children?: ReactNode;
@@ -11,29 +10,44 @@ type ThemeSwitcherProps = {
 
 const ThemeSwitcher = ({ children, className }: ThemeSwitcherProps) => {
   const { theme, setTheme } = useActiveTheme();
+  const activeAccent = useAccent().replace("--color-", "").replaceAll("-", " ");
 
   return (
     <div className={`${className}`}>
-      <div className="flex items-center p-0 h-6 bg-accent px-3">
-        <span></span>
-        <p className="text-black overflow-clip pr-2 text-ui">Appearance</p>
-        <div className="flex items-center bg-black h-px w-full" />
-        <p className="pl-2 text-ui">Hello</p>
-      </div>
-      <p className="text-ui p-3">Select a color scheme and accent </p>
       {/* themes */}
-      <div className=" flex flex-col items-start overflow-scroll h-40 border border-accent/20 m-3">
-        {themes.map(({ name, class: value }) => {
-          const active = theme === value;
-          return (
-            <button className="" onClick={() => setTheme(value)}>
-              <span className={`${active ? 'text-accent' : ''}`}>
-                <span className="mr-2">[{active ? <span>x</span> : " "}]</span>
-                {name}
-              </span>
-            </button>
-          );
-        })}
+      <div className=" flex gap-2 p-2 ">
+        {/* Status */}
+        <div className="flex-1 box bg-surface-elevated p-2">
+          <h1 className="text-accent">ddev</h1>
+          <span>-------------</span>
+          <ul className="text-accent text-ui flex flex-col">
+            <li className="flex justify-between">
+              <span className="shrink-0 truncate">activeTheme</span>
+              <span>{theme}</span>
+            </li>
+            <li className="flex justify-between"><span>activeAccent:</span> {activeAccent}</li>
+            <li>scheme</li>
+            <li>wm</li>
+            <li>font</li>
+            <li>accent</li>
+          </ul>
+        </div>
+        {/* themes */}
+        <div className="flex flex-col flex-2 box bg-surface-elevated items-start p-2 gap-2">
+          {themes.map(({ name, class: value }) => {
+            const active = theme === value;
+            return (
+              <button key={name} className="" onClick={() => setTheme(value)}>
+                <span className={`${active ? "text-accent" : ""}`}>
+                  <span className="mr-2">
+                    [{active ? <span>x</span> : " "}]
+                  </span>
+                  {name}
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
       {/* accents */}
       <div className="p-3">{children}</div>

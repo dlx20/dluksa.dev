@@ -169,127 +169,41 @@
     --fg-base: 25 32% 16%;
     --fg-muted: 28 16% 34%;
   }
-  /* Gruvbox: warm retro brown, orange and yellow */
-.gruvbox {
-  --surface-base: 0 0% 16%;
-  --surface-elevated: 20 3% 19%;
-  --surface-hovered: 20 5% 22%;
-  --primary: 27 99% 55%;
-  --accent: 42 95% 58%;
-  --border: 28 10% 36%;
-  --fg-base: 43 59% 81%;
-  --fg-muted: 35 17% 59%;
 }
 
-/* Nord: cool arctic blue-grey */
-.nord {
-  --surface-base: 220 16% 22%;
-  --surface-elevated: 222 16% 28%;
-  --surface-hovered: 220 17% 32%;
-  --primary: 193 43% 67%;
-  --accent: 210 34% 63%;
-  --border: 220 16% 36%;
-  --fg-base: 219 28% 88%;
-  --fg-muted: 219 14% 70%;
+
+
+
+
+
+
+/* Color scheme */
+@theme {
+
+  /* Surfaces */
+  --color-surface-base: hsl(var(--surface-base));
+  --color-surface-elevated: hsl(var(--surface-elevated));
+  --color-surface-hovered: hsl(var(--surface-hovered));
+  --color-fg-base: hsl(var(--fg-base));
+  --color-fg-muted: hsl(var(--fg-muted));
+  
+  
+  /* Brand */
+  --color-primary: hsl(var(--primary));
+  --color-accent: hsl(var(--accent));
+  --color-border: hsl(var(--border));
+
+
+  /* Info */
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-danger: hsl(var(--danger));
+
+
 }
 
-/* Tokyo Night: deep navy, soft blue and lavender */
-.tokyonight {
-  --surface-base: 235 19% 13%;
-  --surface-elevated: 229 26% 16%;
-  --surface-hovered: 228 23% 21%;
-  --primary: 221 89% 72%;
-  --accent: 261 85% 79%;
-  --border: 229 24% 31%;
-  --fg-base: 229 73% 86%;
-  --fg-muted: 229 35% 75%;
-}
 
-/* Rosé Pine: muted purple night with a rose glow */
-.rosepine {
-  --surface-base: 249 22% 12%;
-  --surface-elevated: 247 23% 15%;
-  --surface-hovered: 248 25% 18%;
-  --primary: 2 55% 83%;
-  --accent: 267 57% 78%;
-  --border: 248 13% 36%;
-  --fg-base: 245 50% 91%;
-  --fg-muted: 249 15% 62%;
-}
-
-/* Catppuccin Mocha: pastel on dark slate */
-.mocha {
-  --surface-base: 240 21% 15%;
-  --surface-elevated: 237 16% 23%;
-  --surface-hovered: 234 13% 31%;
-  --primary: 23 92% 75%;
-  --accent: 267 84% 81%;
-  --border: 233 12% 39%;
-  --fg-base: 226 64% 88%;
-  --fg-muted: 228 24% 72%;
-}
-
-/* Dracula: classic purple and pink */
-.dracula {
-  --surface-base: 231 15% 18%;
-  --surface-elevated: 231 15% 24%;
-  --surface-hovered: 232 14% 31%;
-  --primary: 326 100% 74%;
-  --accent: 265 89% 78%;
-  --border: 225 27% 51%;
-  --fg-base: 60 30% 96%;
-  --fg-muted: 231 15% 70%;
-}
-
-/* Everforest: soft forest green, easy on the eyes */
-.everforest {
-  --surface-base: 204 13% 20%;
-  --surface-elevated: 199 13% 24%;
-  --surface-hovered: 199 12% 27%;
-  --primary: 19 70% 68%;
-  --accent: 83 34% 63%;
-  --border: 204 9% 34%;
-  --fg-base: 41 34% 75%;
-  --fg-muted: 135 7% 64%;
-}
-
-/* Solarized Light: the classic cream with blue and orange */
-.solarized {
-  --surface-base: 44 87% 94%;
-  --surface-elevated: 46 42% 88%;
-  --surface-hovered: 45 30% 83%;
-  --primary: 18 80% 44%;
-  --accent: 205 69% 40%;
-  --border: 186 8% 55%;
-  --fg-base: 192 81% 14%;
-  --fg-muted: 194 14% 40%;
-}
-
-/* Catppuccin Latte: cool pastel light */
-.latte {
-  --surface-base: 220 23% 95%;
-  --surface-elevated: 220 22% 92%;
-  --surface-hovered: 220 21% 89%;
-  --primary: 22 99% 52%;
-  --accent: 266 85% 58%;
-  --border: 228 11% 65%;
-  --fg-base: 234 16% 35%;
-  --fg-muted: 233 10% 47%;
-}
-
-/* Rosé Pine Dawn: warm blush paper */
-.dawn {
-  --surface-base: 32 57% 95%;
-  --surface-elevated: 28 40% 92%;
-  --surface-hovered: 10 9% 86%;
-  --primary: 3 53% 67%;
-  --accent: 268 21% 57%;
-  --border: 257 9% 61%;
-  --fg-base: 248 19% 40%;
-  --fg-muted: 248 12% 52%;
-}
-}
-
+/* Fonts, texts, animations */
 @theme {
   --font-ubuntu-mono: var(--font-ubuntu-mono);
 
@@ -302,27 +216,40 @@
   --tracking-default: 0.06rem;
   --tracking-wide: 0.08rem;
   --radius-card: 0.5rem;
-
-  --color-surface-base: hsl(var(--surface-base));
-  --color-surface-elevated: hsl(var(--surface-elevated));
-  --color-surface-hovered: hsl(var(--surface-hovered));
-  --color-primary: hsl(var(--primary));
-  --color-accent: hsl(var(--accent));
-  --color-border: hsl(var(--border));
-  --color-fg-base: hsl(var(--fg-base));
-  --color-fg-muted: hsl(var(--fg-muted));
-  --color-success: hsl(var(--success));
-  --color-warning: hsl(var(--warning));
-  --color-danger: hsl(var(--danger));
-
   --animate-blink: blink 3s steps(1) infinite;
 
   @keyframes blink {
+
     0%,
-    100% { opacity: 1; }
-    20% { opacity: 0; }
+    100% {
+      opacity: 1;
+    }
+
+    20% {
+      opacity: 0;
+    }
   }
+
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 @layer utilities {
@@ -333,37 +260,18 @@
 }
 
 
+
 @layer components {
 
   .btn {
-    @apply cursor-pointer border border-accent/20 px-1 py-1 rounded-card text-fg-muted text-body hover:border-accent/40 hover:text-accent    
+    @apply cursor-pointer border border-accent/20 px-1 py-1 rounded-card text-fg-muted text-body hover:border-accent/40 hover:text-accent
   }
 
   .box {
-    @apply relative rounded-card border border-accent/20 bg-surface-elevated/30   
+    @apply relative rounded-card border border-accent/20 bg-surface-elevated/30
+  }
+  .box-active {
+    @apply border border-accent
   }
 
-}
-/* ===========================================================================
-   Prose — rendered markdown, using the active theme's colors
-   =========================================================================== */
-/* The typography plugin resets these variables on paragraphs too */
-.prose,
-.prose p {
-  --tw-prose-body: var(--color-fg-base);
-  --tw-prose-headings: var(--color-accent);
-  --tw-prose-lead: var(--color-fg-muted);
-  --tw-prose-links: var(--color-accent);
-  --tw-prose-bold: var(--color-fg-base);
-  --tw-prose-counters: var(--color-fg-muted);
-  --tw-prose-bullets: var(--color-fg-muted);
-  --tw-prose-hr: var(--color-border);
-  --tw-prose-quotes: var(--color-fg-muted);
-  --tw-prose-quote-borders: var(--color-border);
-  --tw-prose-captions: var(--color-fg-muted);
-  --tw-prose-code: var(--color-accent);
-  --tw-prose-pre-code: var(--color-fg-base);
-  --tw-prose-pre-bg: var(--color-surface-elevated);
-  --tw-prose-th-borders: var(--color-border);
-  --tw-prose-td-borders: var(--color-border);
 }

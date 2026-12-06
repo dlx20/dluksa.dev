@@ -2,23 +2,14 @@
 
 import { AccentColors, setAccent, useAccent } from "@/lib/theme";
 
-const sizes = {
-  sm: "size-5",
-  lg: "size-8",
-} as const;
-
 type accentSwitcherProps = {
-  size?: keyof typeof sizes;
   className?: string;
 };
 
 const accentName = (color: string) =>
   color.replace("--color-", " ").replaceAll("-", " ");
 
-export default function AccentSwitcher({
-  size = "sm",
-  className,
-}: accentSwitcherProps) {
+export default function AccentSwitcher({ className }: accentSwitcherProps) {
   const activeAccent = useAccent();
 
   return (
@@ -51,10 +42,8 @@ export default function AccentSwitcher({
               {accentName(color)}
             </span>
           </button>
-          
         );
       })}
-      
     </div>
   );
 }
