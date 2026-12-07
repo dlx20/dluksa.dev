@@ -2,16 +2,20 @@
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 
+// Color scheme
 
 // Themes
 export const themes = [
-  { name: "Ashlight", class: "ashlight" },
-  { name: "Cream", class: "cream" },
-  { name: "Palenight", class: "palenight" },
-  { name: "Void", class: "void" },
-  { name: "Cyberpunk", class: "cyberpunk" },
-];
+  { name: "Ashlight", class: "ashlight", scheme: "light" },
+  { name: "Cream", class: "cream", scheme: "light" },
+  { name: "Palenight", class: "palenight", scheme: "dark" },
+  { name: "Void", class: "void", scheme: "dark" },
+  { name: "Cyberpunk", class: "cyberpunk", scheme: "dark" },
+] as const satisfies readonly { name: string; class: string; scheme: Scheme }[];
 
+export type Scheme = "light" | "dark";
+export type ThemeId = (typeof themes)[number]['class']
+export const THEME_IDS: string[] = themes.map((t)=> t.scheme)
 // Accent colors
 
 export const AccentColors = [
@@ -26,7 +30,13 @@ export const AccentColors = [
 
 // accent caching ///////////////////////////////////////////////////////////////////////////////
 const STORAGE_KEY = "accent-color";
-export const DEFAULT_ACCENT = "";
+const SCHEME_KEY = "scheme";
+
+export function getScheme(id?: string): Scheme {
+  return themes.find((t) => t.class === id)?.scheme ?? "dark";
+}
+
+export const DEFAULT_ACCENT = "--color-sage-green";
 const listeners = new Set<() => void>();
 
 export const subscribe = (listener: () => void) => {
@@ -53,9 +63,15 @@ export const applyAccent = (accent: string): void => {
     `var(${accent})`,
   );
 };
+
 export const setAccent = (accent: string): void => {
   localStorage.setItem(STORAGE_KEY, accent);
+
   applyAccent(accent);
+  listeners.forEach((listener) => listener());
+};
+export const setScheme = (scheme: string): void => {
+  localStorage.setItem(SCHEME_KEY, scheme);
   listeners.forEach((listener) => listener());
 };
 
@@ -67,17 +83,24 @@ export const restoreAccent = (): void => {
 export const useAccent = () =>
   useSyncExternalStore(subscribe, getAccent, getDefaultAccent);
 
-
 const subscribeNoop = () => () => {};
+
 export const useActiveTheme = () => {
-  const { theme, setTheme } = useTheme();
+  const {theme, setTheme } = useTheme();
   const hydrated = useSyncExternalStore(
     subscribeNoop,
     () => true,
     () => false,
   );
-  return { theme: hydrated ? theme : undefined, setTheme };
+  return { theme: hydrated ? theme : undefined, setTheme};
 };
+
+// src/lib/theme.ts
+export function useScheme(): Scheme {
+  const { resolvedTheme } = useTheme();
+  const hydrated = useSyncExternalStore(subscribeNoop, () => true, () => false);
+  return getScheme(hydrated ? resolvedTheme : undefined);
+}
 
 
 /////////////////////////////////////////////////////////////////////////////////////////////////

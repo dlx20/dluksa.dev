@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import type { ThemeProviderProps } from "next-themes";
 import Header from "@/components/Header";
 import { Suspense } from "react";
+import { THEME_IDS } from "@/lib/theme";
 
 // Themes properties
 const THEME_PROPS = {
