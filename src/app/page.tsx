@@ -105,7 +105,7 @@ export default async function Home() {
               <MiniMap />
             </div>
             {/* Site themes and accents */}
-            <ThemeSwitcher className="box border  overflow-hidden">
+            <ThemeSwitcher className="box border flex flex-col gap-2 overflow-hidden">
               <AccentSwitcher />
             </ThemeSwitcher>
           </div>

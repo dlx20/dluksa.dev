@@ -1,6 +1,6 @@
 "use client";
 
-import { themes, useActiveTheme, useAccent,useScheme  } from "@/lib/theme";
+import { themes, useActiveTheme, useAccent, useScheme } from "@/lib/theme";
 import { ReactNode } from "react";
 
 type ThemeSwitcherProps = {
@@ -9,7 +9,7 @@ type ThemeSwitcherProps = {
 };
 
 const ThemeSwitcher = ({ children, className }: ThemeSwitcherProps) => {
-  const {  theme, setTheme } = useActiveTheme();
+  const { theme, setTheme } = useActiveTheme();
   const scheme = useScheme();
 
   const activeAccent = useAccent().replace("--color-", "").replaceAll("-", " ");
@@ -17,11 +17,11 @@ const ThemeSwitcher = ({ children, className }: ThemeSwitcherProps) => {
   return (
     <div className={`${className}`}>
       {/* themes */}
-      <div className=" flex gap-2 p-2 ">
+      <div className=" flex gap-1 p-2 ">
         {/* Status */}
         <div className="flex-1 box bg-surface-elevated p-2">
-          <h1 className="text-accent">ddev</h1>
-          <span>-------------</span>
+          <h3 className="text-accent font-bold">ddev</h3>
+          <span className="flex border-px border-accent/20 border-b mb-2" />
           <ul className="text-ui flex flex-col">
             <li className="flex justify-between">
               <span className="shrink-0 truncate">activeTheme</span>
@@ -35,22 +35,30 @@ const ThemeSwitcher = ({ children, className }: ThemeSwitcherProps) => {
               <span>sheme</span>
               <span className="text-accent">{scheme}</span>
             </li>
-            <li>font</li>
+            <li className="flex justify-between">
+              <span>font</span>
+              <span className="text-accent">{`Ubuntu Mono`}</span>
+            </li>
           </ul>
         </div>
         {/* themes */}
         <div className="flex flex-col flex-2 box bg-surface-elevated items-start p-2 gap-2">
-          {themes.map(({ name, class: value, scheme }) => {
+          {themes.map(({ name, class: value }) => {
             const active = theme === value;
             return (
-              <button key={name} className="" onClick={() => setTheme(value)}>
-                <span className={`${active ? "text-accent" : ""}`}>
-                  <span className="mr-2">
-                    [{active ? <span>x</span> : " "}]
-                  </span>
+              <div className="border flex w-full box ">
+                <button
+                  key={value}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => setTheme(value)}
+                  className="flex gap-3 border-l-2 border-transparent pl-2 aria-checked:border-accent aria-checked:text-accent"
+                >
+                  <span>[{active ? "x" : "\u00a0"}]</span>
                   {name}
-                </span>
-              </button>
+                </button>
+              </div>
             );
           })}
         </div>
