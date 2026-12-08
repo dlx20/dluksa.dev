@@ -14,8 +14,8 @@ export const themes = [
 ] as const satisfies readonly { name: string; class: string; scheme: Scheme }[];
 
 export type Scheme = "light" | "dark";
-export type ThemeId = (typeof themes)[number]['class']
-export const THEME_IDS: string[] = themes.map((t)=> t.scheme)
+export type ThemeId = (typeof themes)[number]["class"];
+export const THEME_IDS: string[] = themes.map((t) => t.scheme);
 // Accent colors
 
 export const AccentColors = [
@@ -31,6 +31,7 @@ export const AccentColors = [
 // accent caching ///////////////////////////////////////////////////////////////////////////////
 const STORAGE_KEY = "accent-color";
 const SCHEME_KEY = "scheme";
+const LAST_KEY = (s: Scheme) => `last-${s}-theme`;
 
 export function getScheme(id?: string): Scheme {
   return themes.find((t) => t.class === id)?.scheme ?? "dark";
@@ -86,21 +87,40 @@ export const useAccent = () =>
 const subscribeNoop = () => () => {};
 
 export const useActiveTheme = () => {
-  const {theme, setTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const hydrated = useSyncExternalStore(
     subscribeNoop,
     () => true,
     () => false,
   );
-  return { theme: hydrated ? theme : undefined, setTheme};
+  return { theme: hydrated ? theme : undefined, setTheme };
 };
 
 // src/lib/theme.ts
-export function useScheme(): Scheme {
-  const { resolvedTheme } = useTheme();
-  const hydrated = useSyncExternalStore(subscribeNoop, () => true, () => false);
-  return getScheme(hydrated ? resolvedTheme : undefined);
-}
+export function useScheme() {
+  const { resolvedTheme, setTheme } = useTheme();
+  const hydrated = useSyncExternalStore(
+    subscribeNoop,
+    () => true,
+    () => false,
+  );
+  const scheme = getScheme(hydrated ? resolvedTheme : undefined);
 
+  const setScheme = (next: Scheme) => {
+    if (next === scheme) return;
+    if (resolvedTheme) localStorage.setItem(LAST_KEY(scheme), resolvedTheme);
+
+    const remembered = localStorage.getItem(LAST_KEY(next));
+    const fallback = themes.find((t) => t.scheme === next)!.class;
+    const target = themes.some(
+      (t) => t.class === remembered && t.scheme === next,
+    )
+      ? remembered!
+      : fallback;
+    setTheme(target);
+  };
+  const toggleScheme = () => setScheme(scheme === "dark" ? "light" : "dark");
+  return { scheme, setScheme, toggleScheme };
+}
 
 /////////////////////////////////////////////////////////////////////////////////////////////////

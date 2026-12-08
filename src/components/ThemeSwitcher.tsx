@@ -1,7 +1,8 @@
 "use client";
 
 import { themes, useActiveTheme, useAccent, useScheme } from "@/lib/theme";
-import { ReactNode } from "react";
+import { act, ReactNode } from "react";
+import { FiSun, FiMoon } from "react-icons/fi";
 
 type ThemeSwitcherProps = {
   children?: ReactNode;
@@ -10,71 +11,54 @@ type ThemeSwitcherProps = {
 
 const ThemeSwitcher = ({ children, className }: ThemeSwitcherProps) => {
   const { theme, setTheme } = useActiveTheme();
-  const scheme = useScheme();
+  const { scheme, setScheme, toggleScheme } = useScheme();
 
   const activeAccent = useAccent().replace("--color-", "").replaceAll("-", " ");
 
   return (
-    <div className={`${className}`}>
+    <div className={`${className} p-4 text-ui`}>
       {/* themes */}
-      <div className=" flex gap-1 p-2 ">
-        {/* Status */}
-        <div className="flex-1 box bg-surface-elevated p-2">
-          <div>
-            <h3 className="text-accent font-bold">ddev</h3>
-            <span className="flex border-px border-accent/20 border-b mb-2" />
-          </div>
-          <ul className="text-ui flex flex-col">
-            <li className="flex justify-between">
-              <span className="shrink-0 truncate">activeTheme</span>
-              <span className="text-accent">{theme}</span>
-            </li>
-            <li className="flex justify-between">
-              <span>activeAccent:</span>
-              <span className="text-accent">{activeAccent}</span>
-            </li>
-            <li className="flex justify-between">
-              <span>sheme</span>
-              <span className="text-accent">{scheme}</span>
-            </li>
-            <li className="flex justify-between">
-              <span>font</span>
-              <span className="text-accent">{`Ubuntu Mono`}</span>
-            </li>
-          </ul>
-          <div className="flex w-full justify-evenly items-center gap-1 ">
-            <div className="flex-2 rounded-full bg-accent h-1.25 " />
-            <div className="flex-1 rounded-full bg-primary h-1.25 " />
-            <div className="flex-1 rounded-full bg-fg-muted h-1.25  " />
-          </div>
+      <div className=" flex flex-col gap-4">
+        <div className="flex items-center justify-between">
+          <h3 className="">$ ls -l /themes</h3>
+
+          <button
+            onClick={toggleScheme}
+            className={`flex items-center justify-between  gap-6 box p-2 w-30`}
+          >
+            <span
+              className={`absolute box w-14 rounded-md inset-1 bg-accent/20 h-[calc(100%-8px)]  transition-transform ${scheme === "dark" ? "translate-x-full" : "translate-x-0"}`}
+            />
+            <div className="flex items-center w-full justify-between">
+              <span className="flex items-center gap-1">
+                <FiMoon />
+                dark
+              </span>
+              <span className="flex items-center gap-1">
+                <FiSun />
+                light
+              </span>
+            </div>
+          </button>
         </div>
         {/* themes */}
-        <div className="flex flex-col flex-2 box bg-surface-elevated items-start">
+        <div className="flex gap-2">
           {themes.map(({ name, class: value, scheme }) => {
             const active = theme === value;
             return (
               <button
-                key={value}
-                type="button"
-                role="radio"
-                aria-checked={active}
+                key={name}
                 onClick={() => setTheme(value)}
-                className={`relative cursor-pointer text-ui w-full flex ${active ? "bg-accent/30 text-accent" : ""}`}
+                className={`cursor-pointer p-1 px-3 box rounded-full ${active ? "bg-accent/10 border-accent" : ""}`}
               >
-                <div className="p-1 px-2 flex ml-4 w-full ">
-                  <span className="mr-3">&gt; </span>
-                  <span className="w-full flex justify-between text-ui ">
-                    <span>{name}</span>
-                    <span className="">~/{scheme}</span>
-                  </span>
-                </div>
+                {name}
               </button>
             );
           })}
         </div>
       </div>
       {/* accents */}
-      <div className="p-3">{children}</div>
+      <div className="">{children}</div>
     </div>
   );
 };
