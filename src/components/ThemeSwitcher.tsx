@@ -40,7 +40,7 @@ const ThemeSwitcher = ({ children, className }: ThemeSwitcherProps) => {
           </button>
         </div>
         {/* themes */}
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {themes.map(({ name, class: value, scheme: themeScheme }) => {
             const active = theme === value;
             return (
@@ -48,7 +48,7 @@ const ThemeSwitcher = ({ children, className }: ThemeSwitcherProps) => {
                 disabled={scheme != themeScheme}
                 key={name}
                 onClick={() => setTheme(value)}
-                className={`flex flex-wrap border-[1.5px] border-accent/30 p-1 px-3 box rounded-full ${scheme !== themeScheme ? "cursor-not-allowed border-fg-base/30 text-fg-base/50 opacity-40" : "cursor-pointer "} ${active ? "bg-accent/10 border-accent" : ""}`}
+                className={`border-[1.5px] border-accent/30 p-1 px-3 box rounded-full ${scheme !== themeScheme ? "cursor-not-allowed border-fg-base/30 text-fg-base/50 opacity-40" : "cursor-pointer "} ${active ? "bg-accent/10 border-accent" : ""}`}
               >
                 {name}
               </button>
