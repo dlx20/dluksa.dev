@@ -12,6 +12,7 @@ type ThemeSwitcherProps = {
 const ThemeSwitcher = ({ children, className }: ThemeSwitcherProps) => {
   const { theme, setTheme } = useActiveTheme();
   const { scheme, setScheme, toggleScheme } = useScheme();
+  const accent = useAccent()
 
   return (
     <div className={`${className} p-4 text-ui`}>
@@ -58,6 +59,7 @@ const ThemeSwitcher = ({ children, className }: ThemeSwitcherProps) => {
       </div>
       {/* accents */}
       <div className="">{children}</div>
+      <div className="sm:hidden">accent: <span className="text-accent">{accent}</span></div>
     </div>
   );
 };
