@@ -99,7 +99,7 @@ export default async function Home() {
 
         {/* Page settings Themes etc ....  */}
         <TerminalSection id="bin" label="bin" title={["system", "settings"]}>
-          <div className="flex gap-4">
+          <div className="flex flex-col md:flex-row gap-4">
             {/* Minimap */}
             <div className="box flex-1">
               <MiniMap />
