@@ -13,8 +13,6 @@ const ThemeSwitcher = ({ children, className }: ThemeSwitcherProps) => {
   const { theme, setTheme } = useActiveTheme();
   const { scheme, setScheme, toggleScheme } = useScheme();
 
-  const activeAccent = useAccent().replace("--color-", "").replaceAll("-", " ");
-
   return (
     <div className={`${className} p-4 text-ui`}>
       {/* themes */}
@@ -24,10 +22,10 @@ const ThemeSwitcher = ({ children, className }: ThemeSwitcherProps) => {
 
           <button
             onClick={toggleScheme}
-            className={`flex items-center justify-between  gap-6 box p-2 w-30`}
+            className={`cursor-pointer flex items-center justify-between  gap-6 box p-2 w-30`}
           >
             <span
-              className={`absolute box w-14 rounded-md inset-1 bg-accent/20 h-[calc(100%-8px)]  transition-transform ${scheme === "dark" ? "translate-x-full" : "translate-x-0"}`}
+              className={`absolute box w-14 rounded-md inset-1 bg-accent/20 h-[calc(100%-8px)]  transition-transform ${scheme === "light" ? "translate-x-full" : "translate-x-0"}`}
             />
             <div className="flex items-center w-full justify-between">
               <span className="flex items-center gap-1">
@@ -43,13 +41,14 @@ const ThemeSwitcher = ({ children, className }: ThemeSwitcherProps) => {
         </div>
         {/* themes */}
         <div className="flex gap-2">
-          {themes.map(({ name, class: value, scheme }) => {
+          {themes.map(({ name, class: value, scheme: themeScheme }) => {
             const active = theme === value;
             return (
               <button
+                disabled={scheme != themeScheme}
                 key={name}
                 onClick={() => setTheme(value)}
-                className={`cursor-pointer p-1 px-3 box rounded-full ${active ? "bg-accent/10 border-accent" : ""}`}
+                className={`cursor-pointer border-[1.5px] p-1 px-3 box  rounded-full ${scheme !== themeScheme ? "border-fg-base/30 text-fg-base/50" : ""} ${active ? "bg-accent/10 border-accent" : ""}`}
               >
                 {name}
               </button>
