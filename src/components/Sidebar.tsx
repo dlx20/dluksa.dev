@@ -10,6 +10,7 @@ import AccentSwitcher from "./AccentSwitcher";
 import Socials from "./Socials";
 import { time } from "console";
 import WidgetsStack from "./widgets/WidgetsStack";
+import ThemeSwitcher from "./ThemeSwitcher";
 
 // Panes/Sections titles
 const PANES = ["nav", "widgets", "theme", "accent", "net"] as const;
@@ -133,27 +134,12 @@ export default function Sidebar({ open, onClose, time }: SidebarProps) {
           <section className="flex flex-col border-t border-accent/25">
             <Pane {...pane(2)} className="flex-1">
               <div className="flex flex-col">
-                {themes.map(({ name, class: value }) => {
-                  const active = theme === value;
-                  return (
-                    <button
-                      key={value}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setTheme(value)}
-                      className={`flex cursor-pointer items-center gap-2 rounded px-1 py-0.5 text-left transition-colors hover:text-accent ${active ? "text-accent" : "text-fg-muted"}`}
-                    >
-                      <span aria-hidden="true">{active ? "●" : "○"}</span>
-                      {name.toLocaleLowerCase()}
-                    </button>
-                  );
-                })}
+                <ThemeSwitcher className="flex flex-col gap-4" size="compact">
+                  <AccentSwitcher />
+                </ThemeSwitcher>
               </div>
             </Pane>
 
-            <Pane {...pane(3)} className=" border-l border-accent/25">
-              <AccentSwitcher className="flex-wrap" />
-            </Pane>
           </section>
           {/* Socials */}
           <Pane {...pane(4)} className="border-t border-accent/25">
