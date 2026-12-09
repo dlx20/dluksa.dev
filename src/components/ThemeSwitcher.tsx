@@ -15,13 +15,19 @@ const SCHEMES: { id: Scheme; Icon: typeof FiMoon }[] = [
   { id: "light", Icon: FiSun },
 ];
 
-const ThemeSwitcher = ({ children, className = "", size = "normal" }: ThemeSwitcherProps) => {
+const ThemeSwitcher = ({
+  children,
+  className = "",
+  size = "normal",
+}: ThemeSwitcherProps) => {
   const { theme, setTheme } = useActiveTheme();
   const { scheme, setScheme } = useScheme();
   const compact = size === "compact";
 
   return (
-    <div className={`flex flex-col text-ui ${compact ? "gap-3" : "gap-4"} ${className}`}>
+    <div
+      className={`flex flex-col text-ui ${compact ? "gap-3" : "gap-4"} ${className}`}
+    >
       {/* heading + scheme toggle (homepage only) */}
       {!compact && (
         <div className="flex items-center justify-between gap-3">
@@ -31,16 +37,20 @@ const ThemeSwitcher = ({ children, className = "", size = "normal" }: ThemeSwitc
       )}
 
       {/* theme pills */}
-      <div role="radiogroup" aria-label="Theme" className="flex flex-wrap gap-1">
+      <div
+        role="radiogroup"
+        aria-label="Theme"
+        className="flex flex-wrap gap-1"
+      >
         {themes.map(({ name, class: value, scheme: themeScheme }) => {
           const active = theme === value;
           const match = themeScheme === scheme;
 
           const style = active
-            ? "border-accent bg-accent text-surface-base"                                  // selected
+            ? "border-accent bg-accent text-surface-base"
             : match
-              ? "border-accent/40 text-fg-base hover:border-accent hover:bg-accent/10"      // fits scheme
-              : "border-dashed border-fg-muted/50 text-fg-muted hover:border-fg-muted hover:text-fg-base"; // other scheme
+              ? "border-accent/40 text-fg-base hover:border-accent hover:bg-accent/10"
+              : "border-dashed border-fg-muted/50 text-fg-muted hover:border-fg-muted hover:text-fg-base";
 
           return (
             <button
@@ -63,12 +73,22 @@ const ThemeSwitcher = ({ children, className = "", size = "normal" }: ThemeSwitc
   );
 };
 
-function SchemeToggle({ scheme, onChange }: { scheme: Scheme; onChange: (next: Scheme) => void }) {
+function SchemeToggle({
+  scheme,
+  onChange,
+}: {
+  scheme: Scheme;
+  onChange: (next: Scheme) => void;
+}) {
   return (
-    <div role="radiogroup" aria-label="Color scheme" className="box relative grid grid-cols-2 p-1">
+    <div
+      role="radiogroup"
+      aria-label="Color scheme"
+      className="box relative grid grid-cols-2 p-1"
+    >
       <span
         aria-hidden
-        className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-[6px] bg-accent/20 transition-transform ${
+        className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-md bg-accent/20 transition-transform ${
           scheme === "light" ? "translate-x-full" : ""
         }`}
       />
