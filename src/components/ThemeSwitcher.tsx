@@ -59,7 +59,7 @@ const ThemeSwitcher = ({
               role="radio"
               aria-checked={active}
               onClick={() => setTheme(value)}
-              className={`inline-flex h-7 cursor-pointer items-center rounded-full border px-3 transition-colors ${style}`}
+              className={`inline-flex h-7 cursor-pointer items-center rounded-full border px-3 transition-colors duration-500 ${style}`}
             >
               {name}
             </button>
@@ -88,7 +88,7 @@ function SchemeToggle({
     >
       <span
         aria-hidden
-        className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-md bg-accent/20 transition-transform ${
+        className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-md bg-accent/20 transition-transform duration-300 ${
           scheme === "light" ? "translate-x-full" : ""
         }`}
       />
@@ -99,7 +99,7 @@ function SchemeToggle({
           role="radio"
           aria-checked={scheme === id}
           onClick={() => onChange(id)}
-          className="relative flex cursor-pointer items-center justify-center gap-1 px-3 py-1 text-fg-muted transition-colors hover:text-fg-base aria-checked:text-fg-base"
+          className="relative flex cursor-pointer items-center justify-center gap-1 px-3 py-1 text-fg-muted transition-colors duration-300 hover:text-fg-base aria-checked:text-fg-base"
         >
           <Icon aria-hidden />
           {id}

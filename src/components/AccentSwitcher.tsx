@@ -27,7 +27,7 @@ export default function AccentSwitcher({ className }: accentSwitcherProps) {
             aria-label={accentName(color)}
             aria-pressed={isActive}
             onClick={() => setAccent(color)}
-            className={`group flex h-10 min-w-0 cursor-pointer flex-col justify-end rounded-card p-1.5 text-left transition-[flex-grow,opacity] duration-300
+            className={`group flex h-10 min-w-0 cursor-pointer flex-col justify-end rounded-card p-1.5 text-left transition-[flex-grow,opacity,colors] duration-300
               ${isActive ? "flex-3" : "flex-1 opacity-60 hover:opacity-100"}`}
             style={{
               backgroundColor: `var(${color}) `,
