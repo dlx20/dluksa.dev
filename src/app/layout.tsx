@@ -17,7 +17,8 @@ const THEME_PROPS = {
 // Site fonts
 const ubuntuMono = Ubuntu_Mono({
   variable: "--font-ubuntu-mono",
-  subsets: ["latin"],
+  // latin-ext has the "š" in Lukša
+  subsets: ["latin", "latin-ext"],
   weight: ["400", "700"],
   display: "swap",
 });
@@ -33,7 +34,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={ubuntuMono.variable} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${ubuntuMono.variable} snap-y snap-proximity`}
+      suppressHydrationWarning
+    >
       <body className="scrollbar min-h-screen font-ubuntu-mono bg-surface-base text-fg-base antialiased selection:bg-accent/30">
         <ThemeProvider {...THEME_PROPS}>
           <Suspense>

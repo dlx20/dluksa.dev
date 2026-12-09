@@ -1,3 +1,4 @@
+import Hero from "@/components/Hero";
 import MiniMap from "@/components/MiniMap";
 import ProjectCard from "@/components/ProjectCard";
 import Socials from "@/components/Socials";
@@ -17,9 +18,12 @@ export default async function Home() {
 
   return (
     <div className="w-full text-fg-base">
-      <main className="mx-auto w-full max-w-7xl px-4 pt-8 pb-4 sm:px-6 lg:px-10 lg:pt-12">
+      <main className="mx-auto w-full max-w-7xl px-4 pb-4 sm:px-6 lg:px-10">
+        {/* First screen */}
+        <Hero projects={repos} />
+
         {/* About Section */}
-        <TerminalSection id="usr" label="usr" title={["who", "am", "i"]}>
+        <TerminalSection fullScreen id="usr" label="usr" title={["who", "am", "i"]}>
           <p className="text-subheading leading-8 tracking-wide sm:leading-9">
             I have an MSc in Robotics, AI and Autonomous Systems, and I am
             looking for <span className="emphasize"> Next.js</span> full-stack
@@ -37,7 +41,7 @@ export default async function Home() {
         </TerminalSection>
 
         {/* Now Status */}
-        <TerminalSection id="now" label="now" title={["now", "status"]}>
+        <TerminalSection fullScreen id="now" label="now" title={["now", "status"]}>
           <StatusCard />
         </TerminalSection>
 
@@ -47,7 +51,7 @@ export default async function Home() {
           title={["lab", "notes"]}
         ></TerminalSection> */}
 
-        <TerminalSection id="exe" label="exe" title={["active", "projects"]}>
+        <TerminalSection fullScreen id="exe" label="exe" title={["active", "projects"]}>
           <div className="grid grid-cols-2 gap-2">
             {repos.map((repo) => (
               <ProjectCard key={repo.name} project={repo} />
@@ -56,7 +60,7 @@ export default async function Home() {
         </TerminalSection>
 
         {/* Core Stack / Skills */}
-        <TerminalSection id="sys" label="sys" title={["core", "stack"]}>
+        <TerminalSection fullScreen id="sys" label="sys" title={["core", "stack"]}>
           <div className="grid gap-4 grid-cols-1 sm:grid-cols-2">
             {Skills.map(({ section, technologies }) => (
               <div key={section} className="flex flex-col gap-4">
@@ -96,7 +100,7 @@ export default async function Home() {
         ></TerminalSection> */}
 
         {/* Page settings Themes etc ....  */}
-        <TerminalSection id="bin" label="bin" title={["system", "settings"]}>
+        <TerminalSection fullScreen id="bin" label="bin" title={["system", "settings"]}>
           <div className="grid md:grid-cols-2 gap-2">
             <div className="box">
               <MiniMap />
