@@ -21,7 +21,7 @@ export default async function Home() {
     <div className="w-full text-fg-base">
       <main className="mx-auto w-full max-w-7xl px-4 pt-8 pb-4 sm:px-6 lg:px-10 lg:pt-12">
         {/* About Section */}
-        <TerminalSection id="usr" label="usr" title={["who", "am", "i"]}>
+        <TerminalSection className="" id="usr" label="usr" title={["who", "am", "i"]}>
           <p className="text-subheading leading-8 tracking-wide sm:leading-9">
             I have an MSc in Robotics, AI and Autonomous Systems, and I am
             looking for <span className="emphasize"> Next.js</span> full-stack
