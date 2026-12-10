@@ -37,12 +37,9 @@ const Header = () => {
     getTime,
     getEmptySnapshot,
   );
-  const viewport = useSyncExternalStore(
-    subscribeToResize,
-    getViewport,
-    getEmptySnapshot,
-  );
+
   const pathName = usePathname();
+  console.log(pathName)
 
   // Sidebar controls
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -55,43 +52,30 @@ const Header = () => {
 
   return (
     <>
-      <header className="flex items-center justify-center w-full p-4">
-        {/* Lower header */}
-        <div className="flex justify-between items-center w-full max-w-7xl">
-          <div className="flex justify-center items-center box p-1 px-2">
-            <span>[ddev]</span>
+      <header className="flex items-center justify-center w-full p-2">
+        <div className="flex  items-center bg-surface-elevated gap-1 box rounded-sm max-w-5xl w-full h-10 p-1">
+          <div className="flex items-center justify-center text-ui rounded-sm h-full bg-accent text-surface-base p-1">
+            [ddev]
           </div>
-
-          {/* site navigation */}
-          <nav className="flex items-center justify-center gap-6 lg:gap-10">
-            {navLinks.map(({ title, url }) => (
-              <Link
-                key={title}
-                href={url}
-                className={`hidden text-ui uppercase tracking-wide transition-colors hover:text-accent sm:inline-flex ${
-                  pathName === url || (url !== "/" && pathName.startsWith(url))
-                    ? "text-accent underline underline-offset-4"
-                    : "text-accent/60"
-                }`}
-              >
-                {title}
-              </Link>
-            ))}
-
-            <button
-              aria-label={isOpen ? "Close menu" : "Open menu"}
-              aria-expanded={isOpen}
-              aria-controls="sidebar"
-              className="flex items-center justify-center size-9 shrink-0 cursor-pointer rounded-card border border-accent/25 bg-accent/5 text-accent transition-colors hover:bg-accent/15"
-              onClick={toggleSidebar}
-            >
-              <FaBars size={14} />
-            </button>
+          <nav className="flex items-center w-full">
+            {navLinks.map(({ title, url, icon: Icon }) => {
+              const active = url === pathName;
+              return (
+                <Link key={title} className={`h-full flex items-center gap-1 p-1 ${active? 'bg-accent/30 rounded-sm':''}`} href={url}>
+                  <Icon />
+                  {title}
+                </Link>
+              );
+            })}
           </nav>
+          <div>
+            <div onClick={toggleSidebar} className="flex h-full items-center gap-2">
+              <FaBars size={14} />
+              <Sidebar open={isOpen} onClose={closeSidebar} />
+              menu
+            </div>
+          </div>
         </div>
-        {/* <Sidebar open={isOpen} onClose={closeSidebar} /> */}
-
-        <Sidebar open={isOpen} onClose={closeSidebar} time={time}></Sidebar>
       </header>
     </>
   );

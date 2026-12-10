@@ -1,15 +1,15 @@
-import { FiGithub } from 'react-icons/fi';
+import { FiGithub, FiHome, FiFolder, FiBook, FiFile, FiMail } from 'react-icons/fi';
 import { TbBrandLinkedin } from 'react-icons/tb';
 import { HiOutlineMail } from 'react-icons/hi';
 import { IconType } from 'react-icons';
 
 // Site navigation
-export const navLinks = [
-    { title: 'Home', url: '/' },
-    { title: 'Projects', url: '/projects' },
-    { title: 'Notes', url: '/notes' },
-    { title: 'Resume', url: '/resume' },
-    { title: 'Contact', url: '/contact' },
+export const navLinks: {title: string; url: string, icon: IconType}[] = [
+    { title: 'Home', url: '/', icon: FiHome },
+    { title: 'Projects', url: '/projects', icon: FiFolder },
+    { title: 'Notes', url: '/notes', icon: FiBook },
+    { title: 'Resume', url: '/resume', icon: FiFile },
+    { title: 'Contact', url: '/contact', icon: FiMail },
 ];
 
 // Socials
