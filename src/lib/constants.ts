@@ -4,12 +4,12 @@ import { HiOutlineMail } from 'react-icons/hi';
 import { IconType } from 'react-icons';
 
 // Site navigation
-export const navLinks: {title: string; url: string, icon: IconType}[] = [
-    { title: 'Home', url: '/', icon: FiHome },
-    { title: 'Projects', url: '/projects', icon: FiFolder },
-    { title: 'Notes', url: '/notes', icon: FiBook },
-    { title: 'Resume', url: '/resume', icon: FiFile },
-    { title: 'Contact', url: '/contact', icon: FiMail },
+export const navLinks: {id: string; title: string; url: string, icon: IconType}[] = [
+    { id: '0', title: 'Home', url: '/', icon: FiHome },
+    { id: '1', title: 'Projects', url: '/projects', icon: FiFolder },
+    { id: '2', title: 'Notes', url: '/notes', icon: FiBook },
+    { id: '3', title: 'Resume', url: '/resume', icon: FiFile },
+    { id: '4', title: 'Contact', url: '/contact', icon: FiMail },
 ];
 
 // Socials

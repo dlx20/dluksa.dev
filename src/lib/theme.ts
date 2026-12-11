@@ -11,7 +11,11 @@ export const themes = [
   { name: "Palenight", class: "palenight", scheme: "dark" },
   { name: "Void", class: "void", scheme: "dark" },
   { name: "Cyberpunk", class: "cyberpunk", scheme: "dark" },
-] as const satisfies readonly { name: string; class: string; scheme: Scheme }[];
+] as const satisfies readonly {
+  name: string;
+  class: string;
+  scheme: Scheme;
+}[];
 
 export type Scheme = "light" | "dark";
 export type ThemeId = (typeof themes)[number]["class"];

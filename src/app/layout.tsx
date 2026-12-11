@@ -25,8 +25,8 @@ const ubuntuMono = Ubuntu_Mono({
 // Metadata
 export const metadata: Metadata = {
   title: {
-    default: "ddev -zsh",  
-    template: "~/%s — dluksa.dev",       
+    default: "ddev -zsh",
+    template: "~/%s — dluksa.dev",
   },
   description: "Personal Website",
 };
@@ -34,12 +34,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={ubuntuMono.variable} suppressHydrationWarning>
-      <body className="scrollbar min-h-screen font-ubuntu-mono bg-surface-base text-fg-base antialiased selection:bg-accent/30">
+      <body className="isolate flex flex-col scrollbar min-h-svh font-ubuntu-mono bg-surface-base text-fg-base antialiased selection:bg-accent/30">
         <ThemeProvider {...THEME_PROPS}>
-          <Suspense>
-            <Header />
-          </Suspense>
-          {children}
+          <Header />
+          <div className="flex-1 flex flex-col">{children}</div>
         </ThemeProvider>
       </body>
     </html>

@@ -1,13 +1,6 @@
-import AccentSwitcher from "@/components/AccentSwitcher";
-import AppearanceSection from "@/components/AppearancePallete";
-import MiniMap from "@/components/MiniMap";
-import ProjectCard from "@/components/ProjectCard";
-import Socials from "@/components/Socials";
-import StatusCard from "@/components/StatusCard";
-import TechBadge from "@/components/TechBadge";
-import TerminalSection from "@/components/TerminalSection";
-import ThemeSwitcher from "@/components/ThemeSwitcher";
-import { NowStatus, Skills } from "@/lib/constants";
+import Cta from "@/components/Cta";
+import ProjectsSection from "@/components/ProjectsSection";
+
 import { getProjects } from "@/lib/github";
 
 export default async function Home() {
@@ -18,104 +11,11 @@ export default async function Home() {
   });
 
   return (
-    <div className="w-full text-fg-base">
-      <main className="mx-auto w-full max-w-7xl px-4 pt-8 pb-4 sm:px-6 lg:px-10 lg:pt-12">
-        {/* About Section */}
-        <TerminalSection className="" id="usr" label="usr" title={["who", "am", "i"]}>
-          <p className="text-subheading leading-8 tracking-wide sm:leading-9">
-            I have an MSc in Robotics, AI and Autonomous Systems, and I am
-            looking for <span className="emphasize"> Next.js</span> full-stack
-            or <span className="emphasize">AI/ML</span> roles in London. I train
-            models in <span className="emphasize">Python</span> with{" "}
-            <span className="emphasize">PyTorch</span> and{" "}
-            <span className="emphasize">TensorFlow</span> , and I build web
-            applications with <span className="emphasize">TypeScript</span> and{" "}
-            <span className="emphasize">Next.js</span> .
-          </p>
+    <div className="w-full flex-1 flex flex-col ">
+      <Cta></Cta>
 
-          <div>
-            <Socials />
-          </div>
-        </TerminalSection>
-
-        {/* Now Status */}
-        <TerminalSection id="now" label="now" title={["now", "status"]}>
-          <StatusCard />
-        </TerminalSection>
-
-        {/* <TerminalSection
-          id="lab"
-          label="lab"
-          title={["lab", "notes"]}
-        ></TerminalSection> */}
-
-        <TerminalSection id="exe" label="exe" title={["active", "projects"]}>
-          <div className="grid grid-cols-2 gap-2">
-            {repos.map((repo) => (
-              <ProjectCard key={repo.name} project={repo} />
-            ))}
-          </div>
-        </TerminalSection>
-
-        {/* Core Stack / Skills */}
-        <TerminalSection id="sys" label="sys" title={["core", "stack"]}>
-          <div className="grid gap-4 grid-cols-1 sm:grid-cols-2">
-            {Skills.map(({ section, technologies }) => (
-              <div key={section} className="flex flex-col gap-4">
-                <div className="flex items-center gap-2">
-                  <span className="size-1.5 shrink-0 rounded-full bg-accent/60 shadow-accent shadow-[0_0_6px]" />
-                  <h3>{section}</h3>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {technologies.map((name) => (
-                    <TechBadge key={name} name={name} size="md" />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </TerminalSection>
-        {/* 
-        <TerminalSection
-          id="log"
-          label="log"
-          title={["how", "i", "work"]}
-        ></TerminalSection>
-        <TerminalSection
-          id="hist"
-          label="hist"
-          title={["brief", "history"]}
-        ></TerminalSection>
-        <TerminalSection
-          id="ask"
-          label="ask"
-          title={["common", "questions"]}
-        ></TerminalSection>
-        <TerminalSection
-          id="etc"
-          label="etc"
-          title={["say", "hello"]}
-        ></TerminalSection> */}
-
-        {/* Page settings Themes etc ....  */}
-        <TerminalSection id="bin" label="bin" title={["system", "settings"]}>
-          <div className="flex flex-col md:flex-row gap-4">
-            {/* Minimap */}
-            <div className="box flex-1">
-              <MiniMap />
-            </div>
-            {/* Site themes and accents */}
-            <ThemeSwitcher className="box flex flex-col gap-4 p-4">
-              <AccentSwitcher />
-            </ThemeSwitcher>
-          </div>
-          {/* <AppearanceSection /> */}
-        </TerminalSection>
-        {/* <TerminalSection
-          id="man"
-          label="man"
-          title={["site", "manual"]}
-        ></TerminalSection> */}
+      <main className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6">
+        <ProjectsSection projects={repos} />
       </main>
     </div>
   );
