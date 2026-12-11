@@ -207,8 +207,8 @@
 @theme {
   --font-ubuntu-mono: var(--font-ubuntu-mono);
 
-  --text-ui: 0.75rem;
-  --text-body: 0.875rem;
+  --text-ui: .925rem;
+  --text-body: 1rem;
   --text-base: 1rem;
   --text-subheading: 1.125rem;
   --text-heading: 1.5rem;

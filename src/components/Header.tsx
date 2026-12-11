@@ -39,7 +39,7 @@ const Header = () => {
   );
 
   const pathName = usePathname();
-  console.log(pathName)
+  console.log(pathName);
 
   // Sidebar controls
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -52,25 +52,36 @@ const Header = () => {
 
   return (
     <>
-      <header className="flex items-center justify-center w-full p-2">
-        <div className="flex  items-center bg-surface-elevated gap-1 box rounded-sm max-w-5xl w-full h-10 p-1">
-          <div className="flex items-center justify-center text-ui rounded-sm h-full bg-accent text-surface-base p-1">
+      <header className="flex items-center justify-center w-full p-4">
+        <div className="flex items-center h-full bg-surface-elevated gap-1 box rounded-sm p-1">
+          <div className="flex items-center justify-center text-ui rounded-sm bg-accent text-surface-base p-2">
             [ddev]
           </div>
-          <nav className="flex items-center w-full">
+
+          <nav className="flex items-center justify-center gap-1" >
             {navLinks.map(({ title, url, icon: Icon }) => {
               const active = url === pathName;
               return (
-                <Link key={title} className={`h-full flex items-center gap-1 p-1 ${active? 'bg-accent/30 rounded-sm':''}`} href={url}>
+                <Link
+                  key={title}
+                  className={`flex items-center justify-center p-2 gap-2 text-ui  ${active ? "bg-accent/30 rounded-sm" : ""}`}
+                  href={url}
+                >
                   <Icon />
-                  {title}
+                  {title.toLocaleLowerCase()}
                 </Link>
               );
             })}
           </nav>
-          <div>
-            <div onClick={toggleSidebar} className="flex h-full items-center gap-2">
-              <FaBars size={14} />
+          <div className="flex items-center gap-4">
+            <div className="pl-4 text-ui border-fg-muted/20  border-l">
+              {time}
+            </div>
+            <div
+              onClick={toggleSidebar}
+              className="flex h-full items-center text-ui gap-1"
+            >
+              <FaBars  />
               <Sidebar open={isOpen} onClose={closeSidebar} />
               menu
             </div>
