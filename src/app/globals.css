@@ -278,7 +278,7 @@
   }
 
   .box {
-    @apply relative border border-accent/20 border-[1.5px] bg-surface-elevated/30
+    @apply border-fg-muted/20 border-[1.5px] bg-surface-elevated
   }
   .box-active {
     @apply border border-accent

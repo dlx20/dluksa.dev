@@ -59,7 +59,7 @@ const ThemeSwitcher = ({
               role="radio"
               aria-checked={active}
               onClick={() => setTheme(value)}
-              className={`inline-flex h-7 cursor-pointer items-center rounded-full border px-3 transition-colors duration-500 ${style}`}
+              className={`inline-flex h-7 cursor-pointer items-center  border px-3 transition-colors duration-500 ${style}`}
             >
               {name}
             </button>
@@ -88,7 +88,7 @@ function SchemeToggle({
     >
       <span
         aria-hidden
-        className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] rounded-md bg-accent/20 transition-transform duration-300 ${
+        className={`absolute inset-y-1 left-1 w-[calc(50%-4px)] bg-accent/20 transition-transform duration-300 ${
           scheme === "light" ? "translate-x-full" : ""
         }`}
       />

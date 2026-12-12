@@ -8,6 +8,7 @@ import { FaBars, FaChevronDown } from "react-icons/fa";
 import { FiSettings } from "react-icons/fi";
 import Sidebar from "./Sidebar";
 import Socials from "./Socials";
+import SettingsBoard from "./SettingsBoard";
 
 // Current time, updated every second
 const subscribeToClock = (onChange: () => void) => {
@@ -41,7 +42,6 @@ const Header = () => {
   );
 
   const pathName = usePathname();
-  console.log(pathName);
 
   // Sidebar controls
   const [isOpen, setIsOpen] = useState<boolean>(false);
@@ -56,15 +56,15 @@ const Header = () => {
     <>
       <header className="sticky top-0 z-100 bg-surface-base/90 flex items-center justify-between w-full p-4">
         {/* <div className="box p-3">Hire me</div> */}
-                  <div className="flex items-center justify-center text-ui  bg-accent text-surface-base p-3">
-            [ddev]
-          </div>
-        <div className="flex items-center h-full bg-surface-elevated gap-1 box border-fg-muted/20 border-[1.5px]  p-1">
+        <div className="flex items-center justify-center text-ui  bg-accent text-surface-base p-3">
+          [ddev]
+        </div>
+        <div className="relative box flex items-center h-full bg-surface-elevated gap-2 p-1">
           {/* <div className="flex items-center justify-center text-ui  bg-accent text-surface-base p-2">
             [ddev]
           </div> */}
 
-          <ol className="flex items-center justify-center gap-1">
+          <nav className="flex items-center justify-center gap-1">
             {navLinks.map(({ id, title, url, icon: Icon }) => {
               const active = url === pathName;
               return (
@@ -74,16 +74,16 @@ const Header = () => {
                   href={url}
                 >
                   <Icon />
-                  <li>
+                  <span>
                     {id + ":"}
                     {title.toLocaleLowerCase()}
-                  </li>
+                  </span>
                 </Link>
               );
             })}
-          </ol>
+          </nav>
           <div className="flex items-center gap-4">
-            <div className="pl-4 text-ui border-fg-muted/20  border-l">
+            <div className="pl-4 text-ui border-fg-muted/20 border-l">
               {time}
             </div>
             <div
@@ -92,11 +92,12 @@ const Header = () => {
             >
               <FiSettings className="hover:text-accent hover:animate-spin" />
               {/* <FaChevronDown className="hover:text-accent" /> */}
-              <Sidebar open={isOpen} onClose={closeSidebar} />
+              {/* <Sidebar open={isOpen} onClose={closeSidebar} /> */}
             </div>
           </div>
+          <SettingsBoard open={isOpen} onClose={closeSidebar} />
         </div>
-        <Socials className="border-none bg-transparent flex gap-1 "/>
+        <Socials className="border-none bg-transparent flex gap-1 " />
       </header>
     </>
   );

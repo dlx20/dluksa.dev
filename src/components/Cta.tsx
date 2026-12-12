@@ -13,7 +13,7 @@ const Cta = () => {
       <div className="flex-1" />
 
       {/* all CTA content lives in one wrapper, which the background keeps clear of ripples */}
-      <div  className="flex w-full flex-col items-center">
+      <div data-cta-content className="flex w-full flex-col items-center">
       {/* announcement badge */}
       <Link
         href="/contact"

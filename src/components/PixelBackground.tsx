@@ -3,38 +3,32 @@
 import { useEffect, useRef } from "react";
 
 // Pixel Square Ripples background.
-// Pixel "drops" expand into crisp square rings on a grid.
-// Each ring steps through a few discrete brightness levels as it grows and fades.
-// Every time a ripple restarts, it pops out at a new random spot.
+// Pixel "drops" expand into crisp square rings on a grid, stepping through
+// a few brightness levels as they grow and fade. Each restart picks a new spot.
 
-// ---------- tuning: change these to adjust the look ----------
-const RIPPLE_COUNT = 10; // how many ripples are on screen (they start evenly staggered in time)
-const CELL = 10; // grid cell size in px (smaller = finer pixels)
-const SQUARE_GAP = 2; // gap in px between neighbouring squares (0 = solid blocks)
-const LOOP_SECONDS = 5; // how long one ripple takes to grow and fade (bigger = slower)
-const MAX_RADIUS = 30; // how many cells a ripple grows before it restarts
-const RING_LEVELS = [0.85, 0.5, 0.3, 0.16]; // brightness of the leading ring, then the rings behind it
-const FADE_OUT = 2; // how much a ripple dims by the end of its growth (0 = no fade, 1 = fades away)
-const STEP_FPS = 60; // how many times per second the rings step forward (lower = choppier, more retro)
+// ---------- tuning ----------
+const RIPPLE_COUNT = 10;
+const CELL = 10;
+const SQUARE_GAP = 2;
+const LOOP_SECONDS = 5;
+const MAX_RADIUS = 30;
+const RING_LEVELS = [0.85, 0.5, 0.3, 0.16];
+const FADE_OUT = 2;
+const STEP_FPS = 60;
 
-// Random positions stay inside this margin (as a fraction of the canvas), so ripples don't start on the very edge
 const EDGE_MARGIN = 0.02;
-// New ripples try to stay at least this far (fraction of the canvas) from other active ripples
 const MIN_DISTANCE = 0.6;
-const PLACEMENT_TRIES = 12; // how many random spots to try before settling for the best one
+const PLACEMENT_TRIES = 12;
 
-// Clear zone behind the CTA content (badge, wordmark, text and buttons),
-// so the ripples are never visible through the content.
-// The content marks itself with data-cta-content in Cta.tsx; the canvas measures it.
-const CLEAR_PADDING = 20; // extra fully clear space (px) around the content
-const FEATHER = 56; // width (px) of the soft fade from clear back to full brightness
-// ------------------------------------------------------------
+// Clear zone behind the CTA content (marked with data-cta-content)
+const CLEAR_PADDING = 20;
+const FEATHER = 56;
+// ----------------------------
 
-// One ripple slot: where it is (fractions of the canvas) and which cycle it is on
 type Ripple = { x: number; y: number; cycle: number };
 
-// A random fraction between EDGE_MARGIN and 1 - EDGE_MARGIN
 const randomFraction = () => EDGE_MARGIN + Math.random() * (1 - 2 * EDGE_MARGIN);
+const smoothstep = (t: number) => t * t * (3 - 2 * t);
 
 const PixelBackground = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -45,49 +39,93 @@ const PixelBackground = () => {
     if (!canvas || !ctx) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const squareSize = CELL - SQUARE_GAP;
+    const attrOptions = { attributes: true, attributeFilter: ["class", "style", "data-theme"] };
 
-    let width = 0;
-    let height = 0;
-    let cols = 0;
-    let rows = 0;
-    let dpr = 1;
+    let width = 0, height = 0, cols = 0, rows = 0, dpr = 1;
+    let visibility = new Float32Array(0); // per cell: 0 = behind CTA content, 1 = fully visible
+    let brightness = new Float32Array(0); // per cell: brightest ring covering it this frame (visibility pre-folded)
+
+    // Dirty-list double buffer — only the cells actually lit are tracked,
+    // so draw() touches O(lit_cells) ≈ 4k instead of O(cols*rows) ≈ 20k per frame.
+    let litCol = new Uint16Array(0);
+    let litRow = new Uint16Array(0);
+    let litCount = 0;
+    let prevCol = new Uint16Array(0);
+    let prevRow = new Uint16Array(0);
+    let prevCount = 0;
+
     let frame = 0;
-    // The clear zone, in canvas pixels: fully clear inside, fading out across FEATHER
-    let clearZone: { left: number; top: number; right: number; bottom: number } | null = null;
-    let lastDraw = 0;
-    let startTime = 0;
+    let lastStep = -1;
+    let elapsed = 0; // seconds, quantised to STEP_FPS
+    const startTime = performance.now();
+    const ripples: Ripple[] = [];
 
-    // Read the current theme's accent colour, so theme switches recolour the ripples
     const readAccent = () =>
       getComputedStyle(document.body).getPropertyValue("--color-accent").trim() || "#c3e88d";
     let accent = readAccent();
 
-    // Pick a new random spot for ripple `index`, trying to keep away from the other ripples
-    const ripples: Ripple[] = [];
+    // Grid cell under a point given as fractions of the canvas
+    const cellOf = (fx: number, fy: number) => ({
+      col: Math.min(cols - 1, Math.max(0, Math.round((fx * width) / CELL - 0.5))),
+      row: Math.min(rows - 1, Math.max(0, Math.round((fy * height) / CELL - 0.5))),
+    });
+
+    // Pick a new spot for ripple `index`, away from the CTA and the other ripples
     const placeRipple = (index: number) => {
       let best = { x: randomFraction(), y: randomFraction() };
       let bestGap = -1;
       for (let attempt = 0; attempt < PLACEMENT_TRIES; attempt++) {
         const x = randomFraction();
         const y = randomFraction();
-        // don't start a ripple behind the CTA content
-        if (visibility(x * width, y * height) < 1) continue;
-        // distance to the nearest other ripple
+        const { col, row } = cellOf(x, y);
+        if (visibility[row * cols + col] < 1) continue;
         let gap = Infinity;
-        ripples.forEach((other, i) => {
-          if (i === index) return;
-          gap = Math.min(gap, Math.hypot(other.x - x, other.y - y));
-        });
+        for (let i = 0; i < ripples.length; i++) {
+          if (i !== index) gap = Math.min(gap, Math.hypot(ripples[i].x - x, ripples[i].y - y));
+        }
         if (gap >= MIN_DISTANCE) return { x, y };
         if (gap > bestGap) {
           bestGap = gap;
           best = { x, y };
         }
       }
-      return best; // nothing far enough found, use the most spread-out try
+      return best;
     };
 
-    // Size the canvas to its own container (the CTA section)
+    // Per-cell visibility: 0 inside the padded CTA box, smoothly rising to 1 across FEATHER
+    const buildVisibility = () => {
+      visibility.fill(1);
+      const content = canvas.parentElement?.querySelector<HTMLElement>("[data-cta-content]");
+      if (!content) return;
+
+      const canvasBox = canvas.getBoundingClientRect();
+      let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+      content.querySelectorAll("a, svg, h1, p").forEach((el) => {
+        const box = el.getBoundingClientRect();
+        left = Math.min(left, box.left);
+        top = Math.min(top, box.top);
+        right = Math.max(right, box.right);
+        bottom = Math.max(bottom, box.bottom);
+      });
+      if (!Number.isFinite(left)) return;
+
+      left += -canvasBox.left - CLEAR_PADDING;
+      right += -canvasBox.left + CLEAR_PADDING;
+      top += -canvasBox.top - CLEAR_PADDING;
+      bottom += -canvasBox.top + CLEAR_PADDING;
+
+      for (let row = 0; row < rows; row++) {
+        const y = (row + 0.5) * CELL;
+        const dy = Math.max(top - y, 0, y - bottom);
+        for (let col = 0; col < cols; col++) {
+          const x = (col + 0.5) * CELL;
+          const dx = Math.max(left - x, 0, x - right);
+          visibility[row * cols + col] = smoothstep(Math.min(1, Math.hypot(dx, dy) / FEATHER));
+        }
+      }
+    };
+
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = canvas.clientWidth;
@@ -96,168 +134,155 @@ const PixelBackground = () => {
       canvas.height = Math.round(height * dpr);
       cols = Math.ceil(width / CELL);
       rows = Math.ceil(height / CELL);
-      measureClearZone();
+      const maxCells = cols * rows;
+      visibility = new Float32Array(maxCells);
+      brightness = new Float32Array(maxCells);
+      litCol = new Uint16Array(maxCells);
+      litRow = new Uint16Array(maxCells);
+      prevCol = new Uint16Array(maxCells);
+      prevRow = new Uint16Array(maxCells);
+      litCount = 0;
+      prevCount = 0;
+      buildVisibility();
     };
 
-    // Find the CTA content inside the same section and store its box, padded
-    const measureClearZone = () => {
-      const content = canvas.parentElement?.querySelector<HTMLElement>("[data-cta-content]");
-      if (!content) {
-        clearZone = null;
-        return;
+    // Fold visibility at write time — the render loop reads brightness directly with no multiply.
+    // Tracks newly lit cells in the dirty list so the render loop skips unlit cells entirely.
+    const light = (col: number, row: number, level: number) => {
+      if (col < 0 || row < 0 || col >= cols || row >= rows) return;
+      const i = row * cols + col;
+      const eff = level * visibility[i];
+      if (eff < 0.01) return;
+      if (eff > brightness[i]) {
+        if (brightness[i] < 0.005) {
+          // First time this cell is lit this frame — add to dirty list
+          litCol[litCount] = col;
+          litRow[litCount] = row;
+          litCount++;
+        }
+        brightness[i] = eff;
       }
-      const canvasBox = canvas.getBoundingClientRect();
-      // The wrapper is full width, so measure the visible pieces instead:
-      // the badge and buttons (links), the wordmark (svg), the name and the bio.
-      const pieces = content.querySelectorAll("a, svg, h1, p");
-      let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
-      pieces.forEach((piece) => {
-        const box = piece.getBoundingClientRect();
-        left = Math.min(left, box.left);
-        top = Math.min(top, box.top);
-        right = Math.max(right, box.right);
-        bottom = Math.max(bottom, box.bottom);
-      });
-      if (!Number.isFinite(left)) return;
-      clearZone = {
-        left: left - canvasBox.left - CLEAR_PADDING,
-        top: top - canvasBox.top - CLEAR_PADDING,
-        right: right - canvasBox.left + CLEAR_PADDING,
-        bottom: bottom - canvasBox.top + CLEAR_PADDING,
-      };
     };
 
-    // How visible a pixel at (x, y) is: 0 inside the clear zone, rising smoothly to 1 across the feather
-    const visibility = (x: number, y: number) => {
-      if (!clearZone) return 1;
-      const dx = Math.max(clearZone.left - x, 0, x - clearZone.right);
-      const dy = Math.max(clearZone.top - y, 0, y - clearZone.bottom);
-      const distance = Math.hypot(dx, dy);
-      const t = Math.min(1, distance / FEATHER);
-      return t * t * (3 - 2 * t); // smoothstep
+    // Pre-clip ring iterations to canvas bounds so off-canvas cells never reach light().
+    // Corners are covered by the top/bottom rows; side columns skip them (jLo = -r+1).
+    const lightRing = (cx: number, cy: number, r: number, level: number) => {
+      if (r === 0) { light(cx, cy, level); return; }
+
+      const iLo = Math.max(-r, -cx);
+      const iHi = Math.min(r, cols - 1 - cx);
+      const rTop = cy - r;
+      const rBot = cy + r;
+
+      if (rTop >= 0 && rTop < rows)
+        for (let i = iLo; i <= iHi; i++) light(cx + i, rTop, level);
+      if (rBot >= 0 && rBot < rows)
+        for (let i = iLo; i <= iHi; i++) light(cx + i, rBot, level);
+
+      const jLo = Math.max(-r + 1, -cy);
+      const jHi = Math.min(r - 1, rows - 1 - cy);
+      const cLeft = cx - r;
+      const cRight = cx + r;
+
+      if (cLeft >= 0 && cLeft < cols)
+        for (let j = jLo; j <= jHi; j++) light(cLeft, cy + j, level);
+      if (cRight >= 0 && cRight < cols)
+        for (let j = jLo; j <= jHi; j++) light(cRight, cy + j, level);
     };
 
-    // elapsed: seconds since the animation started
-    const draw = (elapsed: number) => {
+    const draw = (time: number) => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
       ctx.fillStyle = accent;
 
-      // For every cell, remember the brightest ring that covers it
-      const brightness = new Float32Array(cols * rows);
+      // Reset brightness only for cells that were lit last frame, not the whole array
+      for (let k = 0; k < prevCount; k++) {
+        brightness[prevRow[k] * cols + prevCol[k]] = 0;
+      }
+      litCount = 0;
 
       ripples.forEach((ripple, index) => {
-        // Stagger: ripple i starts i / RIPPLE_COUNT of a cycle later
-        const progress = elapsed / LOOP_SECONDS + index / RIPPLE_COUNT;
+        const progress = time / LOOP_SECONDS + index / RIPPLE_COUNT;
         const cycle = Math.floor(progress);
-        const t = progress - cycle; // 0..1 position within this ripple's cycle
+        const t = progress - cycle;
 
-        // A new cycle means the ripple restarts: give it a fresh random spot
         if (cycle !== ripple.cycle) {
           ripple.cycle = cycle;
-          const spot = placeRipple(index);
-          ripple.x = spot.x;
-          ripple.y = spot.y;
+          Object.assign(ripple, placeRipple(index));
         }
 
-        // Snap the ripple to a grid cell
-        const cx = Math.round((ripple.x * width) / CELL - 0.5);
-        const cy = Math.round((ripple.y * height) / CELL - 0.5);
-        const radius = Math.floor(t * (MAX_RADIUS + 1)); // grows 0 .. MAX_RADIUS in steps
+        const { col: cx, row: cy } = cellOf(ripple.x, ripple.y);
+        const radius = Math.floor(t * (MAX_RADIUS + 1));
 
-        // Draw the leading ring and up to 3 rings behind it
         for (let age = 0; age < RING_LEVELS.length; age++) {
           const r = radius - age;
-          if (r < 0) break;
           const level = RING_LEVELS[age] * (1 - FADE_OUT * t);
-
-          // Walk the outline of the square whose cells are exactly r steps away (Chebyshev distance)
-          const light = (col: number, row: number) => {
-            if (col < 0 || row < 0 || col >= cols || row >= rows) return;
-            const i = row * cols + col;
-            if (level > brightness[i]) brightness[i] = level;
-          };
-          if (r === 0) {
-            light(cx, cy);
-            continue;
-          }
-          for (let i = -r; i <= r; i++) {
-            light(cx + i, cy - r); // top edge
-            light(cx + i, cy + r); // bottom edge
-            light(cx - r, cy + i); // left edge
-            light(cx + r, cy + i); // right edge
-          }
+          if (r < 0 || level <= 0) break; // older rings are only dimmer
+          lightRing(cx, cy, r, level);
         }
       });
 
-      // Paint the squares
-      const size = CELL - SQUARE_GAP;
-      for (let row = 0; row < rows; row++) {
-        for (let col = 0; col < cols; col++) {
-          const level = brightness[row * cols + col];
-          if (level <= 0) continue;
-          // Fade the square out as it gets closer to the CTA content, and skip it when fully clear
-          const alpha = level * visibility((col + 0.5) * CELL, (row + 0.5) * CELL);
-          if (alpha < 0.01) continue;
-          ctx.globalAlpha = alpha;
-          ctx.fillRect(col * CELL, row * CELL, size, size);
-        }
+      // Render only the cells in the dirty list — skip the full cols*rows scan
+      for (let k = 0; k < litCount; k++) {
+        const col = litCol[k];
+        const row = litRow[k];
+        ctx.globalAlpha = brightness[row * cols + col];
+        ctx.fillRect(col * CELL, row * CELL, squareSize, squareSize);
       }
       ctx.globalAlpha = 1;
+
+      // Swap dirty-list buffers: prev ← current, current ← (now-empty) prev
+      const tc = prevCol; prevCol = litCol; litCol = tc;
+      const tr = prevRow; prevRow = litRow; litRow = tr;
+      prevCount = litCount;
     };
 
-    const elapsedAt = (time: number) => (time - startTime) / 1000;
-
-    // Step the animation forward at STEP_FPS
-    const loop = (time: number) => {
+    // Advance only when the quantised step changes (steady STEP_FPS, no jitter skips)
+    const loop = (now: number) => {
       frame = requestAnimationFrame(loop);
-      if (time - lastDraw < 1000 / STEP_FPS) return;
-      lastDraw = time;
-      draw(elapsedAt(time));
+      const step = Math.floor((Math.max(0, now - startTime) / 1000) * STEP_FPS);
+      if (step === lastStep) return;
+      lastStep = step;
+      elapsed = step / STEP_FPS;
+      draw(elapsed);
     };
 
-    const redraw = () => {
-      resize();
-      // With reduced motion the ripples never restart, so the still frame stays put
-      draw(reducedMotion ? 0 : elapsedAt(lastDraw || startTime));
-    };
-
-    // Redraw in the new accent colour when the theme or accent changes
-    const observer = new MutationObserver(() => {
-      accent = readAccent();
-      draw(reducedMotion ? 0 : elapsedAt(lastDraw || startTime));
-    });
-    // next-themes puts the theme class on <html>; the accent may be set on either
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class", "style", "data-theme"],
-    });
-    observer.observe(document.body, {
-      attributes: true,
-      attributeFilter: ["class", "style", "data-theme"],
-    });
-
-    // Create the ripple slots with random starting positions
+    // Setup: size first, so placement can see the canvas and the clear zone
+    resize();
     for (let i = 0; i < RIPPLE_COUNT; i++) {
       ripples.push({ ...placeRipple(i), cycle: 0 });
     }
+    draw(0);
 
-    resize();
-    startTime = performance.now();
-    draw(0); // reduced motion: one still frame of the ripples at their starting spots
-    if (!reducedMotion) frame = requestAnimationFrame(loop);
+    // Recolour when the theme changes (the loop picks it up; reduced motion needs a manual redraw)
+    const themeObserver = new MutationObserver(() => {
+      accent = readAccent();
+      if (reducedMotion) draw(0);
+    });
+    themeObserver.observe(document.documentElement, attrOptions);
+    themeObserver.observe(document.body, attrOptions);
 
-    // Redraw whenever the CTA section changes size
-    const resizeObserver = new ResizeObserver(redraw);
+    // Re-measure when the section or the content changes size
+    const resizeObserver = new ResizeObserver(() => {
+      resize();
+      draw(reducedMotion ? 0 : elapsed);
+    });
     resizeObserver.observe(canvas);
-    // the content can change size too (fonts loading, screen rotation)
     const content = canvas.parentElement?.querySelector<HTMLElement>("[data-cta-content]");
     if (content) resizeObserver.observe(content);
 
+    // Only animate while visible
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (entry.isIntersecting && !reducedMotion) frame = requestAnimationFrame(loop);
+    });
+    visibilityObserver.observe(canvas);
+
     return () => {
       cancelAnimationFrame(frame);
-      observer.disconnect();
+      themeObserver.disconnect();
       resizeObserver.disconnect();
+      visibilityObserver.disconnect();
     };
   }, []);
 
