@@ -18,9 +18,9 @@ const FADE_OUT = 0.5; // how much a ripple dims by the end of its growth (0 = no
 const STEP_FPS = 20; // how many times per second the rings step forward (lower = choppier, more retro)
 
 // Random positions stay inside this margin (as a fraction of the canvas), so ripples don't start on the very edge
-const EDGE_MARGIN = 0.06;
+const EDGE_MARGIN = 0.02;
 // New ripples try to stay at least this far (fraction of the canvas) from other active ripples
-const MIN_DISTANCE = 0.2;
+const MIN_DISTANCE = 0.6;
 const PLACEMENT_TRIES = 12; // how many random spots to try before settling for the best one
 
 // Dim zone behind the hero text, so the CTA stays easy to read
