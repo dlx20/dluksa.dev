@@ -11,12 +11,11 @@ const SettingsBoard = ({ open, onClose }: SettingsBoardProps) => {
   return (
     <div
       inert={!open}
-      className={`absolute  box min-h-0 w-[calc(100%+3px)] left-[-1.5px] top-full p-4 transition-height duration-600 ${open ? "translate-height" : "pointer-events-none opacity-0"}`}
+      className={`absolute overflow-scroll min-h-0 box w-[calc(100%+3px)] left-[-1.5px] top-full border-t-0  transition-[max-height] transition-border duration-400 ${open ? "max-h-100" : "pointer-events-none max-h-0"}`}
     >
-        <ThemeSwitcher className="p-3">
-            <AccentSwitcher />
-        </ThemeSwitcher>
-
+      <ThemeSwitcher className="p-4">
+        <AccentSwitcher />
+      </ThemeSwitcher>
     </div>
   );
 };

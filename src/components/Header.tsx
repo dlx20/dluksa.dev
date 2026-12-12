@@ -4,9 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import { navLinks } from "@/lib/constants";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FaBars, FaChevronDown } from "react-icons/fa";
 import { FiSettings } from "react-icons/fi";
-import Sidebar from "./Sidebar";
 import Socials from "./Socials";
 import SettingsBoard from "./SettingsBoard";
 
