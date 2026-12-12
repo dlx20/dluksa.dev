@@ -8,14 +8,14 @@ import { useEffect, useRef } from "react";
 // Every time a ripple restarts, it pops out at a new random spot.
 
 // ---------- tuning: change these to adjust the look ----------
-const RIPPLE_COUNT = 6; // how many ripples are on screen (they start evenly staggered in time)
+const RIPPLE_COUNT = 10; // how many ripples are on screen (they start evenly staggered in time)
 const CELL = 10; // grid cell size in px (smaller = finer pixels)
-const SQUARE_GAP = 1; // gap in px between neighbouring squares (0 = solid blocks)
-const LOOP_SECONDS = 2; // how long one ripple takes to grow and fade (bigger = slower)
-const MAX_RADIUS = 11; // how many cells a ripple grows before it restarts
+const SQUARE_GAP = 2; // gap in px between neighbouring squares (0 = solid blocks)
+const LOOP_SECONDS = 5; // how long one ripple takes to grow and fade (bigger = slower)
+const MAX_RADIUS = 30; // how many cells a ripple grows before it restarts
 const RING_LEVELS = [0.85, 0.5, 0.3, 0.16]; // brightness of the leading ring, then the rings behind it
-const FADE_OUT = 0.5; // how much a ripple dims by the end of its growth (0 = no fade, 1 = fades away)
-const STEP_FPS = 20; // how many times per second the rings step forward (lower = choppier, more retro)
+const FADE_OUT = 2; // how much a ripple dims by the end of its growth (0 = no fade, 1 = fades away)
+const STEP_FPS = 60; // how many times per second the rings step forward (lower = choppier, more retro)
 
 // Random positions stay inside this margin (as a fraction of the canvas), so ripples don't start on the very edge
 const EDGE_MARGIN = 0.02;
