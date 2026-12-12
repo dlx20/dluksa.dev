@@ -23,10 +23,11 @@ const EDGE_MARGIN = 0.02;
 const MIN_DISTANCE = 0.6;
 const PLACEMENT_TRIES = 12; // how many random spots to try before settling for the best one
 
-// Dim zone behind the hero text, so the CTA stays easy to read
-const CENTER_DIM = 0.78; // how much the ripples are dimmed in the middle (0 = not dimmed)
-const CENTER_WIDTH = 265 / 800; // width of the dim zone as a fraction of the canvas
-const CENTER_HEIGHT = 140 / 450; // height of the dim zone as a fraction of the canvas
+// Clear zone behind the CTA content (badge, wordmark, text and buttons),
+// so the ripples are never visible through the content.
+// The content marks itself with data-cta-content in Cta.tsx; the canvas measures it.
+const CLEAR_PADDING = 20; // extra fully clear space (px) around the content
+const FEATHER = 56; // width (px) of the soft fade from clear back to full brightness
 // ------------------------------------------------------------
 
 // One ripple slot: where it is (fractions of the canvas) and which cycle it is on
@@ -51,6 +52,8 @@ const PixelBackground = () => {
     let rows = 0;
     let dpr = 1;
     let frame = 0;
+    // The clear zone, in canvas pixels: fully clear inside, fading out across FEATHER
+    let clearZone: { left: number; top: number; right: number; bottom: number } | null = null;
     let lastDraw = 0;
     let startTime = 0;
 
@@ -67,6 +70,8 @@ const PixelBackground = () => {
       for (let attempt = 0; attempt < PLACEMENT_TRIES; attempt++) {
         const x = randomFraction();
         const y = randomFraction();
+        // don't start a ripple behind the CTA content
+        if (visibility(x * width, y * height) < 1) continue;
         // distance to the nearest other ripple
         let gap = Infinity;
         ripples.forEach((other, i) => {
@@ -82,11 +87,6 @@ const PixelBackground = () => {
       return best; // nothing far enough found, use the most spread-out try
     };
 
-    // Create the ripple slots with random starting positions
-    for (let i = 0; i < RIPPLE_COUNT; i++) {
-      ripples.push({ ...placeRipple(i), cycle: 0 });
-    }
-
     // Size the canvas to its own container (the CTA section)
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -96,13 +96,45 @@ const PixelBackground = () => {
       canvas.height = Math.round(height * dpr);
       cols = Math.ceil(width / CELL);
       rows = Math.ceil(height / CELL);
+      measureClearZone();
     };
 
-    // How much a cell is dimmed by the centre zone (1 = full brightness)
-    const centreFade = (col: number, row: number) => {
-      const dx = ((col + 0.5) * CELL - width / 2) / (width * CENTER_WIDTH);
-      const dy = ((row + 0.5) * CELL - height / 2) / (height * CENTER_HEIGHT);
-      return 1 - CENTER_DIM * Math.exp(-(dx * dx + dy * dy));
+    // Find the CTA content inside the same section and store its box, padded
+    const measureClearZone = () => {
+      const content = canvas.parentElement?.querySelector<HTMLElement>("[data-cta-content]");
+      if (!content) {
+        clearZone = null;
+        return;
+      }
+      const canvasBox = canvas.getBoundingClientRect();
+      // The wrapper is full width, so measure the visible pieces instead:
+      // the badge and buttons (links), the wordmark (svg), the name and the bio.
+      const pieces = content.querySelectorAll("a, svg, h1, p");
+      let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+      pieces.forEach((piece) => {
+        const box = piece.getBoundingClientRect();
+        left = Math.min(left, box.left);
+        top = Math.min(top, box.top);
+        right = Math.max(right, box.right);
+        bottom = Math.max(bottom, box.bottom);
+      });
+      if (!Number.isFinite(left)) return;
+      clearZone = {
+        left: left - canvasBox.left - CLEAR_PADDING,
+        top: top - canvasBox.top - CLEAR_PADDING,
+        right: right - canvasBox.left + CLEAR_PADDING,
+        bottom: bottom - canvasBox.top + CLEAR_PADDING,
+      };
+    };
+
+    // How visible a pixel at (x, y) is: 0 inside the clear zone, rising smoothly to 1 across the feather
+    const visibility = (x: number, y: number) => {
+      if (!clearZone) return 1;
+      const dx = Math.max(clearZone.left - x, 0, x - clearZone.right);
+      const dy = Math.max(clearZone.top - y, 0, y - clearZone.bottom);
+      const distance = Math.hypot(dx, dy);
+      const t = Math.min(1, distance / FEATHER);
+      return t * t * (3 - 2 * t); // smoothstep
     };
 
     // elapsed: seconds since the animation started
@@ -164,7 +196,10 @@ const PixelBackground = () => {
         for (let col = 0; col < cols; col++) {
           const level = brightness[row * cols + col];
           if (level <= 0) continue;
-          ctx.globalAlpha = level * centreFade(col, row);
+          // Fade the square out as it gets closer to the CTA content, and skip it when fully clear
+          const alpha = level * visibility((col + 0.5) * CELL, (row + 0.5) * CELL);
+          if (alpha < 0.01) continue;
+          ctx.globalAlpha = alpha;
           ctx.fillRect(col * CELL, row * CELL, size, size);
         }
       }
@@ -202,6 +237,11 @@ const PixelBackground = () => {
       attributeFilter: ["class", "style", "data-theme"],
     });
 
+    // Create the ripple slots with random starting positions
+    for (let i = 0; i < RIPPLE_COUNT; i++) {
+      ripples.push({ ...placeRipple(i), cycle: 0 });
+    }
+
     resize();
     startTime = performance.now();
     draw(0); // reduced motion: one still frame of the ripples at their starting spots
@@ -210,6 +250,9 @@ const PixelBackground = () => {
     // Redraw whenever the CTA section changes size
     const resizeObserver = new ResizeObserver(redraw);
     resizeObserver.observe(canvas);
+    // the content can change size too (fonts loading, screen rotation)
+    const content = canvas.parentElement?.querySelector<HTMLElement>("[data-cta-content]");
+    if (content) resizeObserver.observe(content);
 
     return () => {
       cancelAnimationFrame(frame);

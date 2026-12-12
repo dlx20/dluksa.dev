@@ -12,10 +12,12 @@ const Cta = () => {
       {/* spacers above and below keep the content centred */}
       <div className="flex-1" />
 
+      {/* all CTA content lives in one wrapper, which the background keeps clear of ripples */}
+      <div  className="flex w-full flex-col items-center">
       {/* announcement badge */}
       <Link
         href="/contact"
-        className="group inline-flex max-w-full items-center gap-2 border border-accent/40 px-3.5 py-1.5 text-ui text-accent transition-colors hover:border-accent hover:bg-accent hover:text-surface-base"
+        className="group inline-flex max-w-full items-center gap-2 border border-accent/40 bg-surface-base px-3.5 py-1.5 text-ui text-accent transition-colors hover:border-accent hover:bg-accent hover:text-surface-base"
       >
         <span className="size-1.5 shrink-0 rounded-full bg-success group-hover:bg-surface-base" />
         Open to roles
@@ -69,7 +71,7 @@ const Cta = () => {
         </h1>
         <p className="mt-4 leading-relaxed text-fg-muted">
           <span className="block">Full-stack Next.js and machine learning.</span>
-          <span className="block">
+          <span className="block bg-surface-base">
             MSc in Robotics, AI and Autonomous Systems. Looking for Next.js
             full-stack or AI/ML roles in London.
           </span>
@@ -85,12 +87,13 @@ const Cta = () => {
           </Link>
           <Link
             href="/contact"
-            className="inline-flex h-10 items-center justify-center gap-2 box border-border/60 bg-surface-elevated/60 px-5 text-fg-base transition-colors hover:border-accent hover:text-accent"
+            className="inline-flex h-10 bg-surface-base items-center justify-center gap-2 box border-border/60 px-5 text-fg-base transition-colors hover:border-accent hover:text-accent"
           >
             Contact Me
             <FiArrowUpRight aria-hidden />
           </Link>
         </div>
+      </div>
       </div>
 
       <div className="flex-1" />

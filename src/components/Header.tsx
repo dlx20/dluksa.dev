@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { FaBars, FaChevronDown } from "react-icons/fa";
 import { FiSettings } from "react-icons/fi";
 import Sidebar from "./Sidebar";
+import Socials from "./Socials";
 
 // Current time, updated every second
 const subscribeToClock = (onChange: () => void) => {
@@ -54,11 +55,14 @@ const Header = () => {
   return (
     <>
       <header className="sticky top-0 z-100 bg-surface-base/90 flex items-center justify-between w-full p-4">
-        <div className="box p-3">Hire me</div>
-        <div className="flex items-center h-full bg-surface-elevated gap-1 box border-fg-muted/20 border-[1.5px]  p-1">
-          <div className="flex items-center justify-center text-ui  bg-accent text-surface-base p-2">
+        {/* <div className="box p-3">Hire me</div> */}
+                  <div className="flex items-center justify-center text-ui  bg-accent text-surface-base p-3">
             [ddev]
           </div>
+        <div className="flex items-center h-full bg-surface-elevated gap-1 box border-fg-muted/20 border-[1.5px]  p-1">
+          {/* <div className="flex items-center justify-center text-ui  bg-accent text-surface-base p-2">
+            [ddev]
+          </div> */}
 
           <ol className="flex items-center justify-center gap-1">
             {navLinks.map(({ id, title, url, icon: Icon }) => {
@@ -92,7 +96,7 @@ const Header = () => {
             </div>
           </div>
         </div>
-        <div className="box p-3 ">github</div>
+        <Socials className="border-none bg-transparent flex gap-1 "/>
       </header>
     </>
   );
