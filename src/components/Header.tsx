@@ -50,7 +50,7 @@ const Header = () => {
       </div>
 
       {/* Navbar */}
-      <div className="md:relative h-full box md:flex md:items-center border gap-2 p-1">
+      <div className="gap-3 md:relative md:box md:flex md:items-center ">
         {/* Links */}
         <nav className="hidden items-center justify-center gap-1 md:flex ">
           {navLinks.map(({ id, title, url, icon: Icon }) => {
@@ -77,12 +77,9 @@ const Header = () => {
         </div>
 
         {/* Settings toggle */}
-        <div
-          onClick={toggleSidebar}
-          className="flex h-full cursor-pointer items-center text-ui gap-1"
-        >
-          <FiSettings className="hover:text-accent hover:animate-spin" />
-        </div>
+
+          <FiSettings onClick={toggleSidebar} size={20} className="hover:text-accent hover:animate-spin" />
+
 
         {/* Settings board */}
         <div className="">
