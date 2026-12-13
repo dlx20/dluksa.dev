@@ -21,14 +21,6 @@ const getTime = () =>
     second: "2-digit",
   });
 
-// Viewport size, updated on resize
-const subscribeToResize = (onChange: () => void) => {
-  window.addEventListener("resize", onChange);
-  return () => window.removeEventListener("resize", onChange);
-};
-
-const getViewport = () => `${window.innerWidth}x${window.innerHeight}`;
-
 // Both are empty on the server and fill in once hydrated
 const getEmptySnapshot = () => "";
 
@@ -51,53 +43,57 @@ const Header = () => {
   };
 
   return (
-    <>
-      <header className="sticky top-0 z-100 bg-surface-base/90 flex items-center justify-between w-full p-4">
-        {/* <div className="box p-3">Hire me</div> */}
-        <div className="flex items-center justify-center text-ui  bg-accent text-surface-base p-3">
-          [ddev]
-        </div>
-        <div className="relative box flex items-center h-full bg-surface-elevated gap-2 p-1">
-          {/* <div className="flex items-center justify-center text-ui  bg-accent text-surface-base p-2">
-            [ddev]
-          </div> */}
+    <header className="sticky top-0 z-50 flex justify-between items-center w-full p-4">
+      {/* Logo */}
+      <div className="flex items-center justify-center text-ui bg-accent text-surface-base p-3">
+        [ddev]
+      </div>
 
-          <nav className="flex items-center justify-center gap-1">
-            {navLinks.map(({ id, title, url, icon: Icon }) => {
-              const active = url === pathName;
-              return (
-                <Link
-                  key={title}
-                  className={`flex items-center justify-center p-2 gap-2 text-ui  ${active ? "bg-accent/20 text-accent" : ""} hover:text-accent`}
-                  href={url}
-                >
-                  <Icon />
-                  <span>
-                    {id + ":"}
-                    {title.toLocaleLowerCase()}
-                  </span>
-                </Link>
-              );
-            })}
-          </nav>
-          <div className="flex items-center gap-4">
-            <div className="pl-4 text-ui border-fg-muted/20 border-l">
-              {time}
-            </div>
-            <div
-              onClick={toggleSidebar}
-              className="flex h-full cursor-pointer items-center text-ui gap-1"
-            >
-              <FiSettings className="hover:text-accent hover:animate-spin" />
-              {/* <FaChevronDown className="hover:text-accent" /> */}
-              {/* <Sidebar open={isOpen} onClose={closeSidebar} /> */}
-            </div>
-          </div>
+      {/* Navbar */}
+      <div className="md:relative h-full md:box md:flex md:items-center gap-2 p-1">
+        {/* Links */}
+        <nav className="hidden items-center justify-center gap-1 md:flex ">
+          {navLinks.map(({ id, title, url, icon: Icon }) => {
+            const active = url === pathName;
+            return (
+              <Link
+                key={title}
+                className={`flex items-center justify-center p-2 gap-2 text-ui  ${active ? "bg-accent/20 text-accent" : ""} hover:text-accent`}
+                href={url}
+              >
+                <Icon />
+                <span>
+                  {id + ":"}
+                  {title.toLocaleLowerCase()}
+                </span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* current time */}
+        <div className="hidden pl-4 text-ui border-fg-muted/20 border-l lg:flex">
+          {time}
+        </div>
+
+        {/* Settings toggle */}
+        <div
+          onClick={toggleSidebar}
+          className="flex h-full cursor-pointer items-center text-ui gap-1"
+        >
+          <FiSettings className="hover:text-accent hover:animate-spin" />
+        </div>
+
+        {/* Settings board */}
+        <div className="">
           <SettingsBoard open={isOpen} onClose={closeSidebar} />
         </div>
-        <Socials className="border-none bg-transparent flex gap-1 " />
-      </header>
-    </>
+      </div>
+      {/* Socials */}
+      <div className="hidden md:flex">
+        <Socials className="" />
+      </div>
+    </header>
   );
 };
 
