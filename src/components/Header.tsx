@@ -50,7 +50,7 @@ const Header = () => {
       </div>
 
       {/* Navbar */}
-      <div className="md:relative h-full md:box md:flex md:items-center gap-2 p-1">
+      <div className="md:relative h-full box md:flex md:items-center border gap-2 p-1">
         {/* Links */}
         <nav className="hidden items-center justify-center gap-1 md:flex ">
           {navLinks.map(({ id, title, url, icon: Icon }) => {
