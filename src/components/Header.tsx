@@ -78,7 +78,7 @@ const Header = () => {
       </Link>
 
       {/* Navbar */}
-      <div className="md:box bg-surface-elevated flex items-center gap-2 p-2 md:relative md:p-0">
+      <div className="md:box md:bg-surface-elevated flex items-center gap-2 p-2 md:relative md:p-0">
         <nav className="hidden items-center justify-center gap-1 md:flex">
           {renderLinks(false)}
         </nav>
