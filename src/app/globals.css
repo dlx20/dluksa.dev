@@ -249,39 +249,16 @@
 
 
 
-
-
-
-@layer utilities {
-
-  .emphasize {
-    @apply text-accent underline underline-offset-4
+@layer components {
+  .btn {
+    @apply cursor-pointer border border-accent/20 px-1 py-1 rounded-card text-fg-muted text-body hover:border-accent/40 hover:text-accent;
   }
 
-  /* Evenly spaced dots that follow the current theme's text colour */
-  .bg-dots {
-    background-image: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--color-fg-base) 15%, transparent) 1px,
-      transparent 1px
-    );
-    background-size: 20px 20px;
+  .box-active {
+    @apply border border-accent;
   }
 }
 
-
-
-@layer components {
-
-  .btn {
-    @apply cursor-pointer border border-accent/20 px-1 py-1 rounded-card text-fg-muted text-body hover:border-accent/40 hover:text-accent
-  }
-
-  .box {
-    @apply border-fg-muted/20 border-[1.5px] bg-surface-elevated
-  }
-  .box-active {
-    @apply border border-accent
-  }
-
+@utility box {
+  @apply border-[1.5px] border-fg-muted/20 bg-surface-elevated;
 }

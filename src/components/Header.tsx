@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import { navLinks } from "@/lib/constants";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FiMenu, FiSettings, FiX } from "react-icons/fi";
+import { FiMenu, FiX, FiSettings, FiGithub } from "react-icons/fi";
 import Socials from "./Socials";
 import SettingsBoard from "./SettingsBoard";
 
@@ -27,15 +27,17 @@ const getEmptySnapshot = () => "";
 type Panel = "nav" | "settings" | null;
 
 const Header = () => {
+  // current time
   const time = useSyncExternalStore(
     subscribeToClock,
     getTime,
     getEmptySnapshot,
   );
 
+  // current path to identify active states
   const pathName = usePathname();
 
-  // Only one panel (mobile nav or settings) is open at a time
+  // Sidebar controls
   const [openPanel, setOpenPanel] = useState<Panel>(null);
   const togglePanel = (panel: Exclude<Panel, null>) =>
     setOpenPanel((current) => (current === panel ? null : panel));
@@ -46,13 +48,14 @@ const Header = () => {
 
   const renderLinks = (mobile: boolean) =>
     navLinks.map(({ id, title, url, icon: Icon }) => {
-      const active = url === pathName;
+      const active = pathName === url;
+
       return (
         <Link
           key={title}
           href={url}
           onClick={closePanel}
-          className={`flex items-center gap-2 p-2 text-ui hover:text-accent ${mobile ? "justify-start" : "justify-center"} ${active ? "bg-accent/20 text-accent" : ""}`}
+          className={`flex items-center gap-3 p-2 text-ui hover:text-accent ${mobile ? "justify-start" : "justify-center"} ${active ? "bg-accent/20 text-accent`" : ""}`}
         >
           <Icon />
           <span>
@@ -64,27 +67,24 @@ const Header = () => {
     });
 
   return (
-    // Below md the header is the positioning context for the dropdown panels;
-    // from md up the navbar box is (md:relative), so settings drops from it.
     <header className="sticky top-0 z-50 flex w-full items-center justify-between p-4">
       {/* Logo */}
       <Link
         href="/"
         onClick={closePanel}
-        className="flex items-center justify-center bg-accent p-3 text-ui text-surface-base"
+        className="flex items-center justify-center text-ui bg-accent text-surface-base p-3"
       >
         [ddev]
       </Link>
 
       {/* Navbar */}
-      <div className="box flex items-center gap-3 p-2 md:relative md:p-0">
-        {/* Desktop links */}
+      <div className="box flex items-center gap-2 p-2 md:relative md:p-0">
         <nav className="hidden items-center justify-center gap-1 md:flex">
           {renderLinks(false)}
         </nav>
 
-        {/* Current time */}
-        <div className="hidden border-l border-fg-muted/20 pl-4 text-ui lg:flex">
+        {/* Current time  */}
+        <div className="hidden border-l border-fg-base/20 pl-4 text-ui lg:flex">
           {time}
         </div>
 
@@ -103,19 +103,17 @@ const Header = () => {
         <button
           type="button"
           onClick={() => togglePanel("nav")}
-          aria-label={navOpen ? "Close menu" : "Open menu"}
+          aria-label={navOpen ? "Close menu" : "Open Menu"}
           aria-expanded={navOpen}
-          aria-controls="mobile-nav"
+          aria-controls="mobil;e-nav"
           className={`flex items-center justify-center p-1 hover:text-accent md:hidden ${navOpen ? "text-accent" : ""}`}
         >
           {navOpen ? <FiX size={20} /> : <FiMenu size={20} />}
         </button>
-
-        {/* Settings board */}
         <SettingsBoard open={settingsOpen} onClose={closePanel} />
       </div>
 
-      {/* Mobile nav panel */}
+      
       <div
         id="mobile-nav"
         inert={!navOpen}
@@ -124,13 +122,14 @@ const Header = () => {
         <nav className="flex flex-col gap-1 p-2">{renderLinks(true)}</nav>
         <div className="flex items-center justify-between border-t border-fg-muted/20 p-4">
           <Socials />
-          <span className="text-ui">{time}</span>
+          <span>{time}</span>
         </div>
       </div>
-
-      {/* Desktop socials */}
-      <div className="hidden md:flex">
-        <Socials />
+      <div className="hidden md:flex items-center justify-center">
+        <FiGithub
+          size={20}
+          className="text-fg-muted hover:text-accent cursor-pointer "
+        />
       </div>
     </header>
   );
