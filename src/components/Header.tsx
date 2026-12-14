@@ -78,7 +78,7 @@ const Header = () => {
       </Link>
 
       {/* Navbar */}
-      <div className="box flex items-center gap-2 p-2 md:relative md:p-0">
+      <div className="md:box bg-surface-elevated flex items-center gap-2 p-2 md:relative md:p-0">
         <nav className="hidden items-center justify-center gap-1 md:flex">
           {renderLinks(false)}
         </nav>
@@ -117,7 +117,7 @@ const Header = () => {
       <div
         id="mobile-nav"
         inert={!navOpen}
-        className={`absolute inset-x-4 top-full overflow-hidden bg-surface-elevated transition-[max-height] duration-700 md:hidden ${navOpen ? "box max-h-96" : "pointer-events-none max-h-0"}`}
+        className={`box absolute inset-x-4 top-full overflow-hidden bg-surface-elevated transition-[max-height, opacity] duration-700 md:hidden ${navOpen ? "max-h-96" : "pointer-events-none opacity-0 max-h-0"}`}
       >
         <nav className="flex flex-col gap-1 p-2">{renderLinks(true)}</nav>
         <div className="flex items-center justify-between border-t border-fg-muted/20 p-4">

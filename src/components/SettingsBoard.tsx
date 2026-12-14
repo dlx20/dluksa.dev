@@ -11,7 +11,9 @@ const SettingsBoard = ({ open, onClose }: SettingsBoardProps) => {
   return (
     <div
       inert={!open}
-      className={`absolute top-full inset-x-4 min-h-0 overflow-y-auto bg-surface-elevated transition-[max-height] duration-700 md:inset-x-auto md:left-0 md:w-full md:border-[1.5px] md:border-t-0 md:border-fg-muted/20 ${open ? 'max-h-80 max-md:border-[1.5px] max-md:border-fg-muted/20':'pointer-events-none max-h-0'}`}
+      className={`absolute top-full min-h-0 inset-x-4 md:inset-x-0 overflow-y-auto bg-surface-elevated transition-[max-height,opacity]
+         duration-700 box md:border-t-0 md:left-[-1.5px] md:w-[calc(100%+3px)]
+          ${open ? "max-h-80" : "pointer-events-none opacity-0 max-h-0"}`}
     >
       <ThemeSwitcher className="p-4">
         <AccentSwitcher />
