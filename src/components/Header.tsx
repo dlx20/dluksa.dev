@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { navLinks } from "@/lib/constants";
+import { useEffect, useRef, useState } from "react";
+import { navLinks, SocialLinks } from "@/lib/constants";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FiMenu, FiX, FiGithub } from "react-icons/fi";
@@ -9,25 +9,50 @@ import { IoMdColorPalette } from "react-icons/io";
 import Socials from "./Socials";
 import SettingsBoard from "./SettingsBoard";
 import Clock from "./Clock";
+import SlidingPanel from "./SlidingPanel";
 
-
+const NAV_ID = "mobile-nav";
+const SETTINGS_ID = "settings-panel";
+const githubUrl = SocialLinks.find(({ title }) => title === "GitHub")?.url;
 
 type Panel = "nav" | "settings" | null;
 
+// Sidebar controls
+const [openPanel, setOpenPanel] = useState<Panel>(null);
+const togglePanel = (panel: Exclude<Panel, null>) =>
+  setOpenPanel((current) => (current === panel ? null : panel));
+const closePanel = () => setOpenPanel(null);
+const navOpen = openPanel === "nav";
+const settingsOpen = openPanel === "settings";
+
+// Active states
+const isActive = (pathname: string, url: string) =>
+  url === "/" ? pathname === "/" : pathname.startsWith(url);
+
+// close panel on escape
+const headerRef = useRef<HTMLElement>(null);
+
+useEffect(() => {
+  if (!openPanel) return;
+
+  const onKeyDown = (e: KeyboardEvent) => {
+    if (e.key === "Escape") setOpenPanel(null);
+  };
+  const onPointerDown = (e: PointerEvent) => {
+    if (!headerRef.current?.contains(e.target as Node)) setOpenPanel(null);
+  };
+
+  document.addEventListener("keydown", onKeyDown);
+  document.addEventListener("pointerdown", onPointerDown);
+  return () => {
+    document.removeEventListener("keydown", onKeyDown);
+    document.removeEventListener("pointerdown", onPointerDown);
+  };
+}, [openPanel]);
+
 const Header = () => {
-
-
   // current path to identify active states
   const pathName = usePathname();
-
-  // Sidebar controls
-  const [openPanel, setOpenPanel] = useState<Panel>(null);
-  const togglePanel = (panel: Exclude<Panel, null>) =>
-    setOpenPanel((current) => (current === panel ? null : panel));
-  const closePanel = () => setOpenPanel(null);
-
-  const navOpen = openPanel === "nav";
-  const settingsOpen = openPanel === "settings";
 
   const renderLinks = (mobile: boolean) =>
     navLinks.map(({ id, title, url, icon: Icon }) => {
@@ -110,7 +135,7 @@ const Header = () => {
         </div>
       </div>
       <div className="hidden md:flex items-center justify-center">
-        <Link href={'https://github.com/dlx20'}>
+        <Link href={"https://github.com/dlx20"}>
           <FiGithub
             size={20}
             className="text-fg-muted hover:text-accent cursor-pointer "
