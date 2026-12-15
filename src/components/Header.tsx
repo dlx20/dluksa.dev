@@ -68,13 +68,13 @@ const Header = () => {
         href="/"
         onClick={closePanel}
         aria-label="Home"
-        className="flex items-center justify-center bg-accent p-3 text-ui text-surface-base"
+        className="flex items-center h-(--nav-h) justify-center bg-accent p-3 text-ui text-surface-base"
       >
         [ddev]
       </Link>
 
       {/* Navigation pill */}
-      <div className="bg-surface-elevated md:relative md:h-(--nav-h) md:bg-transparent">
+      <div className=" md:relative md:h-(--nav-h) md:bg-transparent">
         <div className="flex h-full items-center gap-2 p-2  md:p-0">
           <nav
             aria-label="Main"
@@ -97,7 +97,7 @@ const Header = () => {
               openPanel === "settings" && "text-accent",
             )}
           >
-            <IoMdColorPalette size={16} />
+            <IoMdColorPalette size={20} />
           </button>
 
           {/* Mobile menu toggle */}
