@@ -75,7 +75,7 @@ const Header = () => {
 
       {/* Navigation pill */}
       <div className="bg-surface-elevated md:relative md:h-(--nav-h) md:bg-transparent">
-        <div className="flex h-full items-center gap-2 p-2 md:border-[1.5px] md:border-transparent md:p-0">
+        <div className="flex h-full items-center gap-2 p-2  md:p-0">
           <nav
             aria-label="Main"
             className="hidden gap-1 md:flex md:self-stretch"
@@ -118,8 +118,8 @@ const Header = () => {
           open={openPanel === "settings"}
           id="settings-panel"
           label="Themes"
-          className="md:min-h-full md-pt-[calc(var(--nav-h)-3px)]"
-          closedClassName="md:opacity-0"
+          className="md:min-h-full md:pt-[calc(var(--nav-h)-3px)]"
+          closedClassName="md:opacity-100"
           
         >
           <ThemeSwitcher className="p-4">
