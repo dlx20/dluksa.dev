@@ -61,7 +61,7 @@ const Header = () => {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-50 flex h-(--header-h) w-full items-center justify-between bg-surface-base px-4 [--header-h:5rem] [--nav-h:2.6rem]"
+      className="sticky top-0 z-50 flex h-(--header-h) w-full items-center justify-between bg-surface-base px-4 [--header-h:4rem] [--nav-h:2.6rem]"
     >
       {/* Home logo */}
       <Link
