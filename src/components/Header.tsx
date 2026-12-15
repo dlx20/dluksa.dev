@@ -11,6 +11,7 @@ import SlidingPanel from "./SlidingPanel";
 import ThemeSwitcher from "./ThemeSwitcher";
 import AccentSwitcher from "./AccentSwitcher";
 import Socials from "./Socials";
+import Logo from "./Logo";
 
 // panel type
 type Panel = "nav" | "settings" | null;
@@ -68,9 +69,14 @@ const Header = () => {
         href="/"
         onClick={closePanel}
         aria-label="Home"
-        className="flex items-center h-(--nav-h) justify-center bg-accent p-3 text-ui text-surface-base"
+        className={clsx(
+          "flex h-(--nav-h) shrink-0 items-center",
+          "transition-opacity duration-150 hover:opacity-85",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        )}
       >
-        [ddev]
+        {/* 36px = 2× the logo's 18px grid, so every block stays crisp */}
+        <Logo className="size-9" />
       </Link>
 
       {/* Navigation pill */}

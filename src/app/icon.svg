@@ -1,25 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <defs>
-    <!-- Phosphor glow: a blurred copy of the glyph under the sharp one -->
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="1.3" result="blur"/>
-      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <!-- CRT scanlines: a dark line every 2 units -->
-    <pattern id="scanlines" width="32" height="2" patternUnits="userSpaceOnUse">
-      <rect width="32" height="1" fill="#000" fill-opacity="0.22"/>
-    </pattern>
-    <clipPath id="tile"><rect width="32" height="32" rx="7"/></clipPath>
-  </defs>
-  <g clip-path="url(#tile)">
-    <rect width="32" height="32" fill="#141a10"/>
-    <!-- d_ in the accent color -->
-    <g filter="url(#glow)">
-      <circle cx="12.5" cy="19.5" r="4.5" fill="none" stroke="#c3e88d" stroke-width="3"/>
-      <line x1="17" y1="8" x2="17" y2="24" stroke="#c3e88d" stroke-width="3" stroke-linecap="round"/>
-      <rect x="20" y="23" width="6" height="3" rx="0.75" fill="#c3e88d"/>
-    </g>
-    <rect width="32" height="32" fill="url(#scanlines)"/>
-  </g>
-  <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="6.25" fill="none" stroke="#c3e88d" stroke-opacity="0.3" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" shape-rendering="crispEdges">
+  <!-- [■][ cut out of a notched sage tile on an 18×18 grid, matching components/Logo.tsx.
+       Colours are the default void theme: sage accent tile, #1c1c1c mark. -->
+  <path fill="#c3e88d" d="M1 0h16v18h-16zM0 1h18v16h-18z"/>
+  <path fill="#1c1c1c" d="M3 8h1v6h-1zM3 8h2v1h-2zM3 13h2v1h-2zM6 10h2v2h-2zM10 4h1v10h-1zM9 4h2v1h-2zM9 13h2v1h-2zM13 4h1v10h-1zM13 4h2v1h-2zM13 13h2v1h-2z"/>
 </svg>
