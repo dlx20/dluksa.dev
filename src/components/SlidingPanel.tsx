@@ -25,7 +25,7 @@ const SlidingPanel = ({
       aria-label={label}
       inert={!open}
       className={clsx(
-        "absolute inset-x-0 top-0 z-[-1] bg-surface-elevated pt-(--header-h)",
+        " box absolute inset-x-0 top-0 z-[-1] bg-surface-elevated pt-(--header-h)",
         "transition-opacity duration-700 ease-out motion-reduce:transition-none",
         !open && ["pointer-events-none opacity-0", closedClassName],
         className,

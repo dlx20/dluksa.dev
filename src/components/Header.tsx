@@ -74,7 +74,7 @@ const Header = () => {
       </Link>
 
       {/* Navigation pill */}
-      <div className="md:relative md:h-(--nav-h)">
+      <div className="bg-surface-elevated md:relative md:h-(--nav-h) md:bg-transparent">
         <div className="flex h-full items-center gap-2 p-2 md:border-[1.5px] md:border-transparent md:p-0">
           <nav
             aria-label="Main"
@@ -105,7 +105,7 @@ const Header = () => {
             type="button"
             onClick={() => togglePanel("nav")}
             className={clsx(
-              "flex cursor-pointer items-center jsudtify-center p-1 transition-colors duration-150 hover:text-accent md:hidden",
+              "flex cursor-pointer items-center jsutify-center p-1 transition-colors duration-150 hover:text-accent md:hidden",
               openPanel === "nav" && "text-accent",
             )}
           >
@@ -113,19 +113,21 @@ const Header = () => {
           </button>
         </div>
 
-        {/* Themes panel */}
+        {/* Themes/Settings panel */}
         <SlidingPanel
           open={openPanel === "settings"}
           id="settings-panel"
           label="Themes"
-          className="p-4"
+          className="md:min-h-full md-pt-[calc(var(--nav-h)-3px)]"
+          closedClassName="md:opacity-0"
+          
         >
-          <ThemeSwitcher>
+          <ThemeSwitcher className="p-4">
             <AccentSwitcher />
           </ThemeSwitcher>
         </SlidingPanel>
       </div>
-
+      {/* Monbile navigation panel */}
       <SlidingPanel open={openPanel === "nav"} id="mobile-nav" label="Menu">
         <nav aria-label="nav-links" className="flex flex-col gap-1 p-2">
           {renderLinks(true)}
