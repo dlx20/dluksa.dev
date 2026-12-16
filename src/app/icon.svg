@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 18" shape-rendering="crispEdges">
-  <!-- [■][ cut out of a notched sage tile on an 18×18 grid, matching components/Logo.tsx.
+  <!-- Bracket "dL" cut out of a notched sage tile on an 18×18 grid, matching components/Logo.tsx.
        Colours are the default void theme: sage accent tile, #1c1c1c mark. -->
   <path fill="#c3e88d" d="M1 0h16v18h-16zM0 1h18v16h-18z"/>
-  <path fill="#1c1c1c" d="M3 8h1v6h-1zM3 8h2v1h-2zM3 13h2v1h-2zM6 10h2v2h-2zM10 4h1v10h-1zM9 4h2v1h-2zM9 13h2v1h-2zM13 4h1v10h-1zM13 4h2v1h-2zM13 13h2v1h-2z"/>
+  <path fill="#1c1c1c" d="M2 7h2v8h-2zM2 7h3v2h-3zM2 13h3v2h-3zM5 10h2v2h-2zM8 3h2v12h-2zM7 13h3v2h-3zM12 3h2v12h-2zM12 13h4v2h-4z"/>
 </svg>

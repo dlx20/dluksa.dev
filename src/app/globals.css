@@ -171,12 +171,6 @@
   }
 }
 
-
-
-
-
-
-
 /* Color scheme */
 @theme {
 
@@ -198,10 +192,7 @@
   --color-success: hsl(var(--success));
   --color-warning: hsl(var(--warning));
   --color-danger: hsl(var(--danger));
-
-
 }
-
 
 /* Fonts, texts, animations */
 @theme {
@@ -233,22 +224,8 @@
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* utilities, components styles */
+/* components */
 @layer components {
   .btn {
     @apply cursor-pointer border border-accent/20 px-1 py-1 rounded-card text-fg-muted text-body hover:border-accent/40 hover:text-accent;
@@ -259,6 +236,26 @@
   }
 }
 
+
+/* utilities */
 @utility box {
   @apply border-[1.5px] border-fg-muted/20 bg-surface-elevated;
+}
+
+@utility notch {
+  --notch-shape: polygon(
+    var(--notch, 6px) 0,
+    calc(100% - var(--notch, 6px)) 0,
+    calc(100% - var(--notch, 6px)) var(--notch, 6px),
+    100% var(--notch,6px),
+    100% calc(100% - var(--notch, 6px)),
+    calc(100% - var(--notch,6px)) calc(100% - var(--notch, 6px)),
+    calc(100% - var(--notch, 6px)) 100%,
+    var(--notch, 6px) 100%,
+    var(--notch, 6px) calc(100% - var(--notch, 6px)),
+    0 calc(100% - var(--notch, 6px)),
+    0 var(--notch, 6px),
+    var(--notch, 6px) var(--notch, 6px)
+  );
+  clip-path: var(--notch-shape)
 }

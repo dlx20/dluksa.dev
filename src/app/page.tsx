@@ -1,7 +1,8 @@
 import Cta from "@/components/Cta";
-import ProjectsSection from "@/components/ProjectsSection";
+import ProjectCard from "@/components/ProjectCard";
+import ProjectGrid from "@/components/ProjectGrid";
 
-import { getProjects } from "@/lib/github";
+import { getProjects, ProjectSummary } from "@/lib/github";
 
 export default async function Home() {
   // A GitHub failure shouldn't take down the rest of the home page.
@@ -11,11 +12,18 @@ export default async function Home() {
   });
 
   return (
-    <div className="w-full flex-1 flex flex-col ">
-      <Cta></Cta>
+    <div className="w-full flex-1 flex flex-col items-center ">
+      <Cta />
 
-      <main className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6">
-        <ProjectsSection projects={repos} />
+      <main className="w-full">
+        {/* <ProjectGrid /> */}
+        <div className="flex h-screen items-center justify-center p-4 w-full bg-surface-elevated">
+          <div className="grid grid-cols-2 grid-rows-auto max-w-7xl gap-2 flex-wrap">
+            {repos.map((repo) => (
+              <ProjectCard className="bg-surface-base/60"  key={repo.name} project={repo} />
+            ))}
+          </div>
+        </div>
       </main>
     </div>
   );

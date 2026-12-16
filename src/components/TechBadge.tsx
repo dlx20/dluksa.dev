@@ -8,8 +8,8 @@ type TechBadgeProps = {
 
 const baseClasses = "inline-flex items-center gap-2 border";
 const sizeClasses = {
-  sm: "gap-1.5 rounded-card px-2 py-1 font-display text-ui leading-none tracking-default",
-  md: "gap-2 rounded-card px-2.5 py-1.5 text-body leading-none tracking-default",
+  sm: "gap-1.5  px-2 py-1 font-display text-ui leading-none tracking-default",
+  md: "gap-2 px-2.5 py-1.5 text-body leading-none tracking-default",
 };
 
 const TechBadge = ({ name, size = "md" }: TechBadgeProps) => {

@@ -5,15 +5,15 @@ import Markdown from "react-markdown";
 import type { ProjectSummary } from "@/lib/github";
 import TechBadge from "./TechBadge";
 
-type ProjectCardProps = {project: ProjectSummary}
+type ProjectCardProps = {project: ProjectSummary, className?: string}
 
-const ProjectCard = ({ project }: ProjectCardProps) => {
+const ProjectCard = ({ project, className }: ProjectCardProps) => {
   const summary = project.summary || project.description;
 
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="box group flex h-full flex-col gap-3 p-4 transition-colors hover:border-accent/40 hover:bg-surface-hovered/40"
+      className={`${className} box group flex h-full flex-col gap-3 p-4 transition-colors hover:border-accent/40 hover:bg-surface-hovered/40`}
     >
       <div className="flex items-center gap-2">
         <FaRegFolder className="size-4 shrink-0 text-accent/60 transition-colors group-hover:text-accent" />
