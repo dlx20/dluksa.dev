@@ -15,6 +15,8 @@ export type Project = {
   summary: string;
   description: string | null;
   language: string | null;
+  stars: number;
+
 };
 
 // Card-sized project data, without the full README (safe to send to the client)
@@ -29,9 +31,10 @@ type githubRepo = {
   description: string | null;
   language: string | null;
   languages_url: string;
+  stars: number;
 };
 // project types
-const toProject = (repo: githubRepo, rawReadme = ""): Project => {
+const toProject = (repo: githubRepo, rawReadme = "", stars: number): Project => {
   const readme = formatReadme(rawReadme, repo.full_name, repo.default_branch);
 
   return {
@@ -42,9 +45,9 @@ const toProject = (repo: githubRepo, rawReadme = ""): Project => {
     summary: getReadmeSummary(readme),
     description: repo.description,
     language: repo.language,
+    stars
   };
 };
-
 
 // Request data
 const request = async ({
@@ -76,12 +79,10 @@ const request = async ({
   }
 };
 
-
 // Fetch Json data from url
 const fetchJson = async <T>(url: string): Promise<T> => {
   return await request({ url });
 };
-
 
 // fetch repos
 const fetchGithubRepos = async (): Promise<githubRepo[]> => {
@@ -123,6 +124,24 @@ export const fetchRepoReadme = cache(
   },
 );
 
+// fetch stargazers
+
+export const fetchStarCount = cache(
+  async (repoName: string): Promise<number> => {
+    if (!USERNAME) throw new Error("Username not found!");
+    try {
+      const stars = await request({
+        url: `https://api.github.com/repos/${encodeURIComponent(USERNAME)}/${encodeURIComponent(repoName)}/stargazers/count`,
+        headers: { Accept: "application/vnd.github.raw+json" },
+        responseType: "json",
+      });
+      return stars['count'];
+    } catch (error) {
+      console.error(`Failed to fetch git stargazers for ${repoName}: `, error);
+      return 0;
+    }
+  },
+);
 
 export const getLanguages = async (
   url: string,
@@ -136,15 +155,17 @@ export const getProjects = cache(async (): Promise<Project[]> => {
   return Promise.all(
     repos.map(async (repo) => {
       const readme = await fetchRepoReadme(repo.name);
-      return toProject(repo, readme ?? "");
+      const stars = await fetchStarCount(repo.name)
+      return toProject(repo, readme ?? "", stars);
     }),
   );
 });
 
-export const getProject =
-  async (slug: string): Promise<Project | undefined> => {
-    const projects = await getProjects();
-    const project = projects.find((entry) => entry.slug === slug);
-    if (!project) return undefined;
-    return { ...project };
-  }
+export const getProject = async (
+  slug: string,
+): Promise<Project | undefined> => {
+  const projects = await getProjects();
+  const project = projects.find((entry) => entry.slug === slug);
+  if (!project) return undefined;
+  return { ...project };
+};

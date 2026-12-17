@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FaRegFolder } from "react-icons/fa";
-import { FiArrowUpRight } from "react-icons/fi";
+import { FiArrowUpRight, FiStar } from "react-icons/fi";
 import Markdown from "react-markdown";
 import type { ProjectSummary } from "@/lib/github";
 import TechBadge from "./TechBadge";
@@ -20,7 +20,11 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
         <h3 className="flex-1 truncate font-bold text-subheading transition-colors group-hover:text-accent">
           {project.name}
         </h3>
-        <FiArrowUpRight className="size-4 shrink-0 text-fg-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+        <div className="box p-0.5 px-1 flex items-center gap-3">
+          <FiStar />
+          {project.stars}
+        </div>
+        {/* <FiArrowUpRight className="size-4 shrink-0 text-fg-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" /> */}
       </div>
 
       {summary && (
@@ -36,6 +40,10 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
           <TechBadge name={project.language} size="sm" />
         </div>
       )}
+
+      <div>
+        
+      </div>
     </Link>
   );
 };
