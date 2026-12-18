@@ -7,7 +7,7 @@ type PageSectionProps = {
 };
 const PageSection = ({ children, className,className2 }: PageSectionProps) => {
   return (
-    <section className={`${className} w-full border-b border-fg-muted/20 p-20`}>
+    <section className={`${className} w-full border-b border-fg-muted/20 `}>
       <div className={`${className2} max-w-7xl`}>
         {children}
       </div>
