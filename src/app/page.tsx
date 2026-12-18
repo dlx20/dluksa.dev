@@ -17,7 +17,7 @@ export default async function Home() {
     return [];
   });
   const stars = await fetchStarCount("dluksa.dev");
-  console.log(stars);
+  console.log(repos);
   const readme = fetchRepoReadme("dluksa.dev");
   console.log(readme);
 
