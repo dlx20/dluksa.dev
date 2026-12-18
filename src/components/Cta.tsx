@@ -4,7 +4,7 @@ import PixelBackground from "@/components/PixelBackground";
 
 const Cta = () => {
   return (
-    <section className="relative isolate flex w-full  shrink-0 min-h-[calc(100svh-4rem)] flex-col items-center overflow-hidden px-6 py-10">
+    <section className="relative isolate flex w-full shrink-0 min-h-[calc(100svh-4rem)] flex-col items-center overflow-hidden px-6 py-10">
       <PixelBackground />
       <div className="flex-1" />
       <div data-cta-content className="flex w-full flex-col items-center">
