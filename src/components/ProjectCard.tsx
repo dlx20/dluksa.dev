@@ -11,17 +11,16 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
   const summary = project.summary || project.description;
 
   return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className={`${className} box group flex h-full flex-col gap-3 p-5 transition-colors hover:border-accent/40 hover:bg-surface-hovered/40`}
+    <div
+      className={`${className} box group flex h-full flex-col gap-3 p-5`}
     >
       <div className="flex items-center gap-2">
-        <FaRegFolder className="size-4 shrink-0 text-accent/60 transition-colors group-hover:text-accent" />
-        <h3 className="flex-1 truncate font-bold text-subheading transition-colors group-hover:text-accent">
+        <FaRegFolder className="size-4 shrink-0 text-accent/60"/>
+        <h3 className="flex-1 truncate font-bold text-subheading">
           {project.name}
         </h3>
-        <div className="box p-0.5 px-1 flex items-center gap-3">
-          <FiStar />
+        <div className="box px-1 text-ui flex items-center gap-2">
+          <FiStar size={14} className="text-accent" />
           {project.stars}
         </div>
         {/* <FiArrowUpRight className="size-4 shrink-0 text-fg-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" /> */}
@@ -29,20 +28,23 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
 
       <div>
         {summary && (
-          <div className="line-clamp-3 text-body leading-6 [&_code]:text-accent ">
+          <div className="line-clamp-3 leading-6 [&_code]:text-accent text-ui">
             <Markdown disallowedElements={["a"]} unwrapDisallowed>
               {summary}
             </Markdown>
           </div>
         )}
+      </div>
 
+      <div className="mt-auto">
         {project.language && (
-          <div className=" flex flex-wrap gap-2 pt-1">
+          <div className=" flex flex-wrap gap-2 ">
             <TechBadge name={project.language} size="sm" />
           </div>
         )}
       </div>
-      <div className="mt-auto">
+
+      <div className="text-smui">
         <span className="flex justify-between text-fg-base/60">
           <span className="flex gap-2">
             <span className="text-accent">d6ef787</span>
@@ -60,15 +62,19 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
         </span>
       </div>
 
-      <button className="box p-2 bg-accent/90 text-surface-base text-ui">
-        View project -&gt;
-      </button>
+      <Link
+        href={`/projects/${project.slug}`}
+        className="flex justify-center items-center gap-2 box p-2 bg-accent/90 text-surface-base text-ui hover:bg-accent/80"
+      >
+        <span>View project</span>
+        <FiArrowUpRight />
+      </Link>
       <div className="flex justify-center gap-2 underline text-ui underline-offset-3 text-fg-base/60">
         <h4>Source</h4>
         <h4>Live Site</h4>
         <h4>Changelog</h4>
       </div>
-    </Link>
+    </div>
   );
 };
 
