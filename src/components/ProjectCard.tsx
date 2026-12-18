@@ -81,17 +81,48 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
         </div>
       )}
 
-      <Link
-        href={`/projects/${project.slug}`}
-        className="flex justify-center items-center gap-2 box p-2 bg-accent/90 text-surface-base text-ui hover:bg-accent/80"
-      >
-        <span>View project</span>
-        <FiArrowUpRight />
-      </Link>
-      <div className="flex justify-center gap-2 underline text-ui underline-offset-3 text-fg-base/60">
-        <h4>Source</h4>
-        <h4>Live Site</h4>
-        <h4>Changelog</h4>
+      <div className="flex items-center justify-between gap-3">
+        <Link
+          href={`/projects/${project.slug}`}
+          className="inline-flex min-h-11 items-center gap-2 border-[1.5px] border-accent px-4 text-ui transition-colors hover:bg-accent/10"
+        >
+          View project
+          <FiArrowUpRight />
+        </Link>
+        <nav aria-label={`${project.name} links`} className="flex gap-1">
+          <a
+            href={project.url}
+            target="_blank"
+            rel="nooper noreferrer"
+            aria-labe="Source on GitHub"
+            title="Source"
+            className={iconLink}
+          >
+            <FiCode aria-hidden />
+          </a>
+          {project.homepage && (
+            <a
+              href={project.homepage}
+              target="_blank"
+              rel="nooper noreferrer"
+              aria-label="Live site"
+              title="Live site"
+              className={iconLink}
+            >
+              <FiGlobe aria-hidden />
+            </a>
+          )}
+          <a
+            href={`${project.url}/commits`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Commit history"
+            title="Changelog"
+            className={iconLink}
+          >
+            <FiGitCommit aria-hidden />
+          </a>
+        </nav>
       </div>
     </article>
   );
