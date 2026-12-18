@@ -1,8 +1,8 @@
 // Fetch GitHub repositories
 
-import { headers } from "next/headers";
 import { cache } from "react";
 import { formatReadme, getReadmeSummary } from "./readme";
+import { comma } from "postcss/lib/list";
 
 const TOKEN = process.env.GITHUB_ACCESS_TOKEN;
 const USERNAME = process.env.GITHUB_USERNAME;
@@ -15,8 +15,11 @@ export type Project = {
   summary: string;
   description: string | null;
   language: string | null;
+  topics: string[];
+  homepage: string | null;
   stars: number;
-
+  pushedAt: string;
+  commit: LatestCommit | null;
 };
 
 // Card-sized project data, without the full README (safe to send to the client)
@@ -27,14 +30,33 @@ type githubRepo = {
   name: string;
   full_name: string;
   html_url: string;
+  homepage: string | null;
   default_branch: string;
   description: string | null;
   language: string | null;
   languages_url: string;
-  stars: number;
+  topics?: string[];
+  stargazers_count: number;
+  pushed_at: string;
+  fork: boolean;
+  archived: boolean;
+};
+
+export type LatestCommit = {
+  sha: string;
+  message: string;
+  date: string;
+  additions: number;
+  deletions: number;
+  files: number;
+  branch: string;
 };
 // project types
-const toProject = (repo: githubRepo, rawReadme = "", stars: number): Project => {
+const toProject = (
+  repo: githubRepo,
+  rawReadme = "",
+  commit: LatestCommit | null,
+): Project => {
   const readme = formatReadme(rawReadme, repo.full_name, repo.default_branch);
 
   return {
@@ -45,7 +67,11 @@ const toProject = (repo: githubRepo, rawReadme = "", stars: number): Project => 
     summary: getReadmeSummary(readme),
     description: repo.description,
     language: repo.language,
-    stars
+    topics: repo.topics ?? [],
+    homepage: repo.homepage || null,
+    stars: repo.stargazers_count,
+    pushedAt: repo.pushed_at,
+    commit,
   };
 };
 
@@ -62,8 +88,7 @@ const request = async ({
   try {
     const res = await fetch(url, {
       headers: {
-        revalidate: "3600",
-        Authorization: `Bearer ${TOKEN}`,
+        ...(TOKEN && { Authorization: `Bearer ${TOKEN}` }),
         "User-Agent": "ddev-portfolio",
         ...headers,
       },
@@ -91,7 +116,7 @@ const fetchGithubRepos = async (): Promise<githubRepo[]> => {
   }
 
   const repos = await request({
-    url: `https://api.github.com/users/${encodeURIComponent(USERNAME)}/repos`,
+    url: `https://api.github.com/users/${encodeURIComponent(USERNAME)}/repos?per_page=100&sort=pushed`,
     headers: {
       Accept: "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28",
@@ -125,20 +150,39 @@ export const fetchRepoReadme = cache(
 );
 
 // fetch stargazers
+type githubCommit = {
+  sha: string;
+  commit: { message: string; author: { date: string } | null };
+  stats?: { additions: number; deletions: number };
+  files?: unknown[];
+};
 
-export const fetchStarCount = cache(
-  async (repoName: string): Promise<number> => {
-    if (!USERNAME) throw new Error("Username not found!");
+export const fetchLatestCommit = cache(
+  async (repoName: string, branch: string): Promise<LatestCommit | null> => {
+    if (!USERNAME) throw new Error("Username not found");
+    const baseUrl = `https://api.github.com/repos/${encodeURIComponent(USERNAME)}/${encodeURIComponent(repoName)}`;
     try {
-      const stars = await request({
-        url: `https://api.github.com/repos/${encodeURIComponent(USERNAME)}/${encodeURIComponent(repoName)}/stargazers/count`,
-        headers: { Accept: "application/vnd.github.raw+json" },
-        responseType: "json",
-      });
-      return stars['count'];
+      const [head] = await fetchJson<{ sha: string }[]>(
+        `${baseUrl}/commits?sha=${encodeURIComponent(branch)}&per_page=1`,
+      );
+      if (!head) return null;
+
+      const commit = await fetchJson<githubCommit>(
+        `${baseUrl}/commits/${head.sha}`,
+      );
+
+      return {
+        sha: commit.sha.slice(0, 7),
+        message: commit.commit.message.split("\n")[0],
+        date: commit.commit.author?.date ?? "",
+        additions: commit.stats?.additions ?? 0,
+        deletions: commit.stats?.deletions ?? 0,
+        files: commit.files?.length ?? 0,
+        branch,
+      };
     } catch (error) {
-      console.error(`Failed to fetch git stargazers for ${repoName}: `, error);
-      return 0;
+      console.error(`Failed to fetch latest commit for ${repoName}: `, error);
+      return null;
     }
   },
 );
@@ -150,13 +194,17 @@ export const getLanguages = async (
 };
 
 export const getProjects = cache(async (): Promise<Project[]> => {
-  const repos = await fetchGithubRepos();
+  const repos = (await fetchGithubRepos()).filter(
+    (repo) => !repo.fork && !repo.archived,
+  );
 
   return Promise.all(
     repos.map(async (repo) => {
-      const readme = await fetchRepoReadme(repo.name);
-      const stars = await fetchStarCount(repo.name)
-      return toProject(repo, readme ?? "", stars);
+      const [readme, commit] = await Promise.all([
+        fetchRepoReadme(repo.name),
+        fetchLatestCommit(repo.name, repo.default_branch),
+      ]);
+      return toProject(repo, readme ?? "", commit);
     }),
   );
 });

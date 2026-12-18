@@ -1,26 +1,44 @@
 import Link from "next/link";
 import { FaRegFolder } from "react-icons/fa";
-import { FiArrowUpRight, FiStar } from "react-icons/fi";
+import {
+  FiArrowUpRight,
+  FiCode,
+  FiGitCommit,
+  FiGlobe,
+  FiStar,
+} from "react-icons/fi";
 import Markdown from "react-markdown";
 import type { ProjectSummary } from "@/lib/github";
 import TechBadge from "./TechBadge";
+import TimeAgo from "./TimeAgo";
 
 type ProjectCardProps = { project: ProjectSummary; className?: string };
+const iconLink =
+  "grid size-10 place-items-center text-fg-muted transition-colors hover:text-accent";
 
 const ProjectCard = ({ project, className }: ProjectCardProps) => {
   const summary = project.summary || project.description;
+  const tags = project.topics.length
+    ? project.topics.slice(0, 4)
+    : project.language
+      ? [project.language]
+      : [];
+  const commit = project.commit;
 
   return (
-    <div
-      className={`${className} box group flex h-full flex-col gap-3 p-5`}
+    <article
+      className={`${className ?? ""} box group flex h-full flex-col gap-4 p-6 transition-colors hover:border-accent/60`}
     >
       <div className="flex items-center gap-2">
-        <FaRegFolder className="size-4 shrink-0 text-accent/60"/>
+        <FaRegFolder className="size-4 shrink-0 text-accent/60" />
         <h3 className="flex-1 truncate font-bold text-subheading">
           {project.name}
         </h3>
-        <div className="box px-1 text-ui flex items-center gap-2">
-          <FiStar size={14} className="text-accent" />
+        <div
+          className="box flex items-center gap-1.5 px-2 text-ui"
+          title="GitHub stars"
+        >
+          <FiStar size={14} className="text-accent" aria-hidden />
           {project.stars}
         </div>
         {/* <FiArrowUpRight className="size-4 shrink-0 text-fg-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" /> */}
@@ -35,32 +53,33 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
           </div>
         )}
       </div>
+      {tags.length > 0 && (
+        <div className="mt-auto flex flex-wrap gap-2">
+          {tags.map((tag) => (
+            <TechBadge key={tag} name={tag} size="sm" />
+          ))}
+        </div>
+      )}
 
-      <div className="mt-auto">
-        {project.language && (
-          <div className=" flex flex-wrap gap-2 ">
-            <TechBadge name={project.language} size="sm" />
-          </div>
-        )}
-      </div>
-
-      <div className="text-smui">
-        <span className="flex justify-between text-fg-base/60">
+      {commit && (
+        <div className="flex flex-col gap-1 border-t border-dashed border-fg-muted/25 pt-3 text-smui">
           <span className="flex gap-2">
-            <span className="text-accent">d6ef787</span>
-            <span>{`changed new project`}</span>
+            <span className="text-accent">{commit.sha}</span>
+            <span className="flex-1 truncate">{commit.message}</span>
+            {commit.date && (
+              <TimeAgo date={commit.date} className="text-fg-muted" />
+            )}
           </span>
-          <span>{`15h ago`}</span>
-        </span>
-        <span className="flex justify-between text-fg-base/60">
-          <span className="flex gap-2">
-            <span className="text-accent">+138</span>
-            <span className="text-primary">{`-465`}</span>
-            <span className="text-fg-base/60">11 files</span>
+          <span className="flex gap-2 text-fg-muted">
+            <span className="text-accent">+{commit.additions}</span>
+            <span className="text-danger">-{commit.deletions}</span>
+            <span className="flex-1">
+              {commit.files} {commit.files === 1 ? "file" : "files"}
+            </span>
+            <span>on {commit.branch}</span>
           </span>
-          <span>{`dluksa.dev0`}</span>
-        </span>
-      </div>
+        </div>
+      )}
 
       <Link
         href={`/projects/${project.slug}`}
@@ -74,7 +93,7 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
         <h4>Live Site</h4>
         <h4>Changelog</h4>
       </div>
-    </div>
+    </article>
   );
 };
 

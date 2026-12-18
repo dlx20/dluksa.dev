@@ -5,7 +5,6 @@ import ProjectGrid from "@/components/ProjectGrid";
 
 import {
   fetchRepoReadme,
-  fetchStarCount,
   getProjects,
   ProjectSummary,
 } from "@/lib/github";
@@ -16,10 +15,6 @@ export default async function Home() {
     console.error("Failed to load projects:", error);
     return [];
   });
-  const stars = await fetchStarCount("dluksa.dev");
-  console.log(repos);
-  const readme = fetchRepoReadme("dluksa.dev");
-  console.log(readme);
 
   return (
     <main className="w-full flex-1 flex flex-col items-center ">
