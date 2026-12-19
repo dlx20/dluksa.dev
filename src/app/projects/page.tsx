@@ -1,5 +1,5 @@
 import TerminalSection from "@/components/TerminalSection";
-import { getProjects, type ProjectSummary } from "@/lib/github";
+import { getProjects } from "@/lib/github";
 import ProjectGrid from "@/components/ProjectGrid";
 import { Suspense } from "react";
 import Search from "@/components/Search";
@@ -39,11 +39,9 @@ const Page = (props: { searchParams: SearchParams }) => {
 
 const Projects = async ({ searchParams }: { searchParams: SearchParams }) => {
   const { query = "", view } = await searchParams;
-  const repos = await getProjects();
-  const projects: ProjectSummary[] = repos.map(
-    ({ readme: _readme, ...project }) => project,
-  );
-  return <ProjectGrid query={query} view={toView(view)} project={projects} />;
+  const projects = await getProjects();
+
+  return <ProjectGrid query={query} view={toView(view)} projects={projects} />;
 };
 
 export default Page;

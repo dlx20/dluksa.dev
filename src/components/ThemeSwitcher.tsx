@@ -2,7 +2,8 @@
 
 import type { ReactNode } from "react";
 import { FiMoon, FiSun } from "react-icons/fi";
-import { themes, useActiveTheme, useScheme, type Scheme } from "@/lib/theme";
+import { themes, type Scheme } from "@/lib/themes";
+import { useActiveTheme, useScheme } from "@/lib/theme";
 
 type ThemeSwitcherProps = {
   children?: ReactNode;

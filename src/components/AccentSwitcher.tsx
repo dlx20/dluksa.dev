@@ -1,6 +1,6 @@
 "use client";
-
-import { AccentColors, setAccent, useAccent } from "@/lib/theme";
+import { setAccent, useAccent } from "@/lib/theme";
+import { AccentColors } from "@/lib/themes";
 
 type accentSwitcherProps = {
   className?: string;

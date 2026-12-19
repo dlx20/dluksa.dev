@@ -1,24 +1,23 @@
-"use client";
 
-import { ProjectSummary } from "@/lib/github";
+import type { ProjectSummary } from "@/lib/github";
 import ProjectCard from "./ProjectCard";
 import type { View } from "./ViewToggle";
 
 type ProjectGridProps = {
-  project: ProjectSummary[];
+  projects: ProjectSummary[];
   view?: View;
   query?: string;
 };
 
 export default function ProjectGrid({
   view = "grid",
-  project,
+  projects,
   query = "",
 }: ProjectGridProps) {
   const q = query.toLowerCase();
-  const filteredProjects = project.filter(
-    (data) =>
-    [data.name, data.summary, data.language ?? "", ...data.topics].some(
+  const filteredProjects = projects.filter(
+    (project) =>
+    [project.name, project.summary, project.language ?? "", ...project.topics].some(
       (field) => field.toLowerCase().includes(q)
     )
   );
@@ -29,7 +28,7 @@ export default function ProjectGrid({
     return (
       <p>
         {
-          project.length === 0
+          projects.length === 0
           ? "No project to show yet."
           : `No projects match ${query}.`
         }
@@ -38,14 +37,12 @@ export default function ProjectGrid({
   }
 
   return (
-    <div className="flex flex-col gap-10">
       <div
         className={`grid grid-cols-1 gap-4 ${view === "grid" ? "sm:grid-cols-2 md:grid-cols-3" : ""}`}
       >
-        {filteredProjects.map((_project) => (
-          <ProjectCard key={_project.slug} project={_project} />
+        {filteredProjects.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
         ))}
       </div>
-    </div>
   );
 }

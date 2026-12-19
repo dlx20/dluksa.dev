@@ -1,5 +1,3 @@
-"use client";
-import { FiGithub } from "react-icons/fi";
 
 import { SocialLinks } from "@/lib/constants";
 import Link from "next/link";

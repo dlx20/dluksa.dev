@@ -1,45 +1,15 @@
+'use client'
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
+import { themes, getScheme, type Scheme, DEFAULT_ACCENT, type Accent, AccentColors } from "./themes";
 
-// Color scheme
-
-// Themes
-export const themes = [
-  { name: "Ashlight", class: "ashlight", scheme: "light" },
-  { name: "Cream", class: "cream", scheme: "light" },
-  { name: "Palenight", class: "palenight", scheme: "dark" },
-  { name: "Void", class: "void", scheme: "dark" },
-  { name: "Cyberpunk", class: "cyberpunk", scheme: "dark" },
-] as const satisfies readonly {
-  name: string;
-  class: string;
-  scheme: Scheme;
-}[];
-
-export type Scheme = "light" | "dark";
-export const THEME_IDS: string[] = themes.map((t) => t.scheme);
-// Accent colors
-
-export const AccentColors = [
-  "--color-coral-rose",
-  "--color-sage-green",
-  "--color-amber-glow",
-  "--color-glacier-blue",
-  "--color-orchid-purple",
-  "--color-sky-blue",
-  "--color-steel-grey",
-];
 
 // accent caching ///////////////////////////////////////////////////////////////////////////////
 const STORAGE_KEY = "accent-color";
 const SCHEME_KEY = "scheme";
 const LAST_KEY = (s: Scheme) => `last-${s}-theme`;
 
-export function getScheme(id?: string): Scheme {
-  return themes.find((t) => t.class === id)?.scheme ?? "dark";
-}
 
-export const DEFAULT_ACCENT = "--color-sage-green";
 const listeners = new Set<() => void>();
 
 export const subscribe = (listener: () => void) => {
@@ -73,7 +43,7 @@ export const applyAccent = (accent: string): void => {
   );
 };
 
-export const setAccent = (accent: string): void => {
+export const setAccent = (accent: Accent): void => {
   localStorage.setItem(STORAGE_KEY, accent);
 
   applyAccent(accent);

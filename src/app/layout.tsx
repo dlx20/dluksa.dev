@@ -4,14 +4,14 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import type { ThemeProviderProps } from "next-themes";
 import Header from "@/components/Header";
-import { Suspense } from "react";
-import { THEME_IDS } from "@/lib/theme";
+import { DEFAULT_THEME, THEME_IDS } from "@/lib/themes";
 
 // Themes properties
 const THEME_PROPS = {
   attribute: "class",
-  defaultTheme: "void",
-  themes: ["palenight", "void", "cyberpunk", "ashlight", "cream"],
+  defaultTheme: DEFAULT_THEME,
+  themes: THEME_IDS,
+  enableSystem: false,
 } satisfies ThemeProviderProps;
 
 // Site fonts
