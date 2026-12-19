@@ -4,6 +4,9 @@ import ProjectGrid from "@/components/ProjectGrid";
 import { Suspense } from "react";
 import Search from "@/components/Search";
 import ViewToggle, { toView } from "@/components/ViewToggle";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {title: "projects"}
 
 type SearchParams = Promise<{
   query?: string;
@@ -12,7 +15,7 @@ type SearchParams = Promise<{
 
 const Page = (props: { searchParams: SearchParams }) => {
   return (
-    <section className="w-full p-6">
+    <main className="w-full p-6">
       <div className="mx-auto w-full max-w-7xl">
         <TerminalSection label="exe" title={["All", "Projects"]} id="projects">
           <section className="flex items-center gap-4">
@@ -33,7 +36,7 @@ const Page = (props: { searchParams: SearchParams }) => {
           </Suspense>
         </TerminalSection>
       </div>
-    </section>
+    </main>
   );
 };
 

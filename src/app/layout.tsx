@@ -24,11 +24,10 @@ const ubuntuMono = Ubuntu_Mono({
 
 // Metadata
 export const metadata: Metadata = {
-  title: {
-    default: "ddev -zsh",
-    template: "~/%s — dluksa.dev",
-  },
-  description: "Personal Website",
+  metadataBase: new URL("https://dluksa.dev"),
+  title: { default: "ddev -zsh", template: "~/%s — dluksa.dev",},
+  description: "Aspiring full-stack Next.js engineer",
+  openGraph: {type: "website", siteName: "dluksa.dev"}
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

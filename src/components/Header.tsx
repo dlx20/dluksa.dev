@@ -72,7 +72,7 @@ const Header = () => {
         className={clsx(
           "flex h-(--nav-h) shrink-0 items-center",
           "transition-opacity duration-150 hover:opacity-85",
-          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
         )}
       >
         {/* 36px = 2× the logo's 18px grid, so every block stays crisp */}
@@ -97,25 +97,35 @@ const Header = () => {
           {/* Settings toggle */}
           <button
             type="button"
+            aria-label="Theme Settings"
+            aria-expanded={openPanel === "settings"}
+            aria-controls="settings-panel"
             onClick={() => togglePanel("settings")}
             className={clsx(
               "flex cursor-pointer items-center justify-center p-1 transition-colors duration-150 hover:text-accent md:mr-2",
               openPanel === "settings" && "text-accent",
             )}
           >
-            <IoMdColorPalette size={20} />
+            <IoMdColorPalette size={20} aria-hidden />
           </button>
 
           {/* Mobile menu toggle */}
           <button
             type="button"
+            aria-label="Menu"
+            aria-expanded={openPanel === "nav"}
+            aria-controls="mobile-nav"
             onClick={() => togglePanel("nav")}
             className={clsx(
-              "flex cursor-pointer items-center jsutify-center p-1 transition-colors duration-150 hover:text-accent md:hidden",
+              "flex cursor-pointer items-center justify-center p-1 transition-colors duration-150 hover:text-accent md:hidden",
               openPanel === "nav" && "text-accent",
             )}
           >
-            {openPanel === "nav" ? <FiX size={20} /> : <FiMenu size={20} />}
+            {openPanel === "nav" ? (
+              <FiX size={20} aria-hidden />
+            ) : (
+              <FiMenu size={20} aria-hidden />
+            )}
           </button>
         </div>
 
@@ -126,7 +136,6 @@ const Header = () => {
           label="Themes"
           className="md:min-h-full md:pt-[calc(var(--nav-h)-3px)]"
           closedClassName="md:opacity-100"
-          
         >
           <ThemeSwitcher className="p-4">
             <AccentSwitcher />

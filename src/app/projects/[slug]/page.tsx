@@ -6,6 +6,19 @@ import { FiArrowLeft, FiGithub } from "react-icons/fi";
 import { getProjects, getProject } from "@/lib/github";
 import TerminalSection from "@/components/TerminalSection";
 import TechBadge from "@/components/TechBadge";
+import { Metadata } from "next";
+
+export async function generateMetadata({
+  params,
+}: ProjectPageProps): Promise<Metadata> {
+  const project = await getProject((await params).slug);
+  return project
+    ? {
+        title: `projects/${project.name}`,
+        description: project.description ?? project.summary,
+      }
+    : {};
+}
 
 export const instant = false;
 
@@ -31,7 +44,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <TerminalSection id="exe" label="exe" title={[project.name]}>
           {/* Navigation + repo link */}
           <div className="flex flex-wrap items-center gap-2">
-            <Link href="/projects" className="btn inline-flex items-center gap-2">
+            <Link
+              href="/projects"
+              className="btn inline-flex items-center gap-2"
+            >
               <FiArrowLeft className="size-4" />
               cd ..
             </Link>
@@ -68,7 +84,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           {project.readme ? (
             <article className="box p-4 sm:p-6 lg:p-8">
               <div className="prose prose-sm sm:prose-base max-w-none tracking-default prose-headings:font-bold prose-a:underline-offset-4 prose-img:rounded-card prose-pre:border prose-pre:border-accent/20 prose-code:before:content-none prose-code:after:content-none">
-                <Markdown remarkPlugins={[remarkGfm]}>{project.readme}</Markdown>
+                <Markdown remarkPlugins={[remarkGfm]}>
+                  {project.readme}
+                </Markdown>
               </div>
             </article>
           ) : (

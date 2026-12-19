@@ -11,9 +11,10 @@ const Socials = ({ className }: props) => {
     <div className="flex gap-1">
       {SocialLinks.map(({title, url, icon: Icon}) => (
         <Link
+        aria-label={title}
           key={title}
           href={url}
-          className={`${className} `}
+          className={`${className ?? ""} `}
         >
           <Icon size={20} className="text-fg-muted " />
         </Link>

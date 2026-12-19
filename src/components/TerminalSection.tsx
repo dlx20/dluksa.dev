@@ -30,7 +30,7 @@ const TerminalSection = ({
   return (
     <section
       id={id}
-      className={`relative border-l border-fg-base/10 pb-12 pl-6 lg:pl-10 ${className}`}
+      className={`relative border-l border-fg-base/10 pb-12 pl-6 lg:pl-10 ${className ?? ""}`}
     >
       <div className="absolute -left-px top-0 h-4 w-0.5 bg-accent" />
       <div className="flex flex-col gap-4 lg:gap-6">
@@ -38,12 +38,12 @@ const TerminalSection = ({
           <span className="text-ui font-light text-fg-muted">{label}</span>
           <span className="h-px flex-1 bg-accent/20" />
         </div>
-        <h1 className="font-bold">
+        <h2 className="font-bold">
           <span>
             <span className="text-accent/60">$ </span>
             {formatTitle(title)}
           </span>
-        </h1>
+        </h2>
         {children}
       </div>
     </section>
