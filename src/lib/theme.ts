@@ -1,4 +1,3 @@
-"use client";
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 
@@ -18,7 +17,6 @@ export const themes = [
 }[];
 
 export type Scheme = "light" | "dark";
-export type ThemeId = (typeof themes)[number]["class"];
 export const THEME_IDS: string[] = themes.map((t) => t.scheme);
 // Accent colors
 
@@ -54,8 +52,14 @@ export const subscribe = (listener: () => void) => {
   };
 };
 
-export const getAccent = (): string => {
-  return localStorage.getItem(STORAGE_KEY) ?? DEFAULT_ACCENT;
+// Get stored accent
+export const getAccent = (): string | null => {
+  const stored = localStorage.getItem(STORAGE_KEY);
+  return stored && AccentColors.includes(stored) ? stored : null;
+};
+export const restoreAccent = () => {
+  const accent = getAccent();
+  if (accent) applyAccent(accent)
 };
 
 export const getDefaultAccent = (): string => {
@@ -80,10 +84,6 @@ export const setScheme = (scheme: string): void => {
   listeners.forEach((listener) => listener());
 };
 
-export const restoreAccent = (): void => {
-  applyAccent(getAccent());
-  // DEFAULT_ACCENT = getAccent()
-};
 
 export const useAccent = () =>
   useSyncExternalStore(subscribe, getAccent, getDefaultAccent);

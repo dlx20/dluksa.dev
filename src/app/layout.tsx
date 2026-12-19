@@ -34,6 +34,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={ubuntuMono.variable} suppressHydrationWarning>
+      <head>
+        {/* Apply stored accent before page renders */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var a=localStorage.getItem("accent-color");if(a&&/^--color-[a-z-]+$/.test(a))document.documentElement.style.setProperty("--color-accent","var("+a+")")}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="isolate flex flex-col scrollbar min-h-svh font-ubuntu-mono bg-surface-base text-fg-base antialiased selection:bg-accent/30">
         <ThemeProvider {...THEME_PROPS}>
           <Header />

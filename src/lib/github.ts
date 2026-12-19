@@ -2,7 +2,6 @@
 
 import { cache } from "react";
 import { formatReadme, getReadmeSummary } from "./readme";
-import { comma } from "postcss/lib/list";
 
 const TOKEN = process.env.GITHUB_ACCESS_TOKEN;
 const USERNAME = process.env.GITHUB_USERNAME;

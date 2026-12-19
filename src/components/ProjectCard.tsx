@@ -93,7 +93,7 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
           <a
             href={project.url}
             target="_blank"
-            rel="nooper noreferrer"
+            rel="noopener noreferrer"
             aria-label="Source on GitHub"
             title="Source"
             className={iconLink}
@@ -104,7 +104,7 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
             <a
               href={project.homepage}
               target="_blank"
-              rel="nooper noreferrer"
+              rel="noopener noreferrer"
               aria-label="Live site"
               title="Live site"
               className={iconLink}
