@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import type { ThemeProviderProps } from "next-themes";
 import Header from "@/components/Header";
 import { DEFAULT_THEME, THEME_IDS } from "@/lib/themes";
+import { SITE_URL } from "@/lib/constants";
 
 // Themes properties
 const THEME_PROPS = {
@@ -24,7 +25,7 @@ const ubuntuMono = Ubuntu_Mono({
 
 // Metadata
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dluksa.dev"),
+  metadataBase: new URL(SITE_URL),
   title: { default: "ddev -zsh", template: "~/%s — dluksa.dev",},
   description: "Aspiring full-stack Next.js engineer",
   openGraph: {type: "website", siteName: "dluksa.dev"}

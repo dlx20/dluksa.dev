@@ -26,7 +26,7 @@ export const AccentColors = [
   "--color-orchid-purple",
   "--color-sky-blue",
   "--color-steel-grey",
-];
+] as const;
 
 export type Accent = (typeof AccentColors)[number];
 

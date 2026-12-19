@@ -1,14 +1,20 @@
-'use client'
+"use client";
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
-import { themes, getScheme, type Scheme, DEFAULT_ACCENT, type Accent, AccentColors } from "./themes";
-
+import {
+  themes,
+  getScheme,
+  type Scheme,
+  DEFAULT_ACCENT,
+  type Accent,
+  AccentColors,
+  isAccent,
+} from "./themes";
 
 // accent caching ///////////////////////////////////////////////////////////////////////////////
 const STORAGE_KEY = "accent-color";
 const SCHEME_KEY = "scheme";
 const LAST_KEY = (s: Scheme) => `last-${s}-theme`;
-
 
 const listeners = new Set<() => void>();
 
@@ -25,17 +31,17 @@ export const subscribe = (listener: () => void) => {
 // Get stored accent
 export const getAccent = (): string | null => {
   const stored = localStorage.getItem(STORAGE_KEY);
-  return stored && AccentColors.includes(stored) ? stored : null;
+  return isAccent(stored) ? stored : null;
 };
 export const restoreAccent = () => {
   const accent = getAccent();
-  if (accent) applyAccent(accent)
+  if (accent) applyAccent(accent);
 };
-
-export const getDefaultAccent = (): string => {
-  return DEFAULT_ACCENT;
-};
-
+export const resetAccent = () => {
+  localStorage.removeItem(STORAGE_KEY);
+  document.documentElement.style.removeProperty("--color-accent")
+  listeners.forEach((l) => l())
+}
 export const applyAccent = (accent: string): void => {
   document.documentElement.style.setProperty(
     "--color-accent",
@@ -54,9 +60,8 @@ export const setScheme = (scheme: string): void => {
   listeners.forEach((listener) => listener());
 };
 
-
 export const useAccent = () =>
-  useSyncExternalStore(subscribe, getAccent, getDefaultAccent);
+  useSyncExternalStore(subscribe, getAccent, () => null);
 
 const subscribeNoop = () => () => {};
 

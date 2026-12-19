@@ -3,6 +3,10 @@ import { TbBrandLinkedin } from 'react-icons/tb';
 import { HiOutlineMail } from 'react-icons/hi';
 import { IconType } from 'react-icons';
 
+
+
+export const SITE_URL = 'https://dluksa.dev'
+
 // Site navigation
 export const navLinks: {id: string; title: string; url: string, icon: IconType}[] = [
     { id: '0', title: 'Home', url: '/', icon: FiHome },

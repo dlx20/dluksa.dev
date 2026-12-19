@@ -7,7 +7,7 @@ type accentSwitcherProps = {
 };
 
 const accentName = (color: string) =>
-  color.replace("--color-", "").replaceAll("-", "");
+  color.replace("--color-", "").replaceAll("-", " ");
 
 export default function AccentSwitcher({ className }: accentSwitcherProps) {
   const activeAccent = useAccent();

@@ -2,6 +2,7 @@
 
 import { cache } from "react";
 import { formatReadme, getReadmeSummary } from "./readme";
+const requireUsername = () => { if (!USERNAME) throw new Error("GITHUB_USERNAME is not set"); return USERNAME; };
 
 const TOKEN = process.env.GITHUB_ACCESS_TOKEN;
 const USERNAME = process.env.GITHUB_USERNAME;
@@ -25,7 +26,7 @@ export type Project = {
 export type ProjectSummary = Omit<Project, "readme">;
 
 // repo types
-type githubRepo = {
+type GithubRepo = {
   name: string;
   full_name: string;
   html_url: string;
@@ -52,7 +53,7 @@ export type LatestCommit = {
 };
 // project types
 const toProject = (
-  repo: githubRepo,
+  repo: GithubRepo,
   rawReadme = "",
   commit: LatestCommit | null,
 ): Project => {
@@ -109,7 +110,7 @@ const fetchJson = async <T>(url: string): Promise<T> => {
 };
 
 // fetch repos
-const fetchGithubRepos = async (): Promise<githubRepo[]> => {
+const fetchGithubRepos = async (): Promise<GithubRepo[]> => {
   if (!USERNAME) {
     throw new Error("Username not found!");
   }
@@ -122,7 +123,7 @@ const fetchGithubRepos = async (): Promise<githubRepo[]> => {
     },
   });
 
-  return repos as githubRepo[];
+  return repos as GithubRepo[];
 };
 
 // fetch readme
