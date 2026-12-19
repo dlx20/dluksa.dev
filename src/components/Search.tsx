@@ -18,7 +18,6 @@ const Search = () => {
       params.delete('query')
     }
     replace(`${pathname}?${params.toString()}`)
-    console.log(term);
   }, 300);
 
   return (
@@ -29,6 +28,7 @@ const Search = () => {
           <CiSearch className="fill-accent" />
           <input
             type="text"
+            aria-label="Search projects"
             placeholder="Search"
             onChange={(e) => {
               handleSearch(e.target.value);

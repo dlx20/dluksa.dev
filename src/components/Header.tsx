@@ -3,7 +3,7 @@ import { navLinks, SocialLinks } from "@/lib/constants";
 import clsx from "clsx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import React, { useRef, useState } from "react";
+import { useEffect,useState } from "react";
 import { FiGithub, FiMenu, FiX } from "react-icons/fi";
 import Clock from "./Clock";
 import { IoMdColorPalette } from "react-icons/io";
@@ -12,6 +12,7 @@ import ThemeSwitcher from "./ThemeSwitcher";
 import AccentSwitcher from "./AccentSwitcher";
 import Socials from "./Socials";
 import Logo from "./Logo";
+import { isActivePath } from "@/lib/nav";
 
 // panel type
 type Panel = "nav" | "settings" | null;
@@ -21,13 +22,8 @@ const gitUrl = SocialLinks.find(
   ({ title }) => title.toLocaleLowerCase() === "github",
 )?.url;
 
-// active states for links/nav-items
-const isActive = (pathname: string, url: string) =>
-  url === "/" ? pathname === "/" : pathname.startsWith(url);
-
 const Header = () => {
   const pathname = usePathname();
-  const headerRef = useRef<HTMLElement>(null);
 
   // Mobile panel /settings toggle
   const [openPanel, setOpenPanel] = useState<Panel>(null);
@@ -35,10 +31,18 @@ const Header = () => {
     setOpenPanel((current) => (current === panel ? null : panel));
   const closePanel = () => setOpenPanel(null);
 
+  useEffect(() => {
+    if (!openPanel) return;
+    const onKey = (e: KeyboardEvent) =>
+      e.key === "Escape" && setOpenPanel(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [openPanel]);
+
   // Render navigation links
   const renderLinks = (mobile: boolean) =>
     navLinks.map(({ id, title, url, icon: Icon }) => {
-      const active = isActive(pathname, url);
+      const active = isActivePath(pathname, url);
 
       return (
         <Link
@@ -58,12 +62,9 @@ const Header = () => {
       );
     });
 
-  // Main compoenet-header
+  // Main component-header
   return (
-    <header
-      ref={headerRef}
-      className="sticky top-0 z-50 flex h-(--header-h) w-full items-center justify-between bg-surface-base px-4 [--header-h:4rem] [--nav-h:2.6rem]"
-    >
+    <header className="sticky top-0 z-50 flex h-(--header-h) w-full items-center justify-between bg-surface-base px-4 [--header-h:4rem] [--nav-h:2.6rem]">
       {/* Home logo */}
       <Link
         href="/"
