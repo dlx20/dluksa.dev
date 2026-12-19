@@ -1,13 +1,8 @@
 import Cta from "@/components/Cta";
 import PageSection from "@/components/PageSection";
 import ProjectCard from "@/components/ProjectCard";
-import ProjectGrid from "@/components/ProjectGrid";
-
-import {
-  fetchRepoReadme,
-  getProjects,
-  ProjectSummary,
-} from "@/lib/github";
+import Link from "next/link";
+import { getProjects } from "@/lib/github";
 
 export default async function Home() {
   // A GitHub failure shouldn't take down the rest of the home page.
@@ -15,6 +10,10 @@ export default async function Home() {
     console.error("Failed to load projects:", error);
     return [];
   });
+
+  const featured = [...repos]
+    .sort((a, b) => b.pushedAt.localeCompare(a.pushedAt))
+    .slice(0, 3);
 
   return (
     <main className="w-full flex-1 flex flex-col items-center ">
@@ -24,13 +23,32 @@ export default async function Home() {
       </PageSection>
 
       {/* <ProjectGrid /> */}
-      <PageSection className="flex justify-center bg-surface-elevated" className2="flex flex-col gap-10">
-        <div className="flex flex-col">
-          <span className="text-fg-muted/60">~/dluksa.dev $ ls projects/</span>
-          <h1 className="font-bold text-5xl text-fg-base">Projects</h1>
+      <PageSection
+        className="flex justify-center bg-surface-elevated px-6 py-16 md:p-20"
+        className2="flex flex-col gap-10"
+      >
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="flex flex-col gap-2">
+            <span className="text-fg-muted">
+              ~/dluksa.dev $ ls projects/ --sort=updated
+            </span>
+            <h2 className="font-bold text-5xl text-fg-base">Projects</h2>
+          </div>
+          <div className="flex max-w-md flex-col items-start gap-3 md:items-end md:text-right">
+            <p className="text-fg-muted">
+              Things I build and use. Each card pulls its stack, stars and
+              latest commit live from GitHub.
+            </p>
+            <Link
+              href="/projects"
+              className="border-b border-accent/40 text-accent hover:border-accent"
+            >
+              All projects ({repos.length}) -&gt;
+            </Link>
+          </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 grid-rows-auto gap-2 flex-wrap">
-          {repos.map((repo) => (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {featured.map((repo) => (
             <ProjectCard
               className="bg-surface-base/60"
               key={repo.name}

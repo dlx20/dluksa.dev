@@ -94,7 +94,7 @@ const ProjectCard = ({ project, className }: ProjectCardProps) => {
             href={project.url}
             target="_blank"
             rel="nooper noreferrer"
-            aria-labe="Source on GitHub"
+            aria-label="Source on GitHub"
             title="Source"
             className={iconLink}
           >

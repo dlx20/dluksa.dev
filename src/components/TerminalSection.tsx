@@ -1,5 +1,3 @@
-import { log } from "console";
-import { title } from "process";
 import { ReactNode } from "react";
 
 interface sectionProps {

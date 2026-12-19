@@ -15,25 +15,32 @@ export default function ProjectGrid({
   project,
   query = "",
 }: ProjectGridProps) {
+  const q = query.toLowerCase();
   const filteredProjects = project.filter(
     (data) =>
-      data.name.toLowerCase().includes(query.toLowerCase()) ||
-      data.summary.toLowerCase().includes(query.toLowerCase()) ||
-      (data.language ?? "").toLowerCase().includes(query.toLowerCase()),
+    [data.name, data.summary, data.language ?? "", ...data.topics].some(
+      (field) => field.toLowerCase().includes(q)
+    )
   );
 
-  if (project.length === 0) {
+
+
+  if (filteredProjects.length === 0) {
     return (
-      <div>
-        <p>There is no projects to display</p>
-      </div>
+      <p>
+        {
+          project.length === 0
+          ? "No project to show yet."
+          : `No projects match ${query}.`
+        }
+      </p>
     );
   }
 
   return (
     <div className="flex flex-col gap-10">
       <div
-        className={`grid grid-cols-1 gap-4 ${view === "grid" ? "" : "sm:grid-cols-2 md:grid-cols-3"}`}
+        className={`grid grid-cols-1 gap-4 ${view === "grid" ? "sm:grid-cols-2 md:grid-cols-3" : ""}`}
       >
         {filteredProjects.map((_project) => (
           <ProjectCard key={_project.slug} project={_project} />
