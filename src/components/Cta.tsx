@@ -33,33 +33,34 @@ const Cta = () => {
             <rect x="1" y="2" width="6" height="1" />
             <rect x="9" y="2" width="6" height="1" />
             <rect x="17" y="2" width="5" height="1" />
-            <rect x="25" y="2" width="2" height="1" />
-            <rect x="29" y="2" width="2" height="1" />
+            <rect x="24" y="2" width="2" height="1" />
+            <rect x="28" y="2" width="2" height="1" />
             <rect x="0" y="3" width="2" height="1" />
             <rect x="5" y="3" width="2" height="1" />
             <rect x="8" y="3" width="2" height="1" />
             <rect x="13" y="3" width="2" height="1" />
             <rect x="16" y="3" width="2" height="1" />
             <rect x="21" y="3" width="2" height="1" />
-            <rect x="25" y="3" width="2" height="1" />
-            <rect x="29" y="3" width="2" height="1" />
+            <rect x="24" y="3" width="2" height="1" />
+            <rect x="28" y="3" width="2" height="1" />
             <rect x="0" y="4" width="2" height="1" />
             <rect x="5" y="4" width="2" height="1" />
             <rect x="8" y="4" width="2" height="1" />
             <rect x="13" y="4" width="2" height="1" />
             <rect x="16" y="4" width="7" height="1" />
-            <rect x="25" y="4" width="2" height="1" />
-            <rect x="29" y="4" width="2" height="1" />
+            <rect x="24" y="4" width="2" height="1" />
+            <rect x="28" y="4" width="2" height="1" />
             <rect x="0" y="5" width="2" height="1" />
             <rect x="5" y="5" width="2" height="1" />
             <rect x="8" y="5" width="2" height="1" />
             <rect x="13" y="5" width="2" height="1" />
+
             <rect x="16" y="5" width="2" height="1" />
-            <rect x="26" y="5" width="4" height="1" />
+            <rect x="25" y="5" width="4" height="1" />
             <rect x="1" y="6" width="6" height="1" />
             <rect x="9" y="6" width="6" height="1" />
             <rect x="17" y="6" width="5" height="1" />
-            <rect x="27" y="6" width="2" height="1" />
+            <rect x="26" y="6" width="2" height="1" />
           </svg>
         </div>
 
