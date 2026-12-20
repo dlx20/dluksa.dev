@@ -1,5 +1,5 @@
 import { SocialLinks } from "@/lib/constants";
-import Link from "next/link";
+import clsx from "clsx";
 
 type props = {
   className?: string;
@@ -7,7 +7,7 @@ type props = {
 
 const Socials = ({ className }: props) => {
   return (
-    <div className="flex gap-1">
+    <div className={clsx("flex gap-3", className)}>
       {SocialLinks.map(({ title, url, icon: Icon }) => (
         <a
           target="_blank"
@@ -15,9 +15,8 @@ const Socials = ({ className }: props) => {
           aria-label={title}
           key={title}
           href={url}
-          className={`${className ?? ""} `}
         >
-          <Icon size={20} className="text-fg-muted" aria-hidden />
+          <Icon size={20} className="text-fg-muted hover:text-accent" aria-hidden />
         </a>
       ))}
     </div>

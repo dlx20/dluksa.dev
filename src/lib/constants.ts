@@ -25,15 +25,15 @@ export const SocialLinks: {title: string; icon: IconType; url: string}[] = [
         url: 'https://www.linkedin.com/in/dovydas-luk/'
     },
     {
+        title: 'Mail',
+        icon: HiOutlineMail,
+        url: '/contact'
+    },
+    {
         title: 'GitHub',
         icon: FiGithub,
         url: 'https://github.com/dlx20'
     },
-    {
-        title: 'Mail',
-        icon: HiOutlineMail,
-        url: '/contact'
-    }
 ]
 
 

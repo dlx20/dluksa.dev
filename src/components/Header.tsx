@@ -3,7 +3,7 @@ import { navLinks, SocialLinks } from "@/lib/constants";
 import clsx from "clsx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
 import { FiGithub, FiMenu, FiX } from "react-icons/fi";
 import Clock from "./Clock";
 import { IoMdColorPalette } from "react-icons/io";
@@ -64,14 +64,14 @@ const Header = () => {
 
   // Main component-header
   return (
-    <header className="sticky top-0 z-50 flex h-(--header-h) w-full items-center justify-between bg-surface-base px-4 [--header-h:4rem] [--nav-h:2.6rem]">
+    <header className="sticky top-0 z-50 flex h-(--header-h) w-full items-center  bg-surface-base px-4 [--header-h:4rem] [--nav-h:2.6rem]">
       {/* Home logo */}
       <Link
         href="/"
         onClick={closePanel}
         aria-label="Home"
         className={clsx(
-          "flex h-(--nav-h) shrink-0 items-center",
+          "flex flex-1 h-(--nav-h) shrink-0 items-center",
           "transition-opacity duration-150 hover:opacity-85",
           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
         )}
@@ -81,7 +81,7 @@ const Header = () => {
       </Link>
 
       {/* Navigation pill */}
-      <div className=" md:relative md:h-(--nav-h) md:bg-transparent">
+      <div className="md:relative md:h-(--nav-h) md:bg-transparent">
         <div className="flex h-full items-center gap-2 p-2  md:p-0">
           <nav
             aria-label="Main"
@@ -154,16 +154,7 @@ const Header = () => {
         </div>
       </SlidingPanel>
 
-      {/* Link to github */}
-      {gitUrl && (
-        <Link
-          href={gitUrl}
-          aria-label="GitHub"
-          className="hidden items-center justify-center text-fg-muted transition-colors duration-150 hover:text-accent md:flex"
-        >
-          <FiGithub size={20} />
-        </Link>
-      )}
+      <Socials className="flex-1 justify-end" />
     </header>
   );
 };
