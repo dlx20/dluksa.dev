@@ -20,12 +20,13 @@ const Cta = () => {
         {/* big pixel wordmark */}
         <div className="mt-10 flex w-full justify-center">
           <svg
-            viewBox="0 0 31 7"
+            viewBox="0 0 31 9"
             fill="currentColor"
             shapeRendering="crispEdges"
             aria-hidden="true"
             className="h-auto w-[78%] max-w-3xl text-accent sm:w-[64%]"
           >
+            {/* <rect x="0" y="8" width="30" height="3" /> */}
             <rect x="5" y="0" width="2" height="1" />
             <rect x="13" y="0" width="2" height="1" />
             <rect x="5" y="1" width="2" height="1" />

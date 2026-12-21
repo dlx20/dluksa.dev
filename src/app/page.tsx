@@ -3,6 +3,8 @@ import PageSection from "@/components/PageSection";
 import ProjectCard from "@/components/ProjectCard";
 import Link from "next/link";
 import { getProjects } from "@/lib/github";
+import ContactForm from "@/components/ContactForm";
+import clsx from "clsx";
 
 export default async function Home() {
   // A GitHub failure shouldn't take down the rest of the home page.
@@ -58,7 +60,11 @@ export default async function Home() {
         </div>
       </PageSection>
 
-      <div className="w-full h-200">Tools section</div>
+      <PageSection className="py-16" className2="p-2">
+        <ContactForm className={clsx('flex flex-col gap-2')}>
+
+        </ContactForm>
+      </PageSection>
     </main>
   );
 }
