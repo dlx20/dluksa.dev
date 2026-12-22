@@ -4,9 +4,22 @@ import React from 'react'
 
 const page = () => {
   return (
-    <PageSection className='h-[calc(100svh-4rem)] flex items-center' className2='flex justify-center'>
-      <ContactForm className='flex flex-col w-[50%] gap-2' />
-    </PageSection>
+    <main className='w-full bg-surface-base flex flex-1'>
+      <PageSection className='flex-2 bg-surface-elevated'>
+          <div className='flex flex-col items-center py-10'>
+            <div className='box'>
+              Open to roles
+            </div>
+            <h2 className='text-heading font-bold'>Let's Build something <span className='text-accent'>good.</span></h2>
+          </div>
+      </PageSection>
+      <PageSection className='flex flex-3 bg-surface-base' className2='flex justify-center items-center'>
+        <ContactForm className=''>
+
+        </ContactForm>
+      </PageSection>
+
+    </main>
   )
 }
 

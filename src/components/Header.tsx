@@ -64,7 +64,7 @@ const Header = () => {
 
   // Main component-header
   return (
-    <header className="sticky top-0 z-50 flex h-(--header-h) w-full items-center  bg-surface-base px-4 [--header-h:4rem] [--nav-h:2.6rem]">
+    <header className="sticky top-0 z-50 flex h-(--header-h) w-full items-center bg-surface-base px-4 [--header-h:4rem] [--nav-h:2.6rem]">
       {/* Home logo */}
       <Link
         href="/"
