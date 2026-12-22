@@ -1,41 +1,24 @@
 "use client";
 
-import {
-  FormState,
-  useForm,
-  SubmitHandler,
-  FieldValues,
-} from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import z, { object } from "zod";
 import sendMail from "@/app/actions/actions";
+import { schema } from "@/lib/types";
+import { ContactFormSchema } from "@/lib/types";
 
-type ContactFormProps = {
-  className?: string;
-};
-
-const schema = z.object({
-  firstName: z
-    .string()
-    .min(1, "Name is Required")
-    .min(2, "Name must be longer than 2 characters"),
-  email: z.email().min(1, "Email is required!"),
-  title: z.string().min(3, "Must be longer than 3 characters."),
-  message: z.string().min(10, "Message required!"),
-});
-
-export default function ContactForm({ className }: ContactFormProps) {
+export default function ContactForm({ className }: { className: string }) {
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm({ mode: "onChange", resolver: zodResolver(schema) });
-
-  const onSubmit = async (data: FieldValues) => sendMail(data);
+  } = useForm<ContactFormSchema>({
+    mode: "onChange",
+    resolver: zodResolver(schema),
+  });
 
   return (
     <form
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={handleSubmit((data) => sendMail(data))}
       className="flex flex-col w-[50%] gap-3"
     >
       {/* Username */}
@@ -48,15 +31,15 @@ export default function ContactForm({ className }: ContactFormProps) {
       <p className="text-smui text-danger">{errors.email?.message}</p>
 
       {/* Message title */}
-      <input {...register("title")} className="box" />
-      <p className="text-smui text-danger">{errors.title?.message}</p>
+      <input {...register("subject")} className="box" />
+      <p className="text-smui text-danger">{errors.subject?.message}</p>
 
       {/* Meassage */}
       <input {...register("message")} className="box" />
       <p className="text-smui text-danger">{errors.message?.message}</p>
 
       <button type="submit" className="border">
-        Submit
+        Send
       </button>
     </form>
   );

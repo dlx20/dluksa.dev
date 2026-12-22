@@ -1,20 +1,20 @@
 "use server";
 
-import { FieldValues } from "react-hook-form";
+import { ContactFormSchema } from "@/lib/types";
 import { Resend } from "resend";
 
-export default async function sendMail(data: FieldValues) {
+export default async function sendMail(data: ContactFormSchema) {
   const usr = await data;
   console.log(usr);
   const resend = new Resend(process.env.RESEND_ACCESS_TOKEN);
   resend.emails.send({
     from: "onboarding@resend.dev",
     to: "ddev@dluksa.dev",
-    subject: `${usr["title"]}`,
+    subject: usr.subject,
     html: `
-    <h1>${usr["title"]}</h1>
+    <h1>${usr.firstName}</h1>
     
-    <p>${usr["firstName"]}
+    <p>${usr.message}
     
     </p>`,
   });
