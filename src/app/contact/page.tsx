@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
+import CopyEmail from "@/components/CopyEmail";
 import PageSection from "@/components/PageSection";
-import Socials from "@/components/Socials";
+import { SocialLinks } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "contact",
@@ -10,43 +11,82 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
+const EMAIL = "ddev@dluksa.dev";
+
+// Mail points back at /contact, so only show the external profiles
+const profiles = SocialLinks.filter(({ url }) => url.startsWith("http"));
+
+// Shared look for the outline buttons under the address
+const outlineButton =
+  "flex h-12 items-center justify-center gap-2 border-[1.5px] border-fg-muted/30 px-5 text-body text-fg-base transition-colors hover:border-accent hover:text-accent sm:h-11";
+
 export default function ContactPage() {
   return (
-    <main className="flex w-full flex-1 flex-col bg-surface-base lg:flex-row">
+    <main className="flex w-full flex-1 flex-col bg-surface-base">
+      {/* Email first: fills the screen above the form on desktop */}
       <PageSection
         className="flex lg:flex-1"
-        className2="flex h-full flex-col justify-between gap-6 px-5 pt-10 pb-6 sm:px-10 lg:p-20 lg:pr-0"
+        className2="flex flex-col justify-center gap-4.5 px-5 pt-9 pb-8 sm:px-10 lg:gap-6 lg:px-20 lg:py-16"
       >
-        <div className="flex flex-col gap-5 lg:gap-10">
-          <p className="inline-flex w-fit items-center gap-2 border border-accent/40 px-3.5 py-1.5 text-ui text-accent">
-            <span className="size-1.5 shrink-0 rounded-full bg-success" />
-              Open to roles
-          </p>
-          <h1 className="text-4xl leading-none font-bold sm:text-5xl lg:text-heading">
-            Let&apos;s build <br className="hidden sm:block" /> something{" "}
-            <span className="text-accent">good.</span>
-          </h1>
-        </div>
-        <div className="flex flex-col gap-3 text-ui">
-          <p>
-            avg. reply time: <span className="text-accent">&lt; 24h</span>
-          </p>
-          <p>
-            or email{" "}
+        <p className="inline-flex w-fit items-center gap-2 text-ui text-fg-muted">
+          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-success" />
+          Open to roles · replies in &lt; 24h
+        </p>
+
+        <h1 className="text-2xl leading-tight font-normal text-fg-muted lg:text-4xl">
+          The quickest way to reach me
+        </h1>
+
+        {/* Phones break the address after the @ */}
+        <a
+          href={`mailto:${EMAIL}`}
+          className="w-fit text-[2.75rem] leading-none font-bold tracking-tight text-fg-base underline-offset-8 hover:text-accent hover:underline sm:text-6xl lg:text-8xl"
+        >
+          ddev@
+          <br className="sm:hidden" />
+          dluksa.dev
+        </a>
+
+        <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
+          <CopyEmail
+            email={EMAIL}
+            label={
+              <>
+                <span className="sm:hidden">Copy</span>
+                <span className="hidden sm:inline">Copy address</span>
+              </>
+            }
+            className="h-12 justify-center border-[1.5px] border-accent bg-accent px-5 text-body font-bold text-surface-base transition-colors hover:bg-accent/85 sm:h-11"
+          />
+          <a href={`mailto:${EMAIL}`} className={outlineButton}>
+            <span>
+              <span className="hidden sm:inline">Open mail</span>
+              <span className="sm:hidden">Mail</span> app
+            </span>
+            <span aria-hidden>↗</span>
+          </a>
+          {profiles.map(({ title, url }) => (
             <a
-              href="mailto:ddev@dluksa.dev"
-              className="text-accent underline-offset-4 hover:underline"
-            >ddev@dluksa.dev</a>
-          </p>
+              key={title}
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={outlineButton}
+            >
+              {title} <span aria-hidden>↗</span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ))}
         </div>
-        <Socials />
       </PageSection>
 
+      {/* Form second: a darker band; fills the rest of the screen on phones */}
       <PageSection
-        className="flex lg:flex-2"
-        className2="flex h-full flex-col justify-center px-5 py-8 sm:px-10 lg:py-20 xl:px-[12%]"
+        className="flex flex-1 bg-black/15 lg:flex-none"
+        className2="flex flex-col gap-3.5 px-5 pt-7 pb-8 sm:px-10 lg:px-20 lg:pt-9 lg:pb-11"
       >
-        <ContactForm className="mx-auto max-w-2xl" />
+        <h2 className="text-ui text-fg-muted">…or leave a message here</h2>
+        <ContactForm className="" />
       </PageSection>
     </main>
   );

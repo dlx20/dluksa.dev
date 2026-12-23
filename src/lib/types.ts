@@ -14,11 +14,8 @@ export const schema = z.object({
     .trim()
     .min(1, "Email is required!")
     .pipe(z.email("Enter a valid email address.")),
-  subject: z
-    .string()
-    .trim()
-    .min(3, "Subject must be at least 3 characters.")
-    .max(120, "Subject is too long."),
+  // Optional: the contact page form has no subject field
+  subject: z.string().trim().max(120, "Subject is too long.").optional(),
   message: z
     .string()
     .trim()

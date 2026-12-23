@@ -1,9 +1,16 @@
-"use clien";
+"use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import clsx from "clsx";
 import { FiCheck, FiCopy } from "react-icons/fi";
 
-export default function CopyEmail({ email }: { email: string }) {
+type Props = {
+  email: string;
+  className?: string;
+  label?: ReactNode;
+};
+
+export default function CopyEmail({ email, className, label = "Copy address" }: Props) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -16,18 +23,21 @@ export default function CopyEmail({ email }: { email: string }) {
     try {
       await navigator.clipboard.writeText(email);
       setCopied(true);
-    } catch (error) {
-      // N/a
+    } catch {
+      // Clipboard blocked: the address is still on screen to select
     }
   };
   return (
     <button
       type="button"
       onClick={copy}
-      className="flex h-11 w-fit cursor-pointer items-center gap-2 text-ui text-fg-muted hover:text-accent"
+      className={clsx(
+        "flex cursor-pointer items-center gap-2",
+        className ?? "h-11 w-fit text-ui text-fg-muted hover:text-accent",
+      )}
     >
       {copied ? <FiCheck aria-hidden /> : <FiCopy aria-hidden />}
-      <span aria-live="polite">{copied ? "Copied!" : "Copy address"}</span>
+      <span aria-live="polite">{copied ? "Copied!" : label}</span>
     </button>
   );
 }

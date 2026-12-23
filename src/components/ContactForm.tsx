@@ -105,9 +105,10 @@ export default function ContactForm({ className }: { className: string }) {
       onSubmit={handleSubmit(onSubmit)}
       className={clsx(className, "flex w-full flex-col gap-1 text-ui")}
     >
-      <div className="flex flex-col gap-x-3 md:flex-row">
+      {/* One row on desktop: name | email | message | send */}
+      <div className="grid grid-cols-1 gap-x-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2.4fr)_auto]">
         {/* Username */}
-        <div className="flex flex-1 flex-col gap-1">
+        <div className="flex flex-col gap-1">
           <label htmlFor="firstName" className="input-label">
             Name
           </label>
@@ -125,7 +126,7 @@ export default function ContactForm({ className }: { className: string }) {
         </div>
 
         {/* User email */}
-        <div className="flex flex-1 flex-col gap-1">
+        <div className="flex flex-col gap-1">
           <label htmlFor="email" className="input-label">
             Email
           </label>
@@ -139,42 +140,57 @@ export default function ContactForm({ className }: { className: string }) {
           />
           <FieldError id="email-error" message={errors.email?.message} />
         </div>
-      </div>
 
-      {/* Message title */}
-      <div className="flex flex-col gap-1">
-        <label htmlFor="subject" className="input-label">
-          Subject
-        </label>
-        <input
-          type="text"
-          placeholder="What's it about?"
-          {...register("subject")}
-          {...fieldProps("subject")}
-        />
-        <FieldError id="subject-error" message={errors.subject?.message} />
-      </div>
+        {/* Message: 3 lines on phones, one input-height line on desktop */}
+        <div className="flex flex-col gap-1">
+          <div className="flex justify-between">
+            <label htmlFor="message" className="input-label">
+              Message
+            </label>
+            {/* Counter only appears near the limit */}
+            {messageLength > MESSAGE_MAX - 200 && (
+              <span
+                className={clsx(
+                  "text-smui",
+                  messageLength > MESSAGE_MAX ? "text-danger" : "text-fg-muted",
+                )}
+              >
+                {messageLength}/{MESSAGE_MAX}
+              </span>
+            )}
+          </div>
+          <textarea
+            rows={3}
+            placeholder="Short and sweet works"
+            {...register("message")}
+            {...fieldProps(
+              "message",
+              "h-auto min-h-24 resize-y lg:h-12 lg:min-h-0 lg:resize-none lg:py-3",
+            )}
+          />
+          <FieldError id="message-error" message={errors.message?.message} />
+        </div>
 
-      {/* Meassage */}
-      <div className="flex flex-col">
-        <label htmlFor="message" className="input-label">
-          Message
-        </label>
-        <span
-          className={clsx(
-            "text-smui",
-            messageLength > MESSAGE_MAX ? "text-danger" : "text-fg-muted",
-          )}
-        >
-          {messageLength}/{MESSAGE_MAX}
-        </span>
-        <textarea
-          rows={6}
-          placeholder="Tell me a bit about it..."
-          {...register("message")}
-          {...fieldProps("message", "h-auto min-h-40 resize-y")}
-        />
-        <FieldError id="message-error" message={errors.message?.message} />
+        {/* Send: an empty label-height spacer lines it up with the fields on desktop */}
+        <div className="flex flex-col gap-1">
+          <span aria-hidden className="input-label hidden lg:block">
+            &nbsp;
+          </span>
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 bg-accent px-7 text-body font-bold text-surface-base transition-colors hover:bg-accent/85 disabled:cursor-wait disabled:opacity-60"
+          >
+            {isSubmitting ? (
+              <>
+                <FiLoader aria-hidden className="animate-spin" />
+                Sending...
+              </>
+            ) : (
+              "Send"
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Honeypot for bots */}
@@ -205,21 +221,6 @@ export default function ContactForm({ className }: { className: string }) {
           </span>
         </div>
       )}
-
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="box flex h-11 w-full cursor-pointer items-center justify-center gap-2 bg-accent/80 text-body text-surface-base transition-colors hover:bg-accent disabled:cursor-wait disabled:opacity-60 md:w-auto md:self-end md:px-8"
-      >
-        {isSubmitting ? (
-          <>
-            <FiLoader aria-hidden className="animate-spin" />
-            Sending...
-          </>
-        ) : (
-          "Send message"
-        )}
-      </button>
     </form>
   );
 }

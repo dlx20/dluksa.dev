@@ -44,7 +44,7 @@ export default async function sendMail(
       from: "dluksa.dev <contact@dluksa.dev>",
       to: "ddev@dluksa.dev",
       replyTo: email,
-      subject: `[dluksa.dev] ${subject}`,
+      subject: `[dluksa.dev] ${subject || `New message from ${firstName}`}`,
       text: `From: ${firstName} <${email}> \n\n${message}`,
       html: `
           <p><strong>${escapeHtml(firstName)}</strong>&lt;${escapeHtml(email)}&gt;</p>
