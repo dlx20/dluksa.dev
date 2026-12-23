@@ -7,7 +7,7 @@ import clsx from "clsx";
 import { FiCheck, FiAlertTriangle, FiLoader } from "react-icons/fi";
 import sendMail from "@/app/actions/sendMail";
 import { schema, MESSAGE_MAX, type ContactFormSchema } from "@/lib/types";
-import { error } from "console";
+
 
 // reset inputs
 const EMPTY: ContactFormSchema = {
@@ -73,6 +73,7 @@ export default function ContactForm({ className }: { className: string }) {
         tabIndex={-1}
         role="status"
         className={clsx(
+          className,
           "box flex w-full flex-col gap-4 p-6 text-ui outline-none",
         )}
       >
@@ -102,7 +103,7 @@ export default function ContactForm({ className }: { className: string }) {
     <form
       noValidate
       onSubmit={handleSubmit(onSubmit)}
-      className={clsx(className, "flex flex-col gap-1 text-ui")}
+      className={clsx(className, "flex w-full flex-col gap-1 text-ui")}
     >
       <div className="flex flex-col gap-x-3 md:flex-row">
         {/* Username */}
@@ -151,7 +152,7 @@ export default function ContactForm({ className }: { className: string }) {
           {...register("subject")}
           {...fieldProps("subject")}
         />
-        <FieldError id="subject" message={errors.subject?.message} />
+        <FieldError id="subject-error" message={errors.subject?.message} />
       </div>
 
       {/* Meassage */}
@@ -177,7 +178,7 @@ export default function ContactForm({ className }: { className: string }) {
       </div>
 
       {/* Honeypot for bots */}
-      <div className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
+      <div aria-hidden className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
         <label htmlFor="website">Website</label>
         <input
           id="website"

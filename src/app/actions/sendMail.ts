@@ -10,7 +10,7 @@ const escapeHtml = (s: string) =>
   s.replace(
     /[&<>"']/g,
     (c) =>
-      ({ "&": "&amp", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39" })[
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
         c
       ]!,
   );
@@ -63,7 +63,7 @@ export default async function sendMail(
     console.error("sendMail: unexpected error", err);
     return {
       ok: false,
-      error: "Something wend wrong. Please try again later.",
+      error: "Something went wrong. Please try again later.",
     };
   }
 }
