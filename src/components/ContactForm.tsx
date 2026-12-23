@@ -19,26 +19,42 @@ export default function ContactForm({ className }: { className: string }) {
   return (
     <form
       onSubmit={handleSubmit((data) => sendMail(data))}
-      className="flex flex-col w-[50%] gap-3"
+      className="flex flex-col w-[70%] gap-3 text-ui"
     >
+      <div className="flex gap-2">
+
       {/* Username */}
-      <label htmlFor="email">Dovydas</label>
-      <input type="name" {...register("firstName")} className="box" />
-      <p className="text-smui text-danger">{errors.firstName?.message}</p>
+      <div className="flex flex-1 flex-col">
+        <label htmlFor="email" className="m-0">
+          Name
+        </label>
+        <input placeholder="David" type="name" {...register("firstName")} className="input-field" />
+        <p className="text-smui text-danger">{errors.firstName?.message}</p>
+      </div>
 
       {/* User email */}
-      <input type="email" {...register("email")} className="box" />
-      <p className="text-smui text-danger">{errors.email?.message}</p>
+      <div className="flex flex-1 flex-col">
+        <label htmlFor="email">Email</label>
+        <input placeholder="david@email.com" type="email" {...register("email")} className="input-field" />
+        <p className="text-smui text-danger">{errors.email?.message}</p>
+      </div>
+      </div>
 
       {/* Message title */}
-      <input {...register("subject")} className="box" />
-      <p className="text-smui text-danger">{errors.subject?.message}</p>
+      <div className="flex flex-col">
+        <label htmlFor="email">Subject</label>
+        <input placeholder="What's it about?" {...register("subject")} className="input-field" />
+        <p className="text-smui text-danger">{errors.subject?.message}</p>
+      </div>
 
       {/* Meassage */}
-      <input {...register("message")} className="box" />
-      <p className="text-smui text-danger">{errors.message?.message}</p>
+      <div className="flex flex-col">
+        <label htmlFor="message">Message</label>
+        <input placeholder="Tell me a bit about it..." {...register("message")} className="input-field h-40" />
+        <p className="text-smui text-danger">{errors.message?.message}</p>
+      </div>
 
-      <button type="submit" className="border">
+      <button type="submit" className="box h-10 bg-accent/80 text-surface-base text-body">
         Send
       </button>
     </form>

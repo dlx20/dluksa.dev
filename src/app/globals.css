@@ -203,7 +203,7 @@
   --text-body: 1rem;
   --text-base: 1rem;
   --text-subheading: 1.125rem;
-  --text-heading: 2.5rem;
+  --text-heading: 4.5rem;
 
   --tracking-default: 0.06rem;
   --tracking-wide: 0.08rem;
@@ -241,5 +241,8 @@
 /* utilities */
 @utility box {
   @apply border-[1.5px] border-fg-muted/20 bg-surface-elevated;
+}
+@utility input-field {
+  @apply p-2 border-[1.5px] border-fg-muted/20 bg-surface-elevated h-10;
 }
 
