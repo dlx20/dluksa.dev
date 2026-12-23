@@ -154,7 +154,7 @@ const Header = () => {
         </div>
       </SlidingPanel>
 
-      <Socials className="flex-1 justify-end" />
+      <Socials className="flex-1 justify-end hidden md:flex" />
     </header>
   );
 };
