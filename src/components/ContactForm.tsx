@@ -2,7 +2,7 @@
 
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import sendMail from "@/app/actions/actions";
+import sendMail from "@/app/actions/sendMail";
 import { schema } from "@/lib/types";
 import { ContactFormSchema } from "@/lib/types";
 import clsx from "clsx";
