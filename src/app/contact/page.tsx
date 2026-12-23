@@ -9,7 +9,7 @@ const page = () => {
       {/* left side of the screen */}
       <PageSection
         className="flex-1 hidden lg:flex"
-        className2="flex flex-col h-full p-20 justify-between"
+        className2="flex flex-col h-full p-20 pr-0 justify-between"
       >
         {/* content */}
         <div className="flex flex-col gap-10 justify-left">
@@ -20,7 +20,7 @@ const page = () => {
           </div>
           <h2 className="text-heading font-bold leading-none">
             Let's Build <br /> something{" "}
-            <span className="text-accent">good.</span>
+            <span className="text-accent">kool.</span>
           </h2>
           <p className="text-xl">
             Looking for Next.js full-stack or AI/ML roles in London. Freelance
