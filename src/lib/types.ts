@@ -24,6 +24,7 @@ export const schema = z.object({
     .trim()
     .min(10, "Message required!")
     .max(MESSAGE_MAX, `Message must be under ${MESSAGE_MAX} characters.`),
+  website: z.string().optional() // honeypot nd spam trap
 });
 
 export type ContactFormSchema = z.infer<typeof schema>;

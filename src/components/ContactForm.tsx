@@ -1,75 +1,157 @@
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useEffect, useRef, useState } from "react";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import sendMail from "@/app/actions/sendMail";
-import { schema } from "@/lib/types";
-import { ContactFormSchema } from "@/lib/types";
 import clsx from "clsx";
+import { FiCheck, FiAlertTriangle, FiLoader } from "react-icons/fi";
+import sendMail from "@/app/actions/sendMail";
+import { schema, MESSAGE_MAX, type ContactFormSchema } from "@/lib/types";
+import { error } from "console";
+
+// reset inputs
+const EMPTY: ContactFormSchema = {
+  firstName: "",
+  email: "",
+  subject: "",
+  message: "",
+  website: "",
+};
+
+type Status = "idle" | "success" | "error";
 
 export default function ContactForm({ className }: { className: string }) {
+  const [status, setStatus] = useState<Status>("idle");
+  const [serverError, setServerError] = useState("");
+  const statusRef = useRef<HTMLDivElement>(null);
+
   const {
     register,
     handleSubmit,
-    resetDefaultValues,
-    formState: { errors, isSubmitting, isLoading },
+    reset,
+    setError,
+    control,
+    formState: { errors, isSubmitting },
   } = useForm<ContactFormSchema>({
-    mode: "onChange",
+    mode: "onTouched",
+    defaultValues: EMPTY,
     resolver: zodResolver(schema),
   });
 
-  const onSubmit = async (data: ContactFormSchema) => {
-    await sendMail(data)
+  const messageLength = useWatch({ control, name: "message" })?.length ?? 0;
 
-    resetDefaultValues(data)
+  const onSubmit = async (data: ContactFormSchema) => {
+    setStatus("idle");
+    setServerError("");
+
+    try {
+      const result = await sendMail(data);
+      if (result.ok) {
+        reset(EMPTY);
+        setStatus("success");
+        return;
+      }
+      for (const [name, messages] of Object.entries(result.fieldErrors ?? {})) {
+        setError(name as keyof ContactFormSchema, { message: messages?.[0] });
+      }
+      setServerError(result.error);
+      setStatus("error");
+    } catch {
+      setServerError("Network error. Check your connection and try again.");
+      setStatus("error");
+    }
   };
+
+  useEffect(() => {
+    if (status != "idle") statusRef.current?.focus();
+  }, [status]);
+
+  if (status === "success") {
+    return (
+      <div
+        ref={statusRef}
+        tabIndex={-1}
+        role="status"
+        className={clsx(
+          "box flex w-full flex-col gap-4 p-6 text-ui outline-none",
+        )}
+      >
+        <p className="flex items-center gap-2 text-subheading font-bold text-success">
+          <FiCheck aria-hidden /> Message sent
+        </p>
+        <p>Thanks for reaching out. I usually reply within 24 hours.</p>
+        <button
+          type="button"
+          onClick={() => setStatus("idle")}
+          className="btn w-fit px-3"
+        >
+          Send another message
+        </button>
+      </div>
+    );
+  }
+
+  const fieldProps = (name: keyof ContactFormSchema, extra?: string) => ({
+    id: name,
+    "aria-invalid": errors[name] ? true : undefined,
+    "aria-describedby": errors[name] ? `${name}-error` : undefined,
+    className: clsx("input-field", errors[name] && "border-danger/70", extra),
+  });
 
   return (
     <form
+      noValidate
       onSubmit={handleSubmit(onSubmit)}
-      className={clsx(className, "flex flex-col w-full gap-3 text-ui")}
+      className={clsx(className, "flex flex-col gap-1 text-ui")}
     >
-      <div className="block gap-2 md:flex">
+      <div className="flex flex-col gap-x-3 md:flex-row">
         {/* Username */}
-        <div className="flex flex-1 flex-col">
-          <label htmlFor="email" className="input-label">
+        <div className="flex flex-1 flex-col gap-1">
+          <label htmlFor="firstName" className="input-label">
             Name
           </label>
           <input
+            type="text"
+            autoComplete="given-name"
             placeholder="David"
-            type="name"
             {...register("firstName")}
-            className="input-field"
+            {...fieldProps("firstName")}
           />
-          <p className="text-smui text-danger">{errors.firstName?.message}</p>
+          <FieldError
+            id="firstName-error"
+            message={errors.firstName?.message}
+          />
         </div>
 
         {/* User email */}
-        <div className="flex flex-1 flex-col">
+        <div className="flex flex-1 flex-col gap-1">
           <label htmlFor="email" className="input-label">
             Email
           </label>
           <input
-            placeholder="david@email.com"
             type="email"
+            inputMode="email"
+            autoComplete="email"
+            placeholder="david@email.com"
             {...register("email")}
-            className="input-field"
+            {...fieldProps("email")}
           />
-          <p className="text-smui text-danger">{errors.email?.message}</p>
+          <FieldError id="email-error" message={errors.email?.message} />
         </div>
       </div>
 
       {/* Message title */}
-      <div className="flex flex-col">
-        <label htmlFor="email" className="input-label">
+      <div className="flex flex-col gap-1">
+        <label htmlFor="subject" className="input-label">
           Subject
         </label>
         <input
+          type="text"
           placeholder="What's it about?"
           {...register("subject")}
-          className="input-field"
+          {...fieldProps("subject")}
         />
-        <p className="text-smui text-danger">{errors.subject?.message}</p>
+        <FieldError id="subject" message={errors.subject?.message} />
       </div>
 
       {/* Meassage */}
@@ -77,22 +159,74 @@ export default function ContactForm({ className }: { className: string }) {
         <label htmlFor="message" className="input-label">
           Message
         </label>
+        <span
+          className={clsx(
+            "text-smui",
+            messageLength > MESSAGE_MAX ? "text-danger" : "text-fg-muted",
+          )}
+        >
+          {messageLength}/{MESSAGE_MAX}
+        </span>
         <textarea
+          rows={6}
           placeholder="Tell me a bit about it..."
           {...register("message")}
-          className="input-field h-40  block"
+          {...fieldProps("message", "h-auto min-h-40 resize-y")}
         />
-        <p className="text-smui text-danger">{errors.message?.message}</p>
+        <FieldError id="message-error" message={errors.message?.message} />
       </div>
+
+      {/* Honeypot for bots */}
+      <div className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
+        <label htmlFor="website">Website</label>
+        <input
+          id="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          {...register("website")}
+        />
+      </div>
+
+      {status === "error" && (
+        <div
+          ref={statusRef}
+          tabIndex={-1}
+          role="alert"
+          className="mb-2 flex items-start gap-2 border border-danger/50 bg-danger/10 p-3 text-danger outline-none"
+        >
+          <FiAlertTriangle aria-hidden className="mt-0.5 shrink-0" />
+          <span>
+            {serverError}{" "}
+            <a href="mailto:ddev@dluksa.dev" className="underline">
+              Or email me directly
+            </a>
+          </span>
+        </div>
+      )}
 
       <button
         type="submit"
-        className="box h-10 bg-accent/80 text-surface-base text-body"
+        disabled={isSubmitting}
+        className="box flex h-11 w-full cursor-pointer items-center justify-center gap-2 bg-accent/80 text-body text-surface-base transition-colors hover:bg-accent disabled:cursor-wait disabled:opacity-60 md:w-auto md:self-end md:px-8"
       >
-        Send
+        {isSubmitting ? (
+          <>
+            <FiLoader aria-hidden className="animate-spin" />
+            Sending...
+          </>
+        ) : (
+          "Send message"
+        )}
       </button>
-
-      <div>{isSubmitting && <p>form being submitted</p>}</div>
     </form>
+  );
+}
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  return (
+    <p id={id} className="min-h-5 text-smui text-danger">
+      {message}
+    </p>
   );
 }

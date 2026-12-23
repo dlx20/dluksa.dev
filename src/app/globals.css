@@ -243,7 +243,9 @@
   @apply border-[1.5px] border-fg-muted/20 bg-surface-elevated;
 }
 @utility input-field {
-  @apply p-2 border-[1.5px] border-fg-muted/20 bg-surface-elevated h-12;
+  @apply p-2 border-[1.5px] border-fg-muted/20 bg-surface-elevated h-12
+         placeholder:text-fg-muted/60 transition-colors
+         hover:border-fg-muted/40 focus:border-accent focus:outline-none;
 }
 @utility input-label {
   @apply text-smui text-fg-muted
