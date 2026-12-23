@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import sendMail from "@/app/actions/actions";
 import { schema } from "@/lib/types";
 import { ContactFormSchema } from "@/lib/types";
+import clsx from "clsx";
 
 export default function ContactForm({ className }: { className: string }) {
   const {
@@ -19,9 +20,9 @@ export default function ContactForm({ className }: { className: string }) {
   return (
     <form
       onSubmit={handleSubmit((data) => sendMail(data))}
-      className="flex flex-col w-[70%] gap-3 text-ui"
+      className={clsx(className, "flex flex-col w-full gap-3 text-ui")}
     >
-      <div className="flex gap-2">
+      <div className="block gap-2 md:flex">
 
       {/* Username */}
       <div className="flex flex-1 flex-col">
@@ -50,7 +51,7 @@ export default function ContactForm({ className }: { className: string }) {
       {/* Meassage */}
       <div className="flex flex-col">
         <label htmlFor="message">Message</label>
-        <input placeholder="Tell me a bit about it..." {...register("message")} className="input-field h-40" />
+        <input placeholder="Tell me a bit about it..." type="textarea" {...register("message")} className="input-field h-40" />
         <p className="text-smui text-danger">{errors.message?.message}</p>
       </div>
 

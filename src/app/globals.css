@@ -243,6 +243,6 @@
   @apply border-[1.5px] border-fg-muted/20 bg-surface-elevated;
 }
 @utility input-field {
-  @apply p-2 border-[1.5px] border-fg-muted/20 bg-surface-elevated h-10;
+  @apply p-2 border-[1.5px] border-fg-muted/20 bg-surface-elevated h-12;
 }
 
