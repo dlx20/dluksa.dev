@@ -12,81 +12,60 @@ export const metadata: Metadata = {
 };
 
 const EMAIL = "ddev@dluksa.dev";
-
-// Mail points back at /contact, so only show the external profiles
 const profiles = SocialLinks.filter(({ url }) => url.startsWith("http"));
 
-// Shared look for the outline buttons under the address
-const outlineButton =
-  "flex h-12 items-center justify-center gap-2 border-[1.5px] border-fg-muted/30 px-5 text-body text-fg-base transition-colors hover:border-accent hover:text-accent sm:h-11";
-
+// Centered layout: heading, form card, then email and profile links
 export default function ContactPage() {
   return (
     <main className="flex w-full flex-1 flex-col bg-surface-base">
-      {/* Email first: fills the screen above the form on desktop */}
       <PageSection
-        className="flex lg:flex-1"
-        className2="flex flex-col justify-center gap-4.5 px-5 pt-9 pb-8 sm:px-10 lg:gap-6 lg:px-20 lg:py-16"
+        className="flex flex-1"
+        className2="flex flex-col items-center justify-center gap-8 px-5 py-10 sm:px-10 lg:gap-10 lg:py-16"
       >
-        <p className="inline-flex w-fit items-center gap-2 text-ui text-fg-muted">
-          <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-success" />
-          Open to roles · replies in &lt; 24h
-        </p>
-
-        <h1 className="text-2xl leading-tight font-normal text-fg-muted lg:text-4xl">
-          The quickest way to reach me
-        </h1>
-
-        {/* Phones break the address after the @ */}
-        <a
-          href={`mailto:${EMAIL}`}
-          className="w-fit text-[2.75rem] leading-none font-bold tracking-tight text-fg-base underline-offset-8 hover:text-accent hover:underline sm:text-6xl lg:text-8xl"
-        >
-          ddev@
-          <br className="sm:hidden" />
-          dluksa.dev
-        </a>
-
-        <div className="grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
-          <CopyEmail
-            email={EMAIL}
-            label={
-              <>
-                <span className="sm:hidden">Copy</span>
-                <span className="hidden sm:inline">Copy address</span>
-              </>
-            }
-            className="h-12 justify-center border-[1.5px] border-accent bg-accent px-5 text-body font-bold text-surface-base transition-colors hover:bg-accent/85 sm:h-11"
-          />
-          <a href={`mailto:${EMAIL}`} className={outlineButton}>
-            <span>
-              <span className="hidden sm:inline">Open mail</span>
-              <span className="sm:hidden">Mail</span> app
-            </span>
-            <span aria-hidden>↗</span>
-          </a>
-          {profiles.map(({ title, url }) => (
-            <a
-              key={title}
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={outlineButton}
-            >
-              {title} <span aria-hidden>↗</span>
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          ))}
+        <div className="flex flex-col items-center gap-4 text-center lg:gap-5">
+          <p className="inline-flex w-fit items-center gap-2 border border-accent/40 px-3.5 py-1.5 text-ui text-accent">
+            <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-success" />
+            Open to roles · replies in &lt; 24h
+          </p>
+          <h1 className="text-4xl leading-none font-bold sm:text-5xl lg:text-heading">
+            Let&apos;s build something <span className="text-accent">good.</span>
+          </h1>
+          <p className="text-body text-fg-muted">
+            Full stack Next.js roles in London, or freelance work.
+          </p>
         </div>
-      </PageSection>
 
-      {/* Form second: a darker band; fills the rest of the screen on phones */}
-      <PageSection
-        className="flex flex-1 bg-black/15 lg:flex-none"
-        className2="flex flex-col gap-3.5 px-5 pt-7 pb-8 sm:px-10 lg:px-20 lg:pt-9 lg:pb-11"
-      >
-        <h2 className="text-ui text-fg-muted">…or leave a message here</h2>
-        <ContactForm className="" />
+        <div className="box w-full max-w-4xl p-5 pb-2 text-left sm:p-7 sm:pb-3">
+          <ContactForm className="" />
+        </div>
+
+        <div className="flex flex-col items-center gap-3 text-ui text-fg-muted sm:flex-row sm:gap-4">
+          <span className="flex items-center gap-2">
+            or email
+            <a
+              href={`mailto:${EMAIL}`}
+              className="font-bold text-accent underline-offset-4 hover:underline"
+            >
+              {EMAIL}
+            </a>
+          </span>
+          <div className="flex items-center gap-4">
+            <CopyEmail email={EMAIL} />
+            <span aria-hidden className="h-3.5 w-px bg-fg-muted/30" />
+            {profiles.map(({ title, url }) => (
+              <a
+                key={title}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-accent"
+              >
+                {title} <span aria-hidden>↗</span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            ))}
+          </div>
+        </div>
       </PageSection>
     </main>
   );
