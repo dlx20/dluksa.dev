@@ -103,10 +103,10 @@ export default function ContactForm({ className }: { className: string }) {
     <form
       noValidate
       onSubmit={handleSubmit(onSubmit)}
-      className={clsx(className, "flex w-full flex-col gap-1 text-ui")}
+      className={clsx(className, "flex w-full flex-col gap-3 text-ui")}
     >
-      {/* One row on desktop: name | email | message | send */}
-      <div className="grid grid-cols-1 gap-x-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,2.4fr)_auto]">
+      {/* Name and email share a row from 640px up */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {/* Username */}
         <div className="flex flex-col gap-1">
           <label htmlFor="firstName" className="input-label">
@@ -140,57 +140,36 @@ export default function ContactForm({ className }: { className: string }) {
           />
           <FieldError id="email-error" message={errors.email?.message} />
         </div>
+      </div>
 
-        {/* Message: 3 lines on phones, one input-height line on desktop */}
-        <div className="flex flex-col gap-1">
-          <div className="flex justify-between">
-            <label htmlFor="message" className="input-label">
-              Message
-            </label>
-            {/* Counter only appears near the limit */}
-            {messageLength > MESSAGE_MAX - 200 && (
-              <span
-                className={clsx(
-                  "text-smui",
-                  messageLength > MESSAGE_MAX ? "text-danger" : "text-fg-muted",
-                )}
-              >
-                {messageLength}/{MESSAGE_MAX}
-              </span>
-            )}
-          </div>
-          <textarea
-            rows={3}
-            placeholder="Short and sweet works"
-            {...register("message")}
-            {...fieldProps(
-              "message",
-              "h-auto min-h-24 resize-y lg:h-12 lg:min-h-0 lg:resize-none lg:py-3",
-            )}
-          />
-          <FieldError id="message-error" message={errors.message?.message} />
+      {/* Message: full width; shorter on short screens, taller on tall ones */}
+      <div className="flex flex-col gap-1">
+        <div className="flex justify-between">
+          <label htmlFor="message" className="input-label">
+            Message
+          </label>
+          {/* Counter only appears near the limit */}
+          {messageLength > MESSAGE_MAX - 200 && (
+            <span
+              className={clsx(
+                "text-smui",
+                messageLength > MESSAGE_MAX ? "text-danger" : "text-fg-muted",
+              )}
+            >
+              {messageLength}/{MESSAGE_MAX}
+            </span>
+          )}
         </div>
-
-        {/* Send: an empty label-height spacer lines it up with the fields on desktop */}
-        <div className="flex flex-col gap-1">
-          <span aria-hidden className="input-label hidden lg:block">
-            &nbsp;
-          </span>
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 bg-accent px-7 text-body font-bold text-surface-base transition-colors hover:bg-accent/85 disabled:cursor-wait disabled:opacity-60"
-          >
-            {isSubmitting ? (
-              <>
-                <FiLoader aria-hidden className="animate-spin" />
-                Sending...
-              </>
-            ) : (
-              "Send"
-            )}
-          </button>
-        </div>
+        <textarea
+          rows={3}
+          placeholder="Tell me a bit about it..."
+          {...register("message")}
+          {...fieldProps(
+            "message",
+            "h-auto min-h-28 resize-y [@media(max-height:760px)]:min-h-20 [@media(min-height:900px)]:min-h-40",
+          )}
+        />
+        <FieldError id="message-error" message={errors.message?.message} />
       </div>
 
       {/* Honeypot for bots */}
@@ -221,13 +200,28 @@ export default function ContactForm({ className }: { className: string }) {
           </span>
         </div>
       )}
+
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 bg-accent px-8 sm:w-auto sm:self-end text-body font-bold text-surface-base transition-colors hover:bg-accent/85 disabled:cursor-wait disabled:opacity-60"
+      >
+        {isSubmitting ? (
+          <>
+            <FiLoader aria-hidden className="animate-spin" />
+            Sending...
+          </>
+        ) : (
+          "Send message"
+        )}
+      </button>
     </form>
   );
 }
 
 function FieldError({ id, message }: { id: string; message?: string }) {
   return (
-    <p id={id} className="min-h-5 text-smui text-danger">
+    <p id={id} className="text-smui text-danger empty:hidden">
       {message}
     </p>
   );

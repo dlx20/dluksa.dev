@@ -20,9 +20,9 @@ export default function ContactPage() {
     <main className="flex w-full flex-1 flex-col bg-surface-base">
       <PageSection
         className="flex flex-1"
-        className2="flex flex-col items-center justify-center gap-8 px-5 py-10 sm:px-10 lg:gap-10 lg:py-16"
+        className2="flex flex-col items-center justify-center gap-6 px-5 py-6 sm:px-10 lg:gap-8 lg:py-8"
       >
-        <div className="flex flex-col items-center gap-4 text-center lg:gap-5">
+        <div className="flex flex-col items-center gap-3 text-center lg:gap-4">
           <p className="inline-flex w-fit items-center gap-2 border border-accent/40 px-3.5 py-1.5 text-ui text-accent">
             <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-success" />
             Open to roles · replies in &lt; 24h
@@ -30,12 +30,12 @@ export default function ContactPage() {
           <h1 className="text-4xl leading-none font-bold sm:text-5xl lg:text-heading">
             Let&apos;s build something <span className="text-accent">good.</span>
           </h1>
-          <p className="text-body text-fg-muted">
+          <p className="text-body text-fg-muted [@media(max-height:760px)]:hidden">
             Full stack Next.js roles in London, or freelance work.
           </p>
         </div>
 
-        <div className="box w-full max-w-4xl p-5 pb-2 text-left sm:p-7 sm:pb-3">
+        <div className="w-full max-w-2xl border-[1.5px] border-fg-muted/20 p-4 text-left sm:p-6">
           <ContactForm className="" />
         </div>
 
